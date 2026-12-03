@@ -258,9 +258,13 @@
               <li class="good"><strong>Đối tượng khám &amp; gói khám:</strong> nghề nghiệp, lý do khám trên phiếu tự điền theo đối tượng; khách dưới 18 tuổi bắt buộc có người giám hộ khai và đồng ý.</li>
               <li class="good"><strong>Lễ tân xác nhận trước khi đưa vào OH:</strong> lễ tân đối chiếu các trường thông tin cơ bản, điều chỉnh nếu sai, rồi bấm <strong>Tạo hồ sơ</strong> — RPA nhập từng khách.</li>
             </ul>
+            <div class="chart-figure" style="max-width: 720px; margin-left: auto; margin-right: auto;">
+              <a href="project_ksk/img/23_act-02_dang-ky-khach-le.png" target="_blank" rel="noopener"><img src="project_ksk/img/23_act-02_dang-ky-khach-le.png" alt="Activity diagram đăng ký khám khách lẻ, ba làn: khách lẻ, hệ thống, nhân viên bệnh viện" loading="lazy" /></a>
+              <p class="chart-caption">Hình 2: Activity diagram (tóm tắt) luồng khách lẻ — hệ thống chặn mã QR hết hạn và CCCD không khớp ngay tại form; lễ tân xác nhận trước khi tạo hồ sơ, không tự xử lý được thì chuyển sang nhập tay trên OH. Bấm vào hình để xem kích thước đầy đủ.</p>
+            </div>
             <div class="chart-figure" style="max-width: 640px; margin-left: auto; margin-right: auto;">
               <img src="project_ksk/img/12_khach-le_qr-tai-quay.png" alt="Mã QR động tại quầy cho khách lẻ" loading="lazy" />
-              <p class="chart-caption">Hình 2: Màn hình mã QR động tại quầy — khách quét bằng điện thoại để tự khai báo.</p>
+              <p class="chart-caption">Hình 3: Màn hình mã QR động tại quầy — khách quét bằng điện thoại để tự khai báo.</p>
             </div>
             <div class="img-grid phone">
               <div class="chart-figure"><img src="project_ksk/img/13_khach-le_cccd-khong-khop.png" alt="Cảnh báo CCCD không khớp ngày sinh, giới tính" loading="lazy" /><p class="chart-caption">CCCD không khớp ngày sinh / giới tính.</p></div>
@@ -269,7 +273,7 @@
             </div>
             <div class="chart-figure">
               <img src="project_ksk/img/16_le-tan_tab-khach-le.png" alt="Tab khách lẻ chờ duyệt của lễ tân" loading="lazy" />
-              <p class="chart-caption">Hình 3: Tab "Khách lẻ chờ duyệt" — nút Tạo hồ sơ (đã tạo), CCCD và số điện thoại được che, nút in phiếu và điều chỉnh ở cột cuối.</p>
+              <p class="chart-caption">Hình 4: Tab "Khách lẻ chờ duyệt" — nút Tạo hồ sơ (đã tạo), CCCD và số điện thoại được che, nút in phiếu và điều chỉnh ở cột cuối.</p>
             </div>
           </section>
 
@@ -290,6 +294,10 @@
                 <tr><td>Khách đoàn khai lại sau khi đã có hồ sơ trên OH</td><td>Tự xếp vào hàng đợi RPA và <strong>cập nhật đúng hồ sơ cũ</strong> (cùng PID), không cần nhân viên bấm</td></tr>
               </tbody>
             </table>
+            <div class="chart-figure">
+              <a href="project_ksk/img/24_act-04_rpa-nhap-ho-so-oh.png" target="_blank" rel="noopener"><img src="project_ksk/img/24_act-04_rpa-nhap-ho-so-oh.png" alt="Activity diagram bot RPA nhập hồ sơ vào OH, hai làn: nhân viên bệnh viện và hệ thống" loading="lazy" /></a>
+              <p class="chart-caption">Hình 5: Activity diagram (tóm tắt) RPA nhập hồ sơ — với từng người, kết quả kiểm tra rẽ bốn nhánh; khi trùng hồ sơ mơ hồ, RPA dừng người đó, không ghi đè, không tạo mới. Bấm vào hình để xem kích thước đầy đủ.</p>
+            </div>
             <p>Mỗi lượt chạy được lưu vết: kết quả và PID từng người, mã lỗi, giá trị <strong>trước / sau</strong> trên OH (mã hóa) — nhân viên tải được danh sách lỗi để xử lý tay.</p>
             <div class="img-grid">
               <div class="chart-figure"><img src="project_ksk/img/07_benh-vien_tao-danh-sach.png" alt="Tạo danh sách: RPA đang đưa từng người vào OH" loading="lazy" /><p class="chart-caption">Tạo danh sách: tiến độ từng người.</p></div>
@@ -297,7 +305,7 @@
             </div>
             <div class="chart-figure">
               <img src="project_ksk/img/09_oh_ho-so-vua-tao.png" alt="Hồ sơ vừa tạo trên OHDemo" loading="lazy" />
-              <p class="chart-caption">Hình 4: Hồ sơ RPA vừa tạo trên OHDemo (bản mô phỏng phần mềm OH).</p>
+              <p class="chart-caption">Hình 6: Hồ sơ RPA vừa tạo trên OHDemo (bản mô phỏng phần mềm OH).</p>
             </div>
           </section>
 
@@ -316,7 +324,7 @@
             </div>
             <div class="chart-figure" style="max-width: 520px; margin-left: auto; margin-right: auto;">
               <img src="project_ksk/img/11_phieu-kham_trang-1.png" alt="Phiếu khám trang 1 có mã vạch PID" loading="lazy" />
-              <p class="chart-caption">Hình 5: Trang 1 phiếu khám — danh mục phòng khám theo gói, mã vạch PID.</p>
+              <p class="chart-caption">Hình 7: Trang 1 phiếu khám — danh mục phòng khám theo gói, mã vạch PID.</p>
             </div>
           </section>
 
@@ -348,18 +356,23 @@
                 <tr><td><strong>SRS</strong></td><td>84 yêu cầu chức năng theo 10 nhóm, 15 yêu cầu phi chức năng, 12 quy tắc nghiệp vụ, bảng mã lỗi RPA, mô hình dữ liệu và trạng thái, giao diện ngoài</td></tr>
                 <tr><td><strong>URD</strong></td><td>8 yêu cầu nghiệp vụ (BR), 41 yêu cầu người dùng theo 6 vai trò có mức ưu tiên MoSCoW, 20 tiêu chí chấp nhận gắn với kịch bản UAT</td></tr>
                 <tr><td><strong>Use case</strong></td><td>Sơ đồ PlantUML có ranh giới hệ thống; đặc tả 21 use case (luồng chính / thay thế / ngoại lệ, quy tắc, yêu cầu liên quan)</td></tr>
+                <tr><td><strong>Activity diagram</strong></td><td>5 sơ đồ PlantUML chia làn theo vai trò (đăng ký khách đoàn, đăng ký khách lẻ, kiosk in phiếu, RPA nhập OH, khai lại và cập nhật OH), mỗi sơ đồ gắn với các use case liên quan; có bản đầy đủ và bản tóm tắt nghiệp vụ</td></tr>
                 <tr><td><strong>Quản lý thay đổi</strong></td><td>Nhật ký mâu thuẫn (M) và câu hỏi mở (CH); mỗi quyết định của người dùng được cập nhật đồng bộ vào SRS → URD → use case → mã nguồn</td></tr>
               </tbody>
             </table>
             <div class="chart-figure" style="max-width: 560px; margin-left: auto; margin-right: auto;">
               <img src="project_ksk/img/21_use-case.png" alt="Sơ đồ use case tổng của hệ thống" loading="lazy" />
-              <p class="chart-caption">Hình 6: Sơ đồ use case tổng — actor người (công ty, khách, lễ tân, IT), actor hệ thống (Bot RPA, OH, kiosk, Zalo, Word); bác sĩ, điều dưỡng nằm ngoài ranh giới hệ thống.</p>
+              <p class="chart-caption">Hình 8: Sơ đồ use case tổng — actor người (công ty, khách, lễ tân, IT), actor hệ thống (Bot RPA, OH, kiosk, Zalo, Word); bác sĩ, điều dưỡng nằm ngoài ranh giới hệ thống.</p>
             </div>
             <div class="impact-callout">
               <div class="ic-number">Ví dụ quản lý thay đổi</div>
               <div class="ic-desc">
                 Khi đặc tả use case "Điều chỉnh thông tin đã khai", mình phát hiện tài liệu chưa nói chuyện gì xảy ra nếu khách đoàn khai lại <em>sau khi</em> đã có hồ sơ trên OH. Câu hỏi được đưa cho người quyết định; phương án chọn là <strong>RPA tự cập nhật OH ngay khi khách gửi</strong>. Thay đổi được ghi thành yêu cầu mới trong SRS, cập nhật use case, rồi triển khai và kiểm thử — gồm cả trường hợp khách gửi lại khi RPA đang chạy.
               </div>
+            </div>
+            <div class="chart-figure" style="max-width: 720px; margin-left: auto; margin-right: auto;">
+              <a href="project_ksk/img/25_act-05_khai-lai-cap-nhat-oh.png" target="_blank" rel="noopener"><img src="project_ksk/img/25_act-05_khai-lai-cap-nhat-oh.png" alt="Activity diagram khách đoàn khai lại và hệ thống tự cập nhật OH" loading="lazy" /></a>
+              <p class="chart-caption">Hình 9: Activity diagram (tóm tắt) cho quyết định trên — khách đoàn khai lại sau khi đã có hồ sơ trên OH: hệ thống tạm chặn in ở kiosk và tự cập nhật OH, không cần nhân viên bấm. Bấm vào hình để xem kích thước đầy đủ.</p>
             </div>
           </section>
 
@@ -371,7 +384,7 @@
             </p>
             <div class="chart-figure">
               <img src="project_ksk/img/22_kiem-thu-rpa-522-ca.png" alt="Kết quả 522 ca kiểm thử RPA trên OHDemo" loading="lazy" />
-              <p class="chart-caption">Hình 7: Kết quả 522 ca kiểm thử RPA trên OHDemo, lần chạy ngày 19/11/2026.</p>
+              <p class="chart-caption">Hình 10: Kết quả 522 ca kiểm thử RPA trên OHDemo, lần chạy ngày 19/11/2026.</p>
             </div>
             <ul class="finding-list">
               <li class="note"><strong>Phạm vi của kết quả:</strong> lần chạy 19/11 diễn ra trước khi bổ sung cơ chế dừng khi trùng hồ sơ và luồng khách lẻ, nên bộ kiểm thử đang được chạy lại trên mã hiện tại. Kết quả chỉ chứng minh trên OHDemo, chưa phải OH thật.</li>
