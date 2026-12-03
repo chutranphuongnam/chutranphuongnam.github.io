@@ -3,347 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nam Phương — Data Practitioner</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
-<style>
-#projects {
-  --font-body: "Times New Roman", Times, serif;
-  --font-heading: "Times New Roman", Times, serif;
-  font-family: "Times New Roman", Times, serif;
-}
-#projects .project-card, #projects .project-card * {
-  font-family: "Times New Roman", Times, serif;
-}
-</style>
+<title>Chử Trần Phương Nam — Data Analyst</title>
+<meta name="description" content="Portfolio of Chử Trần Phương Nam — Data Analyst turning messy data into clear decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&subset=vietnamese&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
-<div style="min-height:100vh;background:var(--color-neutral-100);color:var(--color-text);font-family:var(--font-body);">
-<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px);">
 
-  <!-- NAV -->
-  <nav class="nav" style="padding:28px 0;">
-    <a href="index.html" class="nav-brand">Nam Phương</a>
-    <div class="nav-links">
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-     
-    </div>
-  </nav>
+<nav class="site-nav wrap" aria-label="Main">
+  <a href="#top" class="brand">Nam Phương</a>
+  <div class="links">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-  <!-- HERO -->
-  <header id="top" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,80px);align-items:center;padding:clamp(40px,8vw,96px) 0 clamp(64px,9vw,120px);">
-    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:28px;max-width:600px;">
- 
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <p style="margin:0;font-size:17px;font-weight:600;color:var(--color-neutral-700);">Hi, I'm Nam.</p>
-        <h1 style="margin:0;font-size:clamp(36px,5.4vw,62px);line-height:1.04;font-family:var(--font-heading);text-wrap:balance;">Chử Trần Phương Nam — Aspiring Data Analyst</h1>
-      </div>
-      <p style="margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--color-neutral-800);max-width:520px;">Final-year IT student at Thuy Loi University, aspiring to become a high-impact Data Analyst. I turn messy data and complex business problems into structured insights and actionable decisions.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="projects.html" class="btn btn-primary" style="font-size:16px;padding:14px 24px;gap:10px;">Explore My Projects
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
- 
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;padding-top:8px;">
-        <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-neutral-700);">Roles I'm targeting</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <span class="tag tag-outline" style="font-size:13px;padding:5px 12px;">Business Analyst</span>
-          <span class="tag tag-outline" style="font-size:13px;padding:5px 12px;">Product Manager / Analyst</span>
-          <span class="tag tag-outline" style="font-size:13px;padding:5px 12px;">Data Analyst</span>
-          <span class="tag tag-outline" style="font-size:13px;padding:5px 12px;">Data Engineer</span>
-          <span class="tag tag-outline" style="font-size:13px;padding:5px 12px;">Research &amp; Innovation</span>
-        </div>
-      </div>
-    </div>
+<header id="top" class="hero wrap">
+  <h1>Chử Trần Phương Nam</h1>
+  <p>Data Analyst — turning messy data into clear decisions.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="#projects">View projects</a>
+    <a class="btn btn-outline" href="#cv">Download CV</a>
+  </div>
+</header>
 
-    <!-- Hero visual: chart -->
-    <div class="dot-bg" style="position:relative;display:flex;flex-direction:column;gap:20px;padding:clamp(24px,3vw,36px);border-radius:calc(var(--radius-lg)*1.4);min-height:420px;justify-content:space-between;">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <span class="tag" style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;background:var(--color-accent);color:var(--color-neutral-100);">DATA</span>
-        <span class="tag" style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;background:var(--color-accent-2-600);color:var(--color-neutral-100);">ENGINEERING</span>
-        <span class="tag" style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;background:var(--color-neutral-800);color:var(--color-neutral-100);">ML / AI</span>
-        <span class="tag" style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;background:#a3501a;color:var(--color-neutral-100);">BA</span>
-        <span class="tag" style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;background:#3b4aa0;color:var(--color-neutral-100);">PRODUCT</span>
-        <span class="tag" style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;background:#9d335f;color:var(--color-neutral-100);">RESEARCH</span>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:var(--radius-lg);background:var(--color-neutral-100);box-shadow:var(--shadow-md);">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
-          <span style="font-family:var(--font-heading);font-size:17px;">Question → Insight</span>
-          <span style="font-size:12px;color:var(--color-neutral-700);">illustrative</span>
-        </div>
-        <div style="display:flex;align-items:flex-end;gap:10px;height:150px;padding-bottom:4px;border-bottom:1.5px solid var(--color-neutral-300);">
-          <div style="flex:1;height:38%;border-radius:10px 10px 4px 4px;background:var(--color-neutral-300);"></div>
-          <div style="flex:1;height:52%;border-radius:10px 10px 4px 4px;background:var(--color-neutral-300);"></div>
-          <div style="flex:1;height:44%;border-radius:10px 10px 4px 4px;background:var(--color-neutral-300);"></div>
-          <div style="flex:1;height:66%;border-radius:10px 10px 4px 4px;background:var(--color-accent-2-300);"></div>
-          <div style="flex:1;height:58%;border-radius:10px 10px 4px 4px;background:var(--color-accent-2-300);"></div>
-          <div style="flex:1;height:92%;border-radius:10px 10px 4px 4px;background:var(--color-accent);"></div>
-          <div style="flex:1;height:74%;border-radius:10px 10px 4px 4px;background:var(--color-accent-300);"></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--color-neutral-700);">
-          <span>Explore</span><span>Segment</span><span>Find the signal</span>
-        </div>
-      </div>
-      <p style="margin:0;font-size:14px;color:var(--color-neutral-800);max-width:340px;">Every project starts with a question, moves through the data, and ends with a recommendation someone can act on.</p>
-    </div>
-  </header>
+<main>
 
-  <!-- ABOUT -->
-  <section id="about" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(40px,6vw,80px);align-items:start;padding-bottom:clamp(64px,9vw,120px);">
-    <div style="display:flex;flex-direction:column;gap:18px;max-width:520px;">
-      <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);">About me</span>
-      <h2 style="margin:0;font-size:clamp(28px,3.4vw,40px);font-family:var(--font-heading);">IT graduate focused on Business Analysis, Product Strategy &amp; Data-driven Solutions.</h2>
-      <p style="margin:0;font-size:18px;line-height:1.55;color:var(--color-neutral-800);">Experienced in diagnosing operational pain points, conducting empirical research, and translating insights into clear requirements (PRDs, roadmaps) and decision-support systems that deliver measurable business impact.</p>
+<section id="projects" class="section wrap" aria-labelledby="projects-title">
+  <div class="section-head">
+    <h2 id="projects-title">Projects</h2>
+    <span class="count">8 projects</span>
+  </div>
+
+  <!-- Featured 1: Credit Risk -->
+  <article class="card card-featured">
+    <a class="thumb" href="portfolio-risk-analytics.html" tabindex="-1" aria-hidden="true">
+      <img src="img/m4_macro_overlay.png" alt="" loading="lazy">
+    </a>
+    <div class="body">
+      <h3><a href="portfolio-risk-analytics.html">Credit Risk Analytics — IFRS 9 ECL</a></h3>
+      <p>Estimate expected credit loss across 2.26M Lending Club loans → PD model AUC 0.9702; ML-PD flags $404M more in under-provisioned reserves than static PD.</p>
+      <div class="tools"><span>PySpark</span><span>XGBoost</span><span>DuckDB</span></div>
+      <div class="card-links"><a href="portfolio-risk-analytics.html">Case study →</a></div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:18px;">
-      <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);">My current toolkit</span>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div style="display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px;align-items:center;padding:12px 18px;border-radius:var(--radius-lg);background:var(--color-accent-100);">
-          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--color-accent-700);">DATA</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-accent-800);">SQL</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-accent-800);">Python</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-accent-800);">Power BI</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-accent-800);">DuckDB</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-accent-800);">PostgreSQL</span>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px;align-items:center;padding:12px 18px;border-radius:var(--radius-lg);background:var(--color-neutral-200);">
-          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--color-neutral-800);">ENGINEERING</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-neutral-800);">Airflow</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-neutral-800);">Spark</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-neutral-800);">Kafka</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-neutral-800);">Docker</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-neutral-800);">Lakehouse</span>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px;align-items:center;padding:12px 18px;border-radius:var(--radius-lg);background:var(--color-accent-2-100);">
-          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--color-accent-2-700);">ML / AI</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-accent-2-800);">XGBoost</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-accent-2-800);">LightGBM</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-accent-2-800);">LSTM</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:var(--color-accent-2-800);">Forecasting</span>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px;align-items:center;padding:12px 18px;border-radius:var(--radius-lg);background:#fdf3eb;">
-          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;color:#a3501a;">BA &amp; PRODUCT</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:#82340e;">PRD</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:#82340e;">User Stories</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:#82340e;">Root Cause Analysis</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:#82340e;">Workflow</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:#82340e;">KPIs</span>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px;align-items:center;padding:12px 18px;border-radius:var(--radius-lg);background:#fbf0f4;">
-          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;color:#9d335f;">RESEARCH</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:#7a1f46;">Benchmarking</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:#7a1f46;">Lakehouse vs DWH</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:#7a1f46;">Trade-off Analysis</span>
-            <span class="tag" style="font-size:13px;padding:4px 12px;background:var(--color-neutral-100);color:#7a1f46;">AI Agents</span>
-          </div>
-        </div>
+  </article>
+
+  <!-- Featured 2: Data Platform -->
+  <article class="card card-featured">
+    <a class="thumb" href="portfolio-detail.html" tabindex="-1" aria-hidden="true">
+      <img src="img/cach-phan-loai-doanh-thu-trong-doanh-nghiep.webp" alt="" loading="lazy">
+    </a>
+    <div class="body">
+      <h3><a href="portfolio-detail.html">Multi-branch Data Platform</a></h3>
+      <p>Bring data from every branch into one Medallion pipeline → Power BI reports and revenue forecasts at 6–8% MAPE.</p>
+      <div class="tools"><span>PostgreSQL</span><span>Airflow</span><span>Power BI</span></div>
+      <div class="card-links"><a href="portfolio-detail.html">Case study →</a></div>
+    </div>
+  </article>
+
+  <!-- Featured 3: Diabetes Readmission -->
+  <article class="card card-featured">
+    <a class="thumb fit" href="portfolio-diabetes-readmission.html" tabindex="-1" aria-hidden="true">
+      <img src="project_vinmec/outputs/figures/model_roc_pr_curve.png" alt="" loading="lazy">
+    </a>
+    <div class="body">
+      <h3><a href="portfolio-diabetes-readmission.html">Diabetes Readmission Risk Model</a></h3>
+      <p>Flag patients likely to be readmitted → a ranked worklist for care teams; the top 20% risk group readmits at 21.74%, 3.3× the lowest group.</p>
+      <div class="tools"><span>Python</span><span>XGBoost</span><span>Logistic Regression</span></div>
+      <div class="card-links">
+        <a href="portfolio-diabetes-readmission.html">Case study →</a>
+        <a href="project_vinmec/demo/risk_worklist_demo.html" target="_blank" rel="noopener noreferrer">Worklist demo ↗</a>
       </div>
     </div>
-  </section>
+  </article>
 
-  <!-- FOCUS -->
-  <section id="focus" style="display:flex;flex-direction:column;gap:36px;padding-bottom:clamp(64px,9vw,120px);">
-    <div style="display:flex;flex-direction:column;gap:10px;max-width:640px;">
-      <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);">What I want to work on</span>
-      <h2 style="margin:0;font-size:clamp(28px,3.4vw,40px);font-family:var(--font-heading);">Problems I'm drawn to</h2>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;">
-      <div class="card" style="padding:28px;gap:14px;background:var(--color-accent-100);">
-        <span style="font-size:12px;font-weight:700;color:var(--color-accent-700);">Data Analytics</span>
-        <span style="font-family:var(--font-heading);font-size:22px;">Why did this number change?</span>
-        <p style="font-size:15px;color:var(--color-neutral-800);">Cleaning messy data, exploring trends and explaining what's behind them — and surfacing root causes rather than just symptoms.</p>
-      </div>
-      <div class="card" style="padding:28px;gap:14px;background:var(--color-accent-2-100);">
-        <span style="font-size:12px;font-weight:700;color:var(--color-accent-2-700);">Data Engineering</span>
-        <span style="font-family:var(--font-heading);font-size:22px;">How do we make data reliable at scale?</span>
-        <p style="font-size:15px;color:var(--color-neutral-800);">Building pipelines, orchestrating ETL workflows, and ensuring data lands cleanly in the warehouse.</p>
-      </div>
-      <div class="card" style="padding:28px;gap:14px;background:var(--color-neutral-200);">
-        <span style="font-size:12px;font-weight:700;color:var(--color-neutral-800);">Machine Learning</span>
-        <span style="font-family:var(--font-heading);font-size:22px;">Can we predict what happens next?</span>
-        <p style="font-size:15px;color:var(--color-neutral-800);">Applying forecasting and classification models to real business problems, with measurable impact.</p>
-      </div>
-    </div>
-  </section>
+  <h3 class="subhead">More projects</h3>
+  <div class="grid">
 
-  <!-- PROJECTS -->
-  <section id="projects" style="display:flex;flex-direction:column;gap:36px;padding-bottom:clamp(64px,9vw,120px);">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;">
-      <div style="display:flex;flex-direction:column;gap:10px;max-width:640px;">
-        <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);">Personal work</span>
-        <h2 style="margin:0;font-size:clamp(28px,3.4vw,40px);font-family:var(--font-heading);">Selected projects</h2>
-      </div>
-      <a href="projects.html" class="btn btn-ghost" style="font-size:15px;color:var(--color-accent-700);">View all projects →</a>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;">
-
-      <div class="project-card" style="display:flex;flex-direction:column;gap:16px;padding:14px 14px 24px;border-radius:calc(var(--radius-lg)*1.15);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);color:var(--color-text);">
-        <a href="portfolio-diabetes-readmission.html" style="aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1px,transparent 1.2px);background-size:18px 18px;display:grid;place-items:center;text-decoration:none;">
-          <img src="project_vinmec/outputs/figures/model_roc_pr_curve.png" alt="Giảm Tỷ Lệ Tái Nhập Viện Đái Tháo Đường" style="width:100%;height:100%;object-fit:cover;">
-        </a>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:0 10px;">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag tag-neutral" style="font-size:12px;">Clinical Solution</span>
-            <span class="tag tag-accent" style="font-size:12px;">Business Analysis / ML</span>
-          </div>
-          <a href="portfolio-diabetes-readmission.html" style="text-decoration:none;color:inherit;">
-            <span style="font-family:var(--font-heading);font-size:21px;line-height:1.2;display:block;">Giảm Tỷ Lệ Tái Nhập Viện 30 Ngày Bệnh Nhân Đái Tháo Đường</span>
-          </a>
-          <p style="margin:0;font-size:15px;color:var(--color-neutral-800);">Phân tích 99,343 ca bệnh nội trú; mô hình phân tầng rủi ro tách nhóm 20% nguy cơ cao nhất (21.74% tái nhập, gấp 3.3x nhóm thấp); quy trình can thiệp chuyển tiếp 48h và kế hoạch A/B testing.</p>
-          <span style="font-size:13px;color:var(--color-neutral-700);">Tools: Python · XGBoost · Logistic Regression · Odds Ratio · A/B Test · PRD</span>
-          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:2px;">
-            <a href="project_vinmec/demo/risk_worklist_demo.html" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:#fff;background:var(--color-accent-700);padding:5px 12px;border-radius:999px;text-decoration:none;font-weight:600;">Worklist Demo ↗</a>
-            <a href="portfolio-diabetes-readmission.html" style="font-size:13px;color:var(--color-accent-700);text-decoration:none;">Case Study →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card" style="display:flex;flex-direction:column;gap:16px;padding:14px 14px 24px;border-radius:calc(var(--radius-lg)*1.15);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);color:var(--color-text);">
-        <a href="portfolio-ksk-dang-ky-rpa.html" style="aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1px,transparent 1.2px);background-size:18px 18px;display:grid;place-items:center;text-decoration:none;">
-          <img src="project_ksk/img/cover.jpg" alt="Kiosk tự in phiếu khám sức khỏe (dữ liệu giả lập)" style="width:100%;height:100%;object-fit:cover;">
-        </a>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:0 10px;">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag tag-neutral" style="font-size:12px;">Healthcare Operations</span>
-            <span class="tag tag-accent" style="font-size:12px;">Business Analysis / RPA</span>
-          </div>
-          <a href="portfolio-ksk-dang-ky-rpa.html" style="text-decoration:none;color:inherit;">
-            <span style="font-family:var(--font-heading);font-size:21px;line-height:1.2;display:block;">Hệ Thống Đăng Ký Khám Sức Khỏe &amp; Tự Động Nhập Hồ Sơ Vào OH</span>
-          </a>
-          <p style="margin:0;font-size:15px;color:var(--color-neutral-800);">Khách tự khai trên điện thoại, RPA nhập hồ sơ vào OH và dừng khi có nguy cơ trùng hồ sơ, kiosk tự in phiếu; SRS · URD · 21 use case; 522 ca kiểm thử RPA trên bản mô phỏng OH.</p>
-          <span style="font-size:13px;color:var(--color-neutral-700);">Tools: Python · SQLite · pywinauto (RPA) · python-docx · draw.io · PlantUML</span>
-          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:2px;">
-            <a href="portfolio-ksk-dang-ky-rpa.html#video" style="font-size:13px;color:#fff;background:var(--color-accent-700);padding:5px 12px;border-radius:999px;text-decoration:none;font-weight:600;">Video demo</a>
-            <a href="portfolio-ksk-dang-ky-rpa.html" style="font-size:13px;color:var(--color-accent-700);text-decoration:none;">Case Study →</a>
-          </div>
-        </div>
-      </div>
-
-      <a href="portfolio-detail.html" class="project-card" style="display:flex;flex-direction:column;gap:16px;padding:14px 14px 24px;border-radius:calc(var(--radius-lg)*1.15);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);text-decoration:none;color:var(--color-text);">
-        <div style="aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1px,transparent 1.2px);background-size:18px 18px;display:grid;place-items:center;">
-          <img src="img/cach-phan-loai-doanh-thu-trong-doanh-nghiep.webp" alt="Data Platform" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:0 10px;">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag tag-neutral" style="font-size:12px;">Personal Project</span>
-            <span class="tag tag-accent" style="font-size:12px;">Data Engineering</span>
-          </div>
-          <span style="font-family:var(--font-heading);font-size:21px;line-height:1.2;">Automated Data Platform for Multi-branch Business</span>
-          <p style="margin:0;font-size:15px;color:var(--color-neutral-800);">End-to-end platform with Medallion architecture and ML-driven revenue forecasting (6–8% MAPE), providing deep visibility into ROI, LTV, and customer retention across branches.</p>
-          <span style="font-size:13px;color:var(--color-neutral-700);">Tools: PostgreSQL · Airflow · Power BI · XGBoost/Prophet</span>
-        </div>
+    <article class="card card-small">
+      <a class="thumb" href="portfolio-cart-abandonment.html" tabindex="-1" aria-hidden="true">
+        <img src="img/ecommerce/cohort_gmv.png" alt="" loading="lazy">
       </a>
+      <h3><a href="portfolio-cart-abandonment.html">E-commerce Cart Abandonment</a></h3>
+      <p>Find what drives shoppers to leave their cart → $8.02M of Black Friday abandonment traced across 110M events; interventions recover ~$1.76M per sale.</p>
+      <div class="tools"><span>DuckDB</span><span>SQL</span><span>XGBoost</span></div>
+      <div class="card-links"><a href="portfolio-cart-abandonment.html">Case study →</a></div>
+    </article>
 
-      <a href="portfolio-detail2.html" class="project-card" style="display:flex;flex-direction:column;gap:16px;padding:14px 14px 24px;border-radius:calc(var(--radius-lg)*1.15);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);text-decoration:none;color:var(--color-text);">
-        <div style="aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1px,transparent 1.2px);background-size:18px 18px;display:grid;place-items:center;">
-          <img src="img/home_feature-collections-mobile.webp" alt="MLOps Platform" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:0 10px;">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag tag-neutral" style="font-size:12px;">Personal Project</span>
-            <span class="tag tag-accent" style="font-size:12px;">MLOps</span>
-          </div>
-          <span style="font-family:var(--font-heading);font-size:21px;line-height:1.2;">Real-time Movie Recommendation MLOps Platform</span>
-          <p style="margin:0;font-size:15px;color:var(--color-neutral-800);">Microservices MLOps with hybrid batch &amp; streaming ingestion, automated ML lifecycle, model registry, and Grafana/Prometheus monitoring for drift detection.</p>
-          <span style="font-size:13px;color:var(--color-neutral-700);">Tools: Docker · Kafka · Redis · SVD · Grafana · Airflow</span>
-        </div>
+    <article class="card card-small">
+      <a class="thumb" href="portfolio-detail3.html" tabindex="-1" aria-hidden="true">
+        <img src="img/kq_md_images/problem-objective_demand-by-hour_line-chart.png" alt="" loading="lazy">
       </a>
+      <h3><a href="portfolio-detail3.html">NYC Taxi Demand Forecasting</a></h3>
+      <p>Forecast taxi demand by zone and hour → served in a near real-time Streamlit app.</p>
+      <div class="tools"><span>Spark</span><span>Kafka</span><span>LightGBM</span></div>
+      <div class="card-links"><a href="portfolio-detail3.html">Case study →</a></div>
+    </article>
 
-      <a href="portfolio-risk-analytics.html" class="project-card" style="display:flex;flex-direction:column;gap:16px;padding:14px 14px 24px;border-radius:calc(var(--radius-lg)*1.15);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);text-decoration:none;color:var(--color-text);">
-        <div style="aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1px,transparent 1.2px);background-size:18px 18px;display:grid;place-items:center;">
-          <img src="img/m4_macro_overlay.png" alt="Credit Risk" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:0 10px;">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag tag-neutral" style="font-size:12px;">Personal Project</span>
-            <span class="tag tag-accent" style="font-size:12px;">Data Analytics</span>
-          </div>
-          <span style="font-family:var(--font-heading);font-size:21px;line-height:1.2;">Credit Risk Analytics IFRS 9 ECL System</span>
-          <p style="margin:0;font-size:15px;color:var(--color-neutral-800);">Risk analytics on 2.26M Lending Club loans: PD Model AUC=0.9702, EWS AUC=0.7412, ML-PD pipeline detecting $404M more in under-provisioned reserves.</p>
-          <span style="font-size:13px;color:var(--color-neutral-700);">Tools: Python · PySpark · XGBoost · IFRS 9/ECL · DuckDB</span>
-        </div>
+    <article class="card card-small">
+      <a class="thumb" href="portfolio-detail2.html" tabindex="-1" aria-hidden="true">
+        <img src="img/home_feature-collections-mobile.webp" alt="" loading="lazy">
       </a>
+      <h3><a href="portfolio-detail2.html">Real-time Movie Recommendation MLOps</a></h3>
+      <p>Serve recommendations in real time → monitored in Grafana for drift.</p>
+      <div class="tools"><span>Docker</span><span>Kafka</span><span>Redis</span></div>
+      <div class="card-links"><a href="portfolio-detail2.html">Case study →</a></div>
+    </article>
 
-      <a href="portfolio-detail3.html" class="project-card" style="display:flex;flex-direction:column;gap:16px;padding:14px 14px 24px;border-radius:calc(var(--radius-lg)*1.15);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);text-decoration:none;color:var(--color-text);">
-        <div style="aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1px,transparent 1.2px);background-size:18px 18px;display:grid;place-items:center;">
-          <img src="img/kq_md_images/problem-objective_demand-by-hour_line-chart.png" alt="NYC Taxi Demand Forecasting System" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:0 10px;">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag tag-neutral" style="font-size:12px;">Personal Project</span>
-            <span class="tag tag-accent" style="font-size:12px;">Data Engineering</span>
-          </div>
-          <span style="font-family:var(--font-heading);font-size:21px;line-height:1.2;">NYC Taxi Demand Forecasting System</span>
-          <p style="margin:0;font-size:15px;color:var(--color-neutral-800);">End-to-end Lakehouse with Spark, Kafka, and Delta Lake on MinIO; parallel batch and streaming pipelines; LightGBM &amp; LSTM zone-hour demand forecasting dashboard.</p>
-          <span style="font-size:13px;color:var(--color-neutral-700);">Tools: Apache Spark · Kafka · Delta Lake · LightGBM · Streamlit</span>
-        </div>
+    <article class="card card-small">
+      <a class="thumb" href="portfolio-ksk-dang-ky-rpa.html" tabindex="-1" aria-hidden="true">
+        <img src="project_ksk/img/cover.jpg" alt="" loading="lazy">
       </a>
-
-      <a href="portfolio-cart-abandonment.html" class="project-card" style="display:flex;flex-direction:column;gap:16px;padding:14px 14px 24px;border-radius:calc(var(--radius-lg)*1.15);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);text-decoration:none;color:var(--color-text);">
-        <div style="aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1px,transparent 1.2px);background-size:18px 18px;display:grid;place-items:center;">
-          <img src="img/ecommerce/cohort_gmv.png" alt="E-Commerce Cart Abandonment" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:0 10px;">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag tag-neutral" style="font-size:12px;">Personal Project</span>
-            <span class="tag tag-accent" style="font-size:12px;">Product Analytics</span>
-          </div>
-          <span style="font-family:var(--font-heading);font-size:21px;line-height:1.2;">E-Commerce Cart Abandonment Strategy</span>
-          <p style="margin:0;font-size:15px;color:var(--color-neutral-800);">110M events analyzed via DuckDB: uncovered $8.02M Triple-Leak in Black Friday cart abandonment and designed targeted product interventions recovering ~$1.76M/sale with 10x ROI.</p>
-          <span style="font-size:13px;color:var(--color-neutral-700);">Tools: DuckDB · Python · SQL · XGBoost · PRD</span>
-        </div>
-      </a>
-
-      <div class="project-card" style="display:flex;flex-direction:column;gap:16px;padding:14px 14px 24px;border-radius:calc(var(--radius-lg)*1.15);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);color:var(--color-text);">
-        <a href="portfolio/index.html" style="aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1px,transparent 1.2px);background-size:18px 18px;display:grid;place-items:center;text-decoration:none;">
-          <img src="portfolio/portfolio_preview.png" alt="ENGENIX AI CAD Platform" style="width:100%;height:100%;object-fit:cover;">
-        </a>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:0 10px;">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="tag tag-neutral" style="font-size:12px;">Enterprise Project</span>
-            <span class="tag tag-accent" style="font-size:12px;">AI / Engineering</span>
-          </div>
-          <a href="portfolio/index.html" style="text-decoration:none;color:inherit;">
-            <span style="font-family:var(--font-heading);font-size:21px;line-height:1.2;display:block;">ENGENIX — AI-Powered CAD Quantity Takeoff Platform</span>
-          </a>
-          <p style="margin:0;font-size:15px;color:var(--color-neutral-800);">Automated CAD quantity takeoff &amp; construction cost estimation with Computational Geometry and Agentic AI. 15s processing, &gt;96% accuracy.</p>
-          <span style="font-size:13px;color:var(--color-neutral-700);">Tools: React 18 · TypeScript · FastAPI · Python · Shapely · OpenAI</span>
-          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:2px;">
-            <a href="https://c4-app-059.vercel.app/" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:#fff;background:var(--color-accent-700);padding:5px 12px;border-radius:999px;text-decoration:none;font-weight:600;">Live Demo ↗</a>
-            <a href="portfolio/index.html" style="font-size:13px;color:var(--color-accent-700);text-decoration:none;">Case Study →</a>
-          </div>
-        </div>
+      <h3><a href="portfolio-ksk-dang-ky-rpa.html">Health Check-up Kiosk with RPA</a></h3>
+      <p>Replace manual check-up data entry → patients self-register on their phone, an RPA bot enters records and stops when a duplicate is likely, a kiosk prints the slip.</p>
+      <div class="tools"><span>Python</span><span>SQLite</span><span>pywinauto</span></div>
+      <div class="card-links">
+        <a href="portfolio-ksk-dang-ky-rpa.html">Case study →</a>
+        <a href="portfolio-ksk-dang-ky-rpa.html#video">Video demo →</a>
       </div>
+    </article>
 
-    </div>
-  </section>
+    <article class="card card-small">
+      <a class="thumb" href="portfolio/index.html" tabindex="-1" aria-hidden="true">
+        <img src="portfolio/portfolio_preview.png" alt="" loading="lazy">
+      </a>
+      <h3><a href="portfolio/index.html">ENGENIX — Enterprise Project</a></h3>
+      <p>Turn CAD floor plans into a full bill of materials → about 15 s per drawing with &gt;96% accuracy.</p>
+      <div class="tools"><span>React</span><span>TypeScript</span><span>FastAPI</span></div>
+      <div class="card-links">
+        <a href="portfolio/index.html">Case study →</a>
+        <a href="https://c4-app-059.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+      </div>
+    </article>
 
-  <!-- FOOTER -->
-  <footer id="contact" style="display:flex;flex-direction:column;gap:28px;padding:clamp(36px,5vw,56px);margin-bottom:40px;border-radius:calc(var(--radius-lg)*1.4);background:var(--color-neutral-900);color:var(--color-neutral-100);">
-    <div style="display:flex;flex-direction:column;gap:12px;max-width:620px;">
-      <h2 style="margin:0;font-size:clamp(28px,3.4vw,40px);font-family:var(--font-heading);color:var(--color-neutral-100);">Let's talk</h2>
-      <p style="margin:0;font-size:17px;color:var(--color-neutral-300);">I'm looking for internship and entry-level opportunities in data analytics and data engineering.</p>
-    </div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-      <a href="mailto:tranphuongnam932004@gmail.com" class="btn btn-primary" style="font-size:15px;padding:12px 22px;">tranphuongnam932004@gmail.com</a>
-      <a href="https://linkedin.com/in/chutranphuongnam" class="btn" style="font-size:15px;padding:12px 22px;color:var(--color-neutral-100);border-color:var(--color-neutral-700);">LinkedIn</a>
-      <a href="https://github.com/ctpn0011111" class="btn" style="font-size:15px;padding:12px 22px;color:var(--color-neutral-100);border-color:var(--color-neutral-700);">GitHub</a>
-    </div>
-    <span style="font-size:13px;color:var(--color-neutral-500);">© 2026 Chử Trần Phương Nam</span>
-  </footer>
+  </div>
+</section>
 
-</div>
-</div>
+<section id="about" class="section wrap" aria-labelledby="about-title">
+  <div class="split">
+    <h2 id="about-title">About</h2>
+    <div class="content">
+      <p class="lead">Final-year IT student at Thuy Loi University. I start from a business question, work through the data, and end with a recommendation people can act on.</p>
+      <p class="skills">SQL · Python · Power BI · Airflow · Spark · XGBoost</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section wrap" aria-labelledby="contact-title">
+  <div class="split">
+    <h2 id="contact-title">Let's talk</h2>
+    <div class="content">
+      <p class="lead">Open to internships and entry-level roles in data analytics and data engineering.</p>
+      <div class="contact-links">
+        <a href="mailto:tranphuongnam932004@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/chutranphuongnam" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/ctpn0011111" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer wrap">© 2026 Chử Trần Phương Nam</footer>
+
 </body>
 </html>
