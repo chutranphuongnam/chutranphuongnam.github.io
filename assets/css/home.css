@@ -49,22 +49,26 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .hero-links a { padding: 8px 0; }
 
 .skill-grid {
-  width: 100%;
+  width: min(1240px, calc(100vw - 48px));
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px 48px;
+  padding: 28px 32px 32px;
+  background: #FAFAFA;
+  border-radius: 12px;
 }
-.skill {
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.skill { display: flex; flex-direction: column; gap: 12px; }
+.skill h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text); }
+.pills { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.pills li {
+  padding: 8px 15px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-body);
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 999px;
 }
-.skill + .skill { border-left: 1px solid var(--line); }
-.skill h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
-.skill p { margin: 0; }
-.skill-tools { font-size: 15px; line-height: 1.6; color: var(--text-body); }
-.skill-proof { margin-top: auto !important; padding-top: 6px; font-size: 13px; line-height: 1.55; color: var(--muted); }
 
 /* SECTIONS */
 .section { padding: 0 24px 96px; }
@@ -132,19 +136,14 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .site-footer { padding: 24px 24px 40px; font-size: 13px; color: var(--muted); }
 
 /* MOBILE (bảng 390px) */
-@media (max-width: 960px) {
-  .skill-grid { grid-template-columns: repeat(2, 1fr); }
-  .skill:nth-child(3) { border-left: 0; }
-  .skill:nth-child(n+3) { border-top: 1px solid var(--line); }
-}
-
 @media (max-width: 640px) {
   .hero { padding: 56px 20px 48px; gap: 32px; }
   .hero h1 { font-size: 32px; line-height: 1.2; }
   .hero-links { gap: 0 20px; font-size: 14px; }
-  .skill-grid { grid-template-columns: 1fr; }
-  .skill { padding: 18px 0; }
-  .skill + .skill { border-left: 0; border-top: 1px solid var(--line); }
+  .skill-grid { width: 100%; grid-template-columns: 1fr; gap: 22px; padding: 20px 16px 24px; }
+  .skill h2 { font-size: 16px; }
+  .pills { gap: 8px; }
+  .pills li { padding: 6px 12px; font-size: 14px; }
 
   .section { padding: 0 20px 56px; }
   #projects { gap: 16px; padding-bottom: 64px; }
