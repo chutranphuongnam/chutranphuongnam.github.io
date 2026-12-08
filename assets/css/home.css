@@ -27,34 +27,44 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .wrap { max-width: 1080px; margin: 0 auto; }
 
-/* NAV */
-.site-nav {
-  padding: 20px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.site-nav .brand { color: var(--text); font-size: 16px; font-weight: 600; padding: 12px 0; }
-.site-nav .links { display: flex; gap: 28px; font-size: 15px; }
-.site-nav .links a { color: var(--muted); padding: 12px 0; }
-
-/* HERO */
+/* HERO: tên căn giữa + kỹ năng */
 .hero {
-  padding: 80px 24px 72px;
+  padding: 96px 24px 80px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  align-items: center;
+  gap: 56px;
 }
 .hero h1 {
   margin: 0;
-  font-size: 44px;
+  font-size: 48px;
   line-height: 1.15;
   font-weight: 600;
   letter-spacing: -0.02em;
+  text-align: center;
 }
-.hero p { margin: 0; font-size: 20px; line-height: 1.5; color: var(--muted); max-width: 560px; }
+
+.hero-id { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; font-size: 15px; font-weight: 500; }
+.hero-links a { padding: 8px 0; }
+
+.skill-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+}
+.skill {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.skill + .skill { border-left: 1px solid var(--line); }
+.skill h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
+.skill p { margin: 0; }
+.skill-tools { font-size: 15px; line-height: 1.6; color: var(--text-body); }
+.skill-proof { margin-top: auto !important; padding-top: 6px; font-size: 13px; line-height: 1.55; color: var(--muted); }
 
 /* SECTIONS */
 .section { padding: 0 24px 96px; }
@@ -119,38 +129,26 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .card-small h3 { margin-top: 4px; font-size: 18px; line-height: 1.35; }
 .card-small p { font-size: 15px; line-height: 1.6; }
 
-/* ABOUT / CONTACT */
-.split {
-  border-top: 1px solid var(--line);
-  padding-top: 48px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px 64px;
-}
-.split h2 { flex: 0 0 200px; }
-.split .content { flex: 1 1 480px; max-width: 640px; display: flex; flex-direction: column; gap: 16px; }
-.split .lead { margin: 0; font-size: 17px; line-height: 1.65; color: var(--text-body); }
-.split .skills { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
-#contact { padding-bottom: 80px; }
-#contact .content { gap: 20px; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 500; }
-.contact-links a { padding: 12px 0; }
-
 .site-footer { padding: 24px 24px 40px; font-size: 13px; color: var(--muted); }
 
 /* MOBILE (bảng 390px) */
-@media (max-width: 640px) {
-  .site-nav { padding: 12px 20px; flex-wrap: nowrap; }
-  .site-nav .brand { font-size: 15px; }
-  .site-nav .links { gap: 18px; font-size: 14px; }
+@media (max-width: 960px) {
+  .skill-grid { grid-template-columns: repeat(2, 1fr); }
+  .skill:nth-child(3) { border-left: 0; }
+  .skill:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
 
-  .hero { padding: 48px 20px; gap: 16px; }
+@media (max-width: 640px) {
+  .hero { padding: 56px 20px 48px; gap: 32px; }
   .hero h1 { font-size: 32px; line-height: 1.2; }
-  .hero p { font-size: 17px; }
+  .hero-links { gap: 0 20px; font-size: 14px; }
+  .skill-grid { grid-template-columns: 1fr; }
+  .skill { padding: 18px 0; }
+  .skill + .skill { border-left: 0; border-top: 1px solid var(--line); }
 
   .section { padding: 0 20px 56px; }
   #projects { gap: 16px; padding-bottom: 64px; }
-  .section-head, .split { padding-top: 32px; }
+  .section-head { padding-top: 32px; }
   .section h2 { font-size: 22px; letter-spacing: 0; }
   .section-head .count { font-size: 13px; }
 
@@ -168,15 +166,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
   .subhead { margin-top: 16px; font-size: 13px; }
   .grid { gap: 16px; }
-
-  .split { flex-direction: column; gap: 14px; }
-  .split h2 { flex: none; }
-  .split .content { flex: none; gap: 14px; }
-  .split .lead { font-size: 16px; line-height: 1.6; }
-  .split .skills { font-size: 14px; }
-  #contact { padding-bottom: 48px; }
-  #contact .content { gap: 14px; }
-  .contact-links { gap: 24px; }
 
   .site-footer { padding: 16px 20px 32px; font-size: 12px; }
 }
