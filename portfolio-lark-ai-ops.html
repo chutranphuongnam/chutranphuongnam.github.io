@@ -103,6 +103,7 @@
             <li><a href="#summary">1. Tóm tắt dự án</a></li>
             <li><a href="#problem">2. Hiện trạng &amp; điểm nghẽn</a></li>
             <li><a href="#solution">3. Giải pháp &amp; kiến trúc</a></li>
+            <li><a href="#bpmn">↳ Sơ đồ BPMN 2.0 To-Be</a></li>
             <li><a href="#base">4. Lark Base &amp; dashboard</a></li>
             <li><a href="#ai">5. AI đọc &amp; phân loại hóa đơn</a></li>
             <li><a href="#approval">6. Duyệt chi trên Lark Approval</a></li>
@@ -196,6 +197,31 @@
             <div class="chart-figure">
               <a href="project_lark/img/quy_trinh_hoa_don.png" target="_blank" rel="noopener"><img src="project_lark/img/quy_trinh_hoa_don.png" alt="Quy trình xử lý hóa đơn as-is và to-be" loading="lazy" /></a>
               <p class="chart-caption">Hình 2: Quy trình hóa đơn đầu vào — as-is (ô đỏ là điểm nghẽn) và to-be phân vai rõ cho AI, bot và người duyệt.</p>
+            </div>
+
+            <div id="bpmn" style="margin-top: 2.2rem;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <h3 style="margin: 0; font-size: 1.25rem; color: var(--dark);">Sơ Đồ BPMN 2.0 — 4 Quy Trình To-Be (Tương Tác)</h3>
+                <a href="project_lark/bpmn/bpmn_to_be.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--light-warm); background: var(--cream); color: #0e6e68; font-weight: 600; font-size: 0.86rem; text-decoration: none;">Mở toàn màn hình ↗</a>
+              </div>
+              <p style="font-size: 0.94rem; color: var(--dark); margin-bottom: 0.85rem;">
+                Chuyển đổi 4 luồng vận hành To-Be sang chuẩn <strong>BPMN 2.0 (Pool / Swimlane)</strong>: (1) Hóa đơn đầu vào &amp; Duyệt chi, (2) Đối soát ngân hàng &amp; Công nợ, (3) Báo cáo ngày &amp; Đối chiếu số liệu, (4) Góp ý tự động hóa &amp; Backlog. Nhấn vào từng phần tử để xem quy tắc nghiệp vụ (<code>BR-01..BR-06</code>), Trigger và mã nguồn tương ứng.
+              </p>
+              <div style="border: 1px solid var(--light-warm); border-radius: 8px; overflow: hidden; background: #faf8f5;">
+                <iframe
+                  src="project_lark/bpmn/bpmn_to_be.html"
+                  title="Sơ đồ BPMN 2.0 quy trình To-Be — Mẫu Xanh AI Ops"
+                  loading="lazy"
+                  style="width: 100%; height: 680px; border: 0; display: block;"
+                ></iframe>
+              </div>
+              <p class="chart-caption" style="margin-top: 0.65rem;">
+                Tải file chuẩn BPMN 2.0 XML (mở bằng Camunda Modeler, bpmn.io hoặc Draw.io):
+                <a href="project_lark/bpmn/qt1_hoa_don_duyet_chi.bpmn" download style="color: #0e6e68; font-weight: 600;">QT1 Hóa đơn &amp; Duyệt chi (.bpmn)</a> ·
+                <a href="project_lark/bpmn/qt2_doi_soat_cong_no.bpmn" download style="color: #0e6e68; font-weight: 600;">QT2 Đối soát &amp; Công nợ (.bpmn)</a> ·
+                <a href="project_lark/bpmn/qt3_bao_cao_ngay.bpmn" download style="color: #0e6e68; font-weight: 600;">QT3 Báo cáo ngày (.bpmn)</a> ·
+                <a href="project_lark/bpmn/qt4_gop_y_backlog.bpmn" download style="color: #0e6e68; font-weight: 600;">QT4 Góp ý &amp; Backlog (.bpmn)</a>
+              </p>
             </div>
           </section>
 
@@ -306,7 +332,7 @@
                 <tr><td><strong>00 Đánh giá JD</strong></td><td>Ánh xạ từng yêu cầu công việc trong JD → thành phần dự án → bằng chứng; yêu cầu ứng viên dự án chứng minh được; ngoài phạm vi</td></tr>
                 <tr><td><strong>01 BRD</strong></td><td>Bối cảnh, vấn đề theo bộ phận, 7 mục tiêu có chỉ số, 6 quy tắc nghiệp vụ (BR-01…BR-06), bên liên quan, rủi ro</td></tr>
                 <tr><td><strong>02 User story</strong></td><td>Story theo 5 nhóm (hóa đơn &amp; AI, duyệt chi, đối soát &amp; công nợ, báo cáo, cải tiến liên tục) kèm tiêu chí nghiệm thu; nhật ký câu hỏi mở và quyết định</td></tr>
-                <tr><td><strong>03 As-is / To-be</strong></td><td>Quy trình hiện tại và quy trình mới phân vai AI – bot – người; danh sách trigger và lịch chạy</td></tr>
+                <tr><td><strong>03 As-is / To-be</strong></td><td>Quy trình hiện tại và quy trình mới phân vai AI – bot – người; danh sách trigger, lịch chạy và 4 sơ đồ chuẩn <a href="#bpmn" style="color: #0e6e68; font-weight: 600;">BPMN 2.0 To-Be</a></td></tr>
                 <tr><td><strong>04 Data dictionary &amp; KPI</strong></td><td>11 bảng, kiểu trường, khóa; công thức KPI (doanh thu thuần, ROAS, chi phí/đơn, tỷ lệ hủy hoàn, dòng tiền)</td></tr>
                 <tr><td><strong>05 Test plan</strong></td><td>29 mã kiểm tra tự động có ngưỡng, kịch bản E2E 6 bước, 5 kịch bản UAT theo vai trò</td></tr>
                 <tr><td><strong>06 Hướng dẫn sử dụng</strong></td><td>Cho người dùng cuối: dùng bot, gửi hóa đơn, duyệt chi, đọc báo cáo, xử lý giao dịch lệch và công nợ, góp ý, dùng AI an toàn</td></tr>
