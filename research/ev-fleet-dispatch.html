@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điều xe điện khi dùng chung cổng sạc — Chử Trần Phương Nam</title>
+<meta name="description" content="Nghiên cứu cá nhân về quyết định giao ngay hay giữ xe điện tại kho khi đơn hàng đến ngẫu nhiên, giá điện thay đổi và số cổng sạc hữu hạn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&subset=vietnamese&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/home.css">
+<link rel="stylesheet" href="../assets/css/research.css">
+<script src="dispatch-example.js" defer></script>
+</head>
+<body class="research-page">
+<nav class="research-top research-frame" aria-label="Điều hướng portfolio">
+  <a href="../index.html#research">← Nghiên cứu cá nhân</a>
+  <a href="../index.html">Chử Trần Phương Nam</a>
+</nav>
+
+<main>
+  <header class="research-intro">
+    <div class="research-frame research-intro-grid">
+      <div>
+        <p class="research-eyebrow">Vận trù học · Giao hàng chặng cuối</p>
+        <h1>Điều xe điện khi dùng chung cổng sạc</h1>
+        <p class="research-lede">Có một đơn phải giao ngay. Khi thêm một cổng sạc tại kho, nên xuất xe giao đơn hay giữ xe để sạc và phục vụ những đơn chưa đến?</p>
+        <p class="research-eyebrow">Bản thảo nghiên cứu · Dữ liệu mô phỏng</p>
+        <a class="research-button" href="#vi-du">Thử tình huống hai xe <span aria-hidden="true">↓</span></a>
+      </div>
+      <dl class="research-summary">
+        <div><dt>Ca đảo chiều được xác nhận</dt><dd>16/16</dd></div>
+        <div><dt>Lượt giải tiếp diễn giảm, kể cả dự phòng</dt><dd>43,61%</dd></div>
+        <div><dt>Thời gian xác nhận giảm trên tập chính</dt><dd>19,34%</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <nav class="research-toc research-frame" aria-label="Nội dung nghiên cứu">
+    <a href="#bai-toan">Bài toán</a>
+    <a href="#vi-du">Ví dụ tương tác</a>
+    <a href="#phuong-phap">Phương pháp</a>
+    <a href="#kiem-dinh">Kiểm định</a>
+    <a href="#pham-vi">Phạm vi</a>
+    <a href="#tai-lieu">Tài liệu</a>
+  </nav>
+
+  <article class="research-content research-frame">
+    <section id="bai-toan" aria-labelledby="bai-toan-title">
+      <h2 id="bai-toan-title">Giao đơn gấp hay giữ xe ở kho?</h2>
+      <p>Đội xe điện giao hàng chặng cuối dùng chung các cổng sạc tại một kho. Đơn hàng đến theo thời gian, còn giá điện thay đổi theo khung giờ. Xuất một xe ngay giúp tránh phạt bỏ đơn gấp nhưng xe sẽ rời kho, mất cơ hội sạc trong lúc điện rẻ và chỉ quay lại khi kết thúc chuyến. Giữ xe tại kho có thể giảm chi phí hoặc chuẩn bị cho đơn đến sau, đồng thời phải chịu tiền phạt nếu bỏ đơn gấp.</p>
+      <p>Mỗi lần quyết định, người điều xe biết các đơn đã xuất hiện, giờ về dự kiến của xe đã xuất phát, pin còn lại sau chuyến và biểu giá. Các đơn tương lai chỉ được biết dưới dạng xác suất. Mục tiêu là giảm <strong>tổng chi phí kỳ vọng</strong> gồm đi đường, sạc, phạt đơn bị bỏ và phần thiếu pin so với mục tiêu cuối ca.</p>
+      <p><strong>Đảo chiều</strong> xảy ra khi cả hai mức công suất đều có một lựa chọn tốt hơn nghiêm ngặt, và lựa chọn đó đổi khi tăng từ một lên hai cổng. Hai chiều đều có thể xảy ra. Khi chi phí hai lựa chọn bằng nhau, kết quả được ghi là hòa.</p>
+      <details>
+        <summary>Giả định và quy mô mô hình chính xác</summary>
+        <p>Thời gian và năng lượng được chia thành các đơn vị rời rạc. Mỗi xe tại kho có thể chờ, sạc tối đa theo tốc độ quy định hoặc xuất phát. Mỗi xe chiếm tối đa một cổng trong một kỳ, số xe sạc đồng thời bị giới hạn bởi số cổng. Chuyến xe chỉ chở các đơn đã xuất hiện và phải thỏa tải, hạn giao, pin dự trữ và thời điểm về trước cuối ca. Đơn chưa xuất hiện đến độc lập theo các xác suất đã định. Hình học dùng khoảng cách Manhattan và năng lượng chạy xe tỷ lệ với quãng đường.</p>
+      </details>
+    </section>
+
+    <section id="vi-du" aria-labelledby="vi-du-title">
+      <h2 id="vi-du-title">Hai xe, hai đơn và một giờ sạc rẻ</h2>
+      <p>Một xe có 1 đơn vị pin, xe kia có 3. Đơn gấp phải xuất phát ở kỳ đầu và chỉ xe có 3 pin đủ để chạy chuyến ngay. Đơn thứ hai xuất hiện ở kỳ sau với xác suất 25%. Điện giá 1 ở kỳ đầu, rồi tăng lên 5. Khi có hai cổng, giữ cả hai xe ở kho mở ra cơ hội sạc đồng thời trong kỳ rẻ.</p>
+      <div class="research-example" id="dispatch-example" data-dispatch-cost="39.5" data-hold-cost-one="25.5" data-hold-cost-two="17.5">
+        <h3>Thay đổi tiền phạt bỏ đơn gấp</h3>
+        <div id="penalty-control" hidden>
+          <label for="dispatch-penalty">Tiền phạt <span aria-hidden="true">·</span> <output id="penalty-value" for="dispatch-penalty">18</output></label>
+          <input type="range" id="dispatch-penalty" min="8" max="28" step="1" value="18" aria-describedby="penalty-help">
+          <p class="research-note" id="penalty-help">Kéo thanh trượt hoặc dùng phím mũi tên. Đơn vị chi phí của mô hình.</p>
+        </div>
+        <noscript><p>Ví dụ dưới đây dùng mức phạt 18. Bật JavaScript để thử các mức khác.</p></noscript>
+        <div class="research-outcomes">
+          <div class="research-outcome"><small>1 cổng sạc · Ngưỡng 14</small><b id="decision-one">Giao ngay</b><small>Chi phí kỳ vọng <span id="cost-one">39,5</span></small></div>
+          <div class="research-outcome"><small>2 cổng sạc · Ngưỡng 22</small><b id="decision-two">Giữ xe</b><small>Chi phí kỳ vọng <span id="cost-two">35,5</span></small></div>
+        </div>
+        <p role="status" id="decision-note">Đảo chiều từ giao ngay sang giữ xe.</p>
+      </div>
+      <p>Ở mức phạt 18, chi phí kỳ vọng tối ưu giảm từ 39,5 xuống 35,5 khi thêm cổng. Số đơn phục vụ kỳ vọng giảm từ 1,25 xuống 0,25. Đơn đến sau vẫn được giao trong cả hai trường hợp khi nó xuất hiện. Trong ví dụ này, mục tiêu chi phí ưu tiên giữ xe khi có hai cổng, dù đội xe vẫn có thể chọn chính sách giao ngay.</p>
+      <details>
+        <summary>Tham số để kiểm lại ví dụ</summary>
+        <p>Hai đơn cách kho 1 đơn vị và cùng hướng. Pin tối đa và mục tiêu cuối ca đều là 5, dự trữ tối thiểu 1, mỗi kỳ sạc được tối đa 2 đơn vị. Đi một đơn vị quãng đường tốn 1 pin và 2 đơn vị chi phí. Mỗi xe chở tối đa một đơn. Hai đơn chỉ có thể xuất phát lần lượt ở kỳ 0 và kỳ 1. Phạt bỏ đơn thứ hai là 30, chi phí thiếu pin cuối ca là 5 mỗi đơn vị. Tối ưu hóa từng phương án cho chi phí giao ngay 39,5 ở cả hai mức cổng. Chi phí giữ xe bằng 25,5 cộng tiền phạt ở một cổng và 17,5 cộng tiền phạt ở hai cổng.</p>
+      </details>
+    </section>
+
+    <section id="phuong-phap" aria-labelledby="phuong-phap-title">
+      <h2 id="phuong-phap-title">Tính ngưỡng và xác nhận quyết định</h2>
+      <h3>Ngưỡng tiền phạt</h3>
+      <p>Quy hoạch động ngẫu nhiên tính chi phí tối ưu có điều kiện cho hai nhóm quyết định ở mỗi mức cổng <i>m</i>. Gọi <i>V</i><sub>D,m</sub> là chi phí khi buộc giao đơn gấp, và <i>V</i><sub>H,m</sub> là chi phí khi giữ xe và chưa cộng tiền phạt của đơn đó. Các đơn khác vẫn có thể được giao trong cả hai nhóm.</p>
+      <div class="research-formula">
+        <strong>Ngưỡng giao ngay</strong> <i>T</i><sub>m</sub> = <i>V</i><sub>D,m</sub> − <i>V</i><sub>H,m</sub>
+      </div>
+      <p>Giao ngay nếu tiền phạt vượt ngưỡng, giữ xe nếu tiền phạt thấp hơn ngưỡng. Thêm cổng có thể giảm chi phí ở cả hai nhóm. Mức chênh giữa hai khoản giảm quyết định ngưỡng tăng hay giảm. Đảo chiều nghiêm ngặt xảy ra khi tiền phạt nằm giữa hai ngưỡng.</p>
+      <h3>Chuyển cận giữa các trạng thái</h3>
+      <p>Đóng góp phương pháp là tái sử dụng thông tin giữa những trạng thái sau quyết định. Ở cùng thời điểm và cùng luật đơn tương lai, một trạng thái có chi phí tiếp diễn tối ưu thấp hơn hoặc bằng nếu:</p>
+      <ul>
+        <li>Có ít nhất cùng số cổng sạc.</li>
+        <li>Tập đơn đã biết còn phải xử lý là tập con của phía kia.</li>
+        <li>Ghép được từng xe sao cho xe tương ứng về kho không muộn hơn và có pin không thấp hơn.</li>
+      </ul>
+      <p>Có thể chuyển cận trên sang trạng thái có điều kiện tốt hơn và chuyển cận dưới theo chiều ngược lại. Giá trị sau khi chuyển được cộng với chi phí riêng của mỗi hành động trước khi so sánh. Điều kiện ghép theo từng xe quan trọng vì đội xe có thể có cùng tổng pin nhưng lượng pin cần để giao ngay lại nằm trong xe đang đi đường.</p>
+      <details>
+        <summary>Vì sao chuyển cận vẫn giữ đúng kết luận?</summary>
+        <p>Với cùng dòng đơn, xe về sớm có thể chờ đến giờ xe tương ứng về. Xe có pin cao hơn có thể sạc ít hơn để vẫn duy trì lợi thế. Bỏ các điểm giao không còn thuộc đơn chờ giúp chuyến đi ngắn hơn hoặc bằng nhờ bất đẳng thức tam giác. Số cổng nhiều hơn đủ để thực hiện lịch sạc của phía kia. Do đó có một cách mô phỏng chính sách của trạng thái yếu hơn mà vẫn khả thi và có chi phí không lớn hơn.</p>
+        <p>Cận dưới tính từ chi phí tuyến, năng lượng và các đơn chắc chắn không thể giao. Cận trên đến từ một chính sách khả thi, chẳng hạn chờ tại kho, chịu phạt mọi đơn còn lại và thanh toán thiếu hụt pin. Khi các khoảng chi phí cho hai nhóm tách nhau, dấu chênh lệch đã được xác nhận. Nếu chúng còn chồng lấn, thuật toán giải chính xác một bài toán tiếp diễn đang cạnh tranh và chuyển cận mới. Hết ngân sách thì giữ trạng thái chưa kết luận và dùng giải dự phòng nếu cần nhãn chính xác.</p>
+      </details>
+    </section>
+
+    <section id="kiem-dinh" aria-labelledby="kiem-dinh-title">
+      <h2 id="kiem-dinh-title">Kiểm định bằng các tập độc lập</h2>
+      <p>Đợt trước xác nhận 10/15 đảo chiều với 64 cấu hình. Khi bật hoặc tắt cận chiếu chính sách giữa hai mức cổng, cả hai phương án vẫn đạt cùng kết quả và dùng 390 lượt giải. Từ đó, nghiên cứu thử chuyển cận giữa các trạng thái. Phương pháp được chọn trên 20 cấu hình phát triển rồi kiểm tra trên 72 cấu hình mới từ 36 khối hạt giống, mỗi khối có hai biểu giá.</p>
+      <p>Trong tập chính, từng cấu hình có 2–3 xe và 5–6 đơn tiềm năng. Hai nhóm dùng cùng bộ giải, biểu giá, cận khởi tạo và giới hạn 8 lượt giải cho mỗi mức cổng. Quy hoạch động đầy đủ không cắt tỉa cung cấp giá trị đối chiếu cho hai nhóm hành động ở từng mức cổng.</p>
+      <table class="research-table">
+        <caption>Kết quả trên 72 cấu hình ngoài mẫu</caption>
+        <thead><tr><th scope="col">Phương án</th><th scope="col">Có kết luận</th><th scope="col">Ca đảo chiều</th><th scope="col">Lượt giải có dự phòng</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Không chuyển cận</th><td>62/72</td><td>10/16</td><td>477</td></tr>
+          <tr><th scope="row">Trong cùng mức cổng</th><td>72/72</td><td>16/16</td><td>280</td></tr>
+          <tr><th scope="row">Giữa các mức cổng</th><td>72/72</td><td>16/16</td><td>269</td></tr>
+        </tbody>
+      </table>
+      <p>Tất cả kết luận đều khớp chuẩn. Trong 16 ca đảo chiều thật, 15 ca đổi từ giao ngay sang giữ xe. Mức giảm lượt giải là <strong>43,61%</strong> (khoảng tin cậy ghép cặp 95% từ 31,51% đến 52,55%). Đo tuần tự cả bước chuẩn bị, truyền cận và dự phòng cho mức giảm thời gian <strong>19,34%</strong> (12,80% đến 24,81%). Các khoảng tin cậy lấy mẫu lại theo khối hạt giống để giữ nguyên cặp biểu giá.</p>
+      <h3>Kiểm tra với tình huống khác</h3>
+      <p>Trên 48 cấu hình mới có thêm đơn đã biết ở kỳ đầu, giờ về và pin đa dạng hơn, cả hai phương pháp dùng chung cận trên sạc mạnh hơn. Chuyển cận tăng số kết luận từ 40/48 lên 46/48 và giảm số lượt giải từ 445 xuống 282. Cả hai đều xác nhận đúng ba ca đảo chiều, đều theo chiều từ giữ xe sang giao ngay.</p>
+      <h3>Chính sách cuốn chiếu cho đội xe lớn hơn</h3>
+      <p>Trên 360 ngày mô phỏng với 5–20 xe và 40–160 đơn tiềm năng, một phép kiểm riêng giữ nguyên chính sách cuốn chiếu và số cổng, loại ứng viên trùng và tính nhanh đoạn chỉ còn sạc. Toàn bộ chuỗi quyết định, chi phí và số đơn phục vụ khớp phương án đối chiếu. Tổng thời gian ra quyết định giảm 17,90% (KTC 95% từ 16,42% đến 19,29%).</p>
+    </section>
+
+    <section id="pham-vi" aria-labelledby="pham-vi-title">
+      <h2 id="pham-vi-title">Kết quả áp dụng trong phạm vi nào?</h2>
+      <p>Định lý và đối chiếu chính xác áp dụng cho mô hình rời rạc, một kho, xe đồng nhất và các mức giá sạc không âm. Tập 5–20 xe đánh giá tốc độ của một chính sách cuốn chiếu xác định trước. Dữ liệu nhu cầu, pin, biểu giá và tiền phạt là mô phỏng. Hình học trong thử nghiệm đội lớn lấy từ các tọa độ benchmark Gehring–Homberger.</p>
+      <p>Tỷ lệ 16/16 mô tả khả năng xác nhận trên tập kiểm định đã thiết kế. Tần suất đảo chiều, mức tiết kiệm và tác động đến giao đúng hạn ở đội xe thật phụ thuộc biểu giá, đơn hàng và mức phạt cần hiệu chuẩn. Bản thảo tiếng Anh hướng tới <i>Transportation Research Part B: Methodological</i> và đang ở giai đoạn chuẩn bị hồ sơ.</p>
+    </section>
+
+    <section id="tai-lieu" aria-labelledby="tai-lieu-title">
+      <h2 id="tai-lieu-title">Số liệu và tài liệu đối chiếu</h2>
+      <p>Tên bản thảo tiếng Anh là <cite>Certifying urgent electric-fleet dispatch with shared depot charging</cite>. Tệp CSV ghi lại số liệu tổng hợp của các phép kiểm trình bày trên trang, gồm kích thước tập, số lượt giải và khoảng tin cậy đã báo cáo.</p>
+      <p class="research-links"><a class="research-button" href="dispatch-results.csv" download>Tải bảng kết quả (CSV)</a></p>
+      <ul>
+        <li>Giới hạn số xe sạc đồng thời trong bài toán định tuyến xe điện. <a href="https://doi.org/10.1287/trsc.2021.1111">Froger và cộng sự (2022)</a></li>
+        <li>Điều xe giao trong ngày khi đơn đến dần và quyết định theo từng đợt. <a href="https://doi.org/10.1287/trsc.2023.0111">Lan và cộng sự (2024)</a></li>
+        <li>Nới lỏng theo kịch bản để ước lượng giá trị tương lai trong gán cửa sổ phục vụ động. <a href="https://doi.org/10.1016/j.trb.2024.103137">Paradiso và cộng sự (2025)</a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer research-frame"><a href="../index.html#research">← Về mục Nghiên cứu cá nhân</a> · Chử Trần Phương Nam</footer>
+</body>
+</html>

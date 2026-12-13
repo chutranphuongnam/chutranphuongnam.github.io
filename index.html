@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&subset=vietnamese&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/research.css">
 </head>
 <body>
 
@@ -19,6 +20,10 @@
       <a href="mailto:tranphuongnam932004@gmail.com">tranphuongnam932004@gmail.com</a>
       <a href="https://github.com/Nam-phuong624" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
+    <nav class="research-jump" aria-label="Portfolio sections">
+      <a href="#projects" lang="vi">Dự án</a>
+      <a href="#research" lang="vi">Nghiên cứu cá nhân</a>
+    </nav>
   </div>
 
   <div class="skill-grid" aria-label="Skills">
@@ -186,6 +191,33 @@
     </article>
 
   </div>
+</section>
+
+<section id="research" class="section wrap" lang="vi" aria-labelledby="research-title">
+  <div class="section-head">
+    <h2 id="research-title">Nghiên cứu cá nhân</h2>
+  </div>
+  <article class="research-card">
+    <div class="research-card-copy">
+      <p class="research-eyebrow">Vận trù học · Giao hàng chặng cuối</p>
+      <h3><a href="research/ev-fleet-dispatch.html">Điều xe điện khi đội xe dùng chung cổng sạc</a></h3>
+      <p>Thêm một cổng sạc có thể khiến quyết định tối ưu đổi từ giao ngay sang giữ xe tại kho. Nghiên cứu tìm điều kiện xảy ra đảo chiều và cách xác nhận nhanh quyết định đó khi đơn hàng đến dần.</p>
+      <p class="research-card-status">Bản thảo nghiên cứu · Thực nghiệm mô phỏng</p>
+      <a class="research-button" href="research/ev-fleet-dispatch.html">Đọc nghiên cứu <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="research-card-evidence">
+      <p>Cùng giới hạn 8 lượt giải mỗi mức cổng</p>
+      <div class="research-score">
+        <span>Đối chứng</span><strong>10/16</strong>
+        <meter min="0" max="16" value="10" aria-label="Đối chứng xác nhận 10 trong 16 ca đảo chiều">10/16</meter>
+      </div>
+      <div class="research-score">
+        <span>Chuyển cận</span><strong>16/16</strong>
+        <meter min="0" max="16" value="16" aria-label="Chuyển cận xác nhận 16 trong 16 ca đảo chiều">16/16</meter>
+      </div>
+      <p class="research-card-caption">Ca đảo chiều được xác nhận trong tập kiểm định độc lập.</p>
+    </div>
+  </article>
 </section>
 
 </main>

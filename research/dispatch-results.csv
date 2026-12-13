@@ -1,0 +1,7 @@
+experiment,arm,configurations,truth_reversals,certified_cases,certified_reversals,total_calls_with_fallback,work_reduction_pct,work_ci95_low_pct,work_ci95_high_pct,time_reduction_pct,time_ci95_low_pct,time_ci95_high_pct
+primary,no_transfer,72,16,62,10,477,,,,,,
+primary,within_port_transfer,72,16,72,16,280,,,,,,
+primary,cross_port_transfer,72,16,72,16,269,43.61,31.51,52.55,19.34,12.80,24.81
+alternative,no_transfer,48,3,40,3,445,,,,,,
+alternative,cross_port_transfer,48,3,46,3,282,36.63,26.87,45.42,,,
+rolling_horizon,duplicate_action_and_charging_suffix,360,,,,,,,,17.90,16.42,19.29
