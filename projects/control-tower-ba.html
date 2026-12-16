@@ -1,0 +1,259 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Theo dõi vận đơn và xử lý đơn giao trễ</title>
+    <meta name="description" content="Dự án phân tích nghiệp vụ (BA) cho một công ty logistics giả định: đo mức giao trễ bằng dữ liệu thật, nghe các bên liên quan, chọn giải pháp, viết yêu cầu, thiết kế, kế hoạch kiểm thử và xử lý một yêu cầu thay đổi." />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/quarto-detail.css" />
+    <style>
+
+
+.project-section h2{margin-bottom:.9rem}
+.project-section h3{margin:1.6rem 0 .5rem;font-size:1.15rem}
+.project-section p{margin-bottom:.8rem}
+.bullets{padding-left:1.4rem;line-height:1.8;margin:.8rem 0}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.5rem 0}
+.metric-card{background:var(--cream);border:1px solid var(--light-warm);border-radius:8px;padding:1.2rem 1.4rem}
+.metric-label{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--warm);margin-bottom:.35rem}
+.metric-value{font-size:2rem;font-weight:600;color:var(--dark);line-height:1.1}
+.metric-sub{font-size:.82rem;color:var(--warm);margin-top:.2rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.2rem 0}
+.step-card{display:block;background:var(--cream);border:1px solid var(--light-warm);border-radius:8px;padding:1rem 1.1rem;text-decoration:none;color:var(--dark)}
+.step-card:hover{border-color:var(--accent)}
+.step-card h4{margin:0 0 .3rem;color:#0e6e68;font-size:1rem}
+.step-card p{font-size:.9rem;line-height:1.55;margin:0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.6rem;margin:1rem 0 1.3rem}
+.chain span{position:relative;white-space:nowrap;background:var(--cream);border:1px solid var(--light-warm);border-radius:6px;padding:.45rem .8rem;font-size:.9rem}
+.chain span:not(:last-child)::after{content:"→";position:absolute;right:-1.25rem;color:var(--warm)}
+.finding-list{list-style:none;padding:0;margin:.8rem 0}
+.finding-list li{padding:.75rem 1rem .75rem 2.6rem;margin-bottom:.5rem;border-radius:6px;font-size:.95rem;position:relative;line-height:1.6;background:#ffffff;color:#4a3800}
+.finding-list li::before{content:"~";position:absolute;left:.88rem;top:.75rem;font-weight:700;color:#e65100}
+.impact-callout{border-left:4px solid var(--accent);background:var(--cream);padding:1rem 1.4rem;margin:1.5rem 0;border-radius:0 8px 8px 0;line-height:1.6}
+.plain{border:1px dashed var(--accent);border-radius:8px;padding:.85rem 1.1rem;margin:1rem 0;font-size:.95rem;line-height:1.6}
+.plain strong:first-child{color:var(--warm)}
+.disclaimer-box{background:#ffffff;border:1px solid #fde68a;border-left:5px solid #d97706;border-radius:6px;padding:14px 18px;margin:1.2rem 0;font-size:.93rem;color:#7a3410;line-height:1.6}
+.table-wrap{overflow-x:auto;margin:1.2rem 0}
+.data-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.data-table th,.data-table td{padding:9px 12px;border:1px solid var(--light-warm);text-align:left;vertical-align:top}
+.data-table th{background:var(--cream);font-weight:700}
+.data-table tr:nth-child(even) td{background:#ffffff}
+.data-table td.num,.data-table th.num{text-align:right;white-space:nowrap}
+.viz{margin:1.8rem 0;background:#fff;border:1px solid var(--light-warm);border-radius:8px;padding:1rem 1.1rem}
+.viz figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.6rem}
+.viz-title{font-weight:700;font-size:1.02rem}
+.badge{font-size:.72rem;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.b-real{color:#1b4a1b;background:#ffffff;border-color:#b7dcb7}
+.b-sim{color:#7a3410;background:#ffffff;border-color:#fde68a}
+.b-mix{color:#0f4a96;background:#eef5fe;border-color:#b6d5f8}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.86rem;color:#555;margin-bottom:.5rem}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.viz-scroll{overflow-x:auto}
+.viz svg{display:block;width:100%;height:auto;min-width:600px}
+.viz .grid{stroke:#e7e7e7;stroke-width:1}
+.viz .axis{stroke:#c2c2c2;stroke-width:1}
+.viz .marker{stroke:#8b7355;stroke-width:1}
+.viz text{fill:#666;font-size:13px}
+.viz text.tick{font-size:12px;font-variant-numeric:tabular-nums}
+.viz text.note-t{font-size:12px;fill:#8b7355}
+.viz text.cat,.viz text.val{fill:#191919}
+.viz .cross{stroke:#8b7355;stroke-width:1;opacity:0}
+.viz .hit:hover .cross{opacity:.7}
+.viz .bar:hover path,.viz .bar:focus path{opacity:.8}
+.viz .bar:focus{outline:none}
+.viz .bar:focus-visible text.cat{text-decoration:underline}
+.viz .read{font-size:.93rem;line-height:1.6;margin:.7rem 0 .3rem}
+.viz details summary{cursor:pointer;font-size:.86rem;color:var(--warm)}
+.viz details .table-wrap{max-height:320px;overflow:auto;margin:.6rem 0 0}
+.viz-tip{position:fixed;z-index:200;pointer-events:none;background:#fff;border:1px solid var(--light-warm);border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:.5rem .7rem;font-size:.85rem;line-height:1.45;max-width:260px}
+
+.content-col{min-width:0}
+.toc-sticky{position:sticky;top:6rem;background:var(--cream);border:1px solid var(--light-warm);border-radius:8px;padding:1.4rem;font-size:.86rem;max-height:calc(100vh - 8rem);overflow:auto}
+.toc-sticky h4{margin:0 0 .8rem;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase}
+.toc-sticky ul{list-style:none;padding:0;margin:0}
+.toc-sticky li{margin-bottom:.45rem}
+.toc-sticky a{color:var(--warm);text-decoration:none;display:block;line-height:1.4}
+.toc-sticky a:hover{color:var(--accent)}
+.project-section{scroll-margin-top:6rem}
+@media(max-width:1023px){.toc-col{padding:0 2rem 2rem}.toc-sticky{position:static;max-height:none}}
+@media(max-width:640px){nav{padding:1rem 1.25rem}.nav-links{display:none}.detail-hero{padding:6rem 1.25rem 2rem}.detail-hero h1{font-size:2rem}.toc-col{padding:0 1.25rem 2rem}.detail-container{padding:0 1.25rem 3rem}}
+</style>
+  </head>
+  <body class="detail-page-compact" data-tags="Business Analysis, SQL, DuckDB, OpenAPI">
+    <nav>
+      <a href="../index.html" class="nav-logo">Nam Phương</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Work</a></li>
+        <li><a href="../index.html">Contact</a></li>
+      </ul>
+      <a href="../index.html" class="back-btn"><span class="arrow">←</span> All Projects</a>
+    </nav>
+    <header class="detail-hero">
+      <div class="breadcrumb"><a href="../index.html">Portfolio</a> / <a href="../index.html">Projects</a> / <span>Project 12</span></div>
+      <h1>Theo dõi vận đơn và xử lý đơn giao trễ</h1>
+      <p style="font-size:1.15rem;color:var(--warm);max-width:820px;line-height:1.5;margin-top:.5rem">
+        Dự án phân tích nghiệp vụ (BA) cho một công ty logistics giả định: từ đo mức giao trễ bằng dữ liệu thật, đến viết yêu cầu, thiết kế, kế hoạch kiểm thử và xử lý một yêu cầu thay đổi. Viết theo đúng thứ tự công việc, dành cho cả người không chuyên.
+      </p>
+    </header>
+    <div class="with-toc">
+      <aside class="toc-col"><div class="toc-sticky"><h4>Mục Lục Dự Án</h4><ul><li><a href="#summary">Tóm tắt trong 1 phút</a></li><li><a href="#question">1. Bài toán và các bên liên quan</a></li><li><a href="#data">2. Dữ liệu lấy ở đâu</a></li><li><a href="#problem">3. Vấn đề lớn cỡ nào</a></li><li><a href="#people">4. Nghe các bên và tìm nguyên nhân</a></li><li><a href="#options">5. Chọn giải pháp</a></li><li><a href="#requirements">6. Viết yêu cầu</a></li><li><a href="#design">7. Thiết kế</a></li><li><a href="#flag">8. Điều đã thử mà không đạt</a></li><li><a href="#plan">9. Kế hoạch giao hàng và chỉ số đo</a></li><li><a href="#testing">10. Kiểm tra: nói thật về những gì chưa chạy</a></li><li><a href="#change">11. Một yêu cầu thay đổi đến muộn</a></li><li><a href="#quality">12. Làm sao tin được những con số này</a></li><li><a href="#limits">13. Giới hạn</a></li></ul></div></aside>
+      <div class="content-col"><main class="detail-container">
+<section class="project-section" id="summary"><h2>Tóm Tắt Trong 1 Phút</h2>
+<ul class="bullets">
+  <li><strong>Bối cảnh:</strong> một công ty vận chuyển giả định ở Brazil (Atlas Fulfillment) nhận hàng từ người bán, qua 6 kho trung chuyển và giao bằng 5 hãng vận chuyển. Thông tin theo dõi nằm rải rác ở cổng của từng hãng, email và bảng tính.</li>
+  <li><strong>Câu hỏi:</strong> giao trễ lớn cỡ nào, tập trung ở đâu, và hệ thống theo dõi đơn hàng nên có những gì để phát hiện và xử lý sớm?</li>
+  <li><strong>Vai trò của tôi:</strong> Business Analyst (BA). Tôi đi từ đo vấn đề bằng dữ liệu, nghe các bên liên quan, chọn giải pháp, viết yêu cầu và thiết kế, đến kế hoạch kiểm thử và xử lý một yêu cầu thay đổi.</li>
+  <li><strong>Kết quả:</strong> bộ tài liệu BA đầy đủ và truy vết được từ vấn đề đến test case (21 yêu cầu nghiệp vụ, 34 user story, 39 yêu cầu chức năng, 57 test case), kèm khuyến nghị trung thực: <em>chưa nên đưa vào vận hành</em> cho tới khi kiểm thử thật đạt.</li>
+</ul>
+<div class="disclaimer-box"><strong>Đọc trước khi xem số:</strong> <em>Atlas Fulfillment là công ty hư cấu.</em> Số đơn hàng, tỷ lệ trễ, điểm đánh giá lấy từ bộ dữ liệu thật <strong>Olist</strong> (thương mại điện tử Brazil, đã ẩn danh, giấy phép CC BY-NC-SA 4.0). Dữ liệu vận hành (kho, hãng giao, sự kiện vận chuyển), các cuộc phỏng vấn, chi phí và tốc độ làm việc của đội là <strong>giả lập</strong> và được ghi nhãn ở từng chỗ. Dự án <strong>chưa có phần mềm được xây</strong> và các mục tiêu chưa được đo ngoài đời thật.</div>
+<div class="metric-grid">
+  <div class="metric-card"><div class="metric-label">Đơn giao trễ</div><div class="metric-value">7,73%</div><div class="metric-sub">4.078 trên 52.777 đơn, 01 đến 08/2018 · thật</div></div>
+  <div class="metric-card"><div class="metric-label">Tháng vượt trần 8%</div><div class="metric-value">3 / 20</div><div class="metric-sub">tệ nhất 18,96% (03/2018) · thật</div></div>
+  <div class="metric-card"><div class="metric-label">Vùng Northeast trễ</div><div class="metric-value">14,44%</div><div class="metric-sub">so với 6,95% ở Southeast · thật</div></div>
+  <div class="metric-card"><div class="metric-label">Kiểm thử đã chạy</div><div class="metric-value">34 / 57</div><div class="metric-sub">đạt 34, lỗi 1, chưa chạy 22 (chưa có phần mềm)</div></div>
+</div>
+<h3>Đường đi của dự án</h3>
+<p>Dự án đi theo đúng thứ tự công việc của một BA: <strong>hiểu vấn đề → chọn cách giải → viết yêu cầu → thiết kế → kiểm tra → xử lý thay đổi</strong>.</p>
+<div class="steps">
+  <a class="step-card" href="#problem"><h4>① Đo vấn đề</h4><p>Trễ bao nhiêu, ở đâu, tốn gì.</p></a>
+  <a class="step-card" href="#people"><h4>② Nghe các bên</h4><p>Ai muốn gì, đau ở đâu, vì sao.</p></a>
+  <a class="step-card" href="#options"><h4>③ Chọn giải pháp</h4><p>So bốn cách, nói rõ rủi ro.</p></a>
+  <a class="step-card" href="#requirements"><h4>④ Viết yêu cầu</h4><p>Từ nhu cầu đến từng tiêu chí chấp nhận.</p></a>
+  <a class="step-card" href="#design"><h4>⑤ Thiết kế</h4><p>Dữ liệu, trạng thái, API, màn hình.</p></a>
+  <a class="step-card" href="#testing"><h4>⑥ Kiểm tra</h4><p>Kế hoạch thử và kết quả thật thà.</p></a>
+  <a class="step-card" href="#change"><h4>⑦ Xử lý thay đổi</h4><p>Một yêu cầu mới đến muộn.</p></a>
+</div></section>
+
+<section class="project-section" id="question"><h2>1. Bài Toán Và Các Bên Liên Quan</h2>
+<p>Khách đặt hàng online, hàng đi từ người bán, qua kho trung chuyển, rồi tới tay khách. Nếu một đơn bị kẹt ở đâu đó mà không ai biết sớm, khách phải hỏi "đơn của tôi đâu?", nhân viên chăm sóc khách hàng phải mở 3 đến 4 công cụ để tìm, và đơn giao trễ kéo điểm đánh giá xuống.</p>
+<div class="chain"><span>Người bán giao hàng</span><span>Kho trung chuyển</span><span>Vận chuyển giữa kho</span><span>Giao tận nhà</span><span>Khách đánh giá</span></div>
+<p>Dự án giả định 13 bên liên quan. Mỗi bên cần một điều khác nhau, và việc của BA là biến những điều đó thành yêu cầu đo được:</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Bên liên quan (giả lập)</th><th>Điều họ cần</th></tr></thead><tbody>
+<tr><td>Giám đốc vận hành (người bảo trợ)</td><td>Một con số tổng, không tháng nào quá tệ, quyết định có đầu tư hay không</td></tr>
+<tr><td>Trưởng bộ phận vận tải</td><td>Xem theo tuyến, giảm trễ ở vùng xa, quyết định đổi hãng vận chuyển</td></tr>
+<tr><td>Quản lý kho trung chuyển</td><td>Danh sách đơn có vấn đề vừa sức, có người phụ trách và hạn xử lý</td></tr>
+<tr><td>Trưởng nhóm chăm sóc khách hàng</td><td>Trả lời "đơn của tôi đâu" ở một nơi, báo khách sớm khi sắp trễ</td></tr>
+<tr><td>Quản lý hãng vận chuyển, tài chính, IT, người bán, pháp lý</td><td>So sánh công bằng giữa các hãng, chi phí, tích hợp, danh sách người bán giao muộn, tuân thủ luật dữ liệu cá nhân</td></tr>
+</tbody></table></div></section>
+
+<section class="project-section" id="data"><h2>2. Dữ Liệu Lấy Ở Đâu</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Phần dữ liệu</th><th>Nguồn</th><th>Nhãn</th><th>Dùng để</th></tr></thead><tbody>
+<tr><td>Đơn hàng, ngày hứa giao, ngày giao thật, vùng, điểm đánh giá, người bán (~100 nghìn đơn, 2016 đến 2018)</td><td>Olist (Kaggle)</td><td><span class="badge b-real">Thật</span></td><td>Đo mức trễ, vùng, điểm đánh giá</td></tr>
+<tr><td>Kho trung chuyển, hãng vận chuyển, sự kiện vận chuyển, ngoại lệ, ticket hỏi đơn hàng, chi phí</td><td>Chương trình sinh dữ liệu có hạt giống cố định, bám vào mã và thời gian thật</td><td><span class="badge b-sim">Giả lập</span></td><td>Thiết kế xử lý ngoại lệ, so sánh hãng, ticket</td></tr>
+<tr><td>Phỏng vấn, tên người, chi phí giải pháp, tốc độ làm việc của đội</td><td>Viết tay, có gắn nhãn</td><td><span class="badge b-sim">Giả lập</span></td><td>Minh họa kỹ thuật làm việc của BA</td></tr>
+</tbody></table></div>
+<p>Dữ liệu thật không có thông tin vận hành, nên phần đó phải <strong>mô phỏng</strong>. Để không nhầm giả định với bằng chứng, mỗi con số giả lập đều ghi nhãn, và dữ liệu giả lập được kiểm bằng 19 bài test tự động (ví dụ: số lần giao thất bại tối đa là 2). Tôi chỉ dùng dữ liệu giả lập để <em>thiết kế</em>, không dùng để kết luận về một doanh nghiệp thật.</p></section>
+
+<section class="project-section" id="problem"><h2>3. Vấn Đề Lớn Cỡ Nào</h2>
+<p>Định nghĩa thống nhất: đơn là <strong>trễ</strong> khi ngày giao thực tế lớn hơn ngày dự kiến. Trên cửa sổ 8 tháng đầy đủ gần nhất, <strong>7,73%</strong> đơn bị trễ. Con số trung bình này đánh lừa, vì vấn đề nằm ở vài tháng cực xấu:</p>
+<figure class="viz"><figcaption><span class="viz-title">Hình 1. Giao trễ do vài tháng đột biến</span><span class="badge b-real">Dữ liệu thật</span></figcaption>
+<img src="project_control_tower/img/cover.png" alt="Tỷ lệ đơn giao trễ theo tháng mua; ba tháng 11/2017, 02/2018, 03/2018 vượt trần 8%" loading="lazy" style="display:block;width:100%;height:auto;border-radius:4px">
+<p class="read"><strong>Cách đọc:</strong> mỗi cột là một tháng. Phần lớn các tháng chỉ khoảng 1 đến 7%, nhưng ba tháng đỏ vượt trần 8%, tệ nhất 03/2018 lên tới 18,96%. Vì vậy mục tiêu của dự án là "không tháng nào quá 8%", chứ không chỉ "giảm trung bình".</p></figure>
+<figure class="viz"><figcaption><span class="viz-title">Hình 2. Vùng xa trễ nhiều hơn</span><span class="badge b-real">Dữ liệu thật</span></figcaption>
+<img src="project_control_tower/img/late-by-region.png" alt="Tỷ lệ giao trễ theo vùng: Đông Bắc 14,44%, Bắc 12,36%, Southeast 6,95%" loading="lazy" style="display:block;width:100%;height:auto;border-radius:4px">
+<p class="read"><strong>Cách đọc:</strong> Northeast trễ 14,44%, gấp hơn hai lần Southeast (6,95%). Riêng bang Rio de Janeiro có nhiều đơn trễ nhất, nhưng khoảng 68,5% số đơn trễ của bang rơi vào hai tháng đột biến. Nếu chỉ nhìn một con số, ta dễ hiểu sai: Rio cần kế hoạch cho tháng cao điểm, còn Northeast mới là vấn đề thường trực.</p></figure>
+<figure class="viz"><figcaption><span class="viz-title">Hình 3. Trễ càng lâu, khách chấm càng thấp</span><span class="badge b-real">Dữ liệu thật</span></figcaption>
+<img src="project_control_tower/img/review-by-lateness.png" alt="Điểm đánh giá trung bình: đúng hạn 4,29; trễ 1 đến 3 ngày 3,29; 4 đến 7 ngày 2,10; 8 đến 14 ngày 1,67" loading="lazy" style="display:block;width:100%;height:auto;border-radius:4px">
+<p class="read"><strong>Cách đọc:</strong> đơn đúng hạn được chấm 4,29 trên 5, còn đơn trễ từ 4 ngày trở lên chỉ khoảng 2,1 hoặc thấp hơn. Trễ chỉ 1 đến 3 ngày cũng đã làm 32% đơn bị chấm 1 đến 2 sao.</p></figure>
+<div class="plain"><strong>Một điều tôi cố ý không kết luận:</strong> đơn có người bán giao hàng cho hãng vận chuyển muộn thì trễ 20,82%, so với 5,38% ở đơn giao đúng hạn (gấp 3,87 lần). Đó là <em>tương quan</em>. Tôi không viết "người bán gây ra trễ", vì đơn vốn đã chậm cũng có thể làm lộ việc bàn giao muộn, và bộ phận Seller Success phản đối cách đọc đó. Yêu cầu vẫn giữ cờ cảnh báo người bán vì chi phí thấp, nhưng không cam kết kết quả giảm trễ.</div></section>
+
+<section class="project-section" id="people"><h2>4. Nghe Các Bên Và Tìm Nguyên Nhân</h2>
+<p>Tôi lập kế hoạch phỏng vấn cho 8 vai trò (phỏng vấn là <strong>giả lập</strong>), ghi từng phát biểu thành một "giả thuyết" có mã, rồi <em>kiểm lại bằng dữ liệu</em>. Ví dụ: trực giác cho rằng Rio de Janeiro là điểm nóng; dữ liệu cho thấy phần lớn đơn trễ của bang này nằm ở hai tháng đột biến, nên bảng điều khiển phải tách tháng đột biến ra khỏi các tháng còn lại.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Bước</th><th>Kết quả</th></tr></thead><tbody>
+<tr><td>Vẽ quy trình hiện tại</td><td>Quy trình hiện tại theo từng giai đoạn, chỉ ra điểm mù: không có dòng thời gian chung cho một đơn</td></tr>
+<tr><td>Liệt kê và chấm điểm vấn đề</td><td>12 vấn đề (pain point), mỗi vấn đề gắn nguồn bằng chứng</td></tr>
+<tr><td>Tìm nguyên nhân gốc</td><td>9 nguyên nhân gốc, mỗi cái ghi rõ bằng chứng là dữ liệu thật hay giả lập</td></tr>
+<tr><td>Phân tích dữ liệu</td><td>17 truy vấn SQL, 11 biểu đồ, 11 phát hiện</td></tr>
+</tbody></table></div></section>
+
+<section class="project-section" id="options"><h2>5. Chọn Giải Pháp</h2>
+<p>Tôi so sánh bốn phương án, chấm điểm theo 7 tiêu chí có trọng số (chi phí, thời gian ra giá trị, mức đáp ứng yêu cầu, công sức tích hợp, khả năng mở rộng, rủi ro, bị phụ thuộc nhà cung cấp) và tính hiệu quả tài chính trong 3 năm theo nhiều kịch bản. Chi phí và tỷ lệ thu lợi là <strong>giả lập</strong>; số đơn là thật.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Phương án</th><th class="num">Chi phí 3 năm (R$)</th><th class="num">Điểm có trọng số (/5)</th><th class="num">NPV 10% (R$)</th></tr></thead><tbody>
+<tr><td>Không làm gì</td><td class="num">0</td><td class="num">2,75</td><td class="num">0</td></tr>
+<tr><td>Cải tiến quy trình (họp giao ban, danh sách người bán giao muộn, bảng tính)</td><td class="num">25.000</td><td class="num">3,75</td><td class="num">+3.703</td></tr>
+<tr><td>Mua phần mềm theo dõi vận đơn</td><td class="num">210.000</td><td class="num">2,80</td><td class="num">−114.397</td></tr>
+<tr><td>Tự xây module theo dõi (Control Tower)</td><td class="num">160.000</td><td class="num">3,15</td><td class="num">−43.957</td></tr>
+</tbody></table></div>
+<p>Phương án cải tiến quy trình điểm cao nhất, nhưng <strong>không qua bộ lọc bắt buộc</strong> "đáp ứng yêu cầu ở mức 3 trở lên" vì không có cờ cảnh báo sớm. Sau bộ lọc, tự xây xếp thứ nhất và mua phần mềm xếp thứ hai.</p>
+<div class="impact-callout"><strong>Đề xuất hai giai đoạn, và nói thẳng về con số.</strong> NPV của phương án cải tiến quy trình chỉ dương nhẹ ở kịch bản cơ sở, còn mua phần mềm và tự xây không bao giờ có NPV cao nhất trong 12 tổ hợp kịch bản; nghĩa là tiền không phân biệt rõ các phương án. Vì vậy tôi dựa vào cấu trúc rủi ro, không dựa vào lợi nhuận: bắt đầu bằng phương án rẻ nhất (lỗ tối đa R$ 25.000, đảo ngược được), rồi chỉ quyết định tự xây có điều kiện sau cổng đánh giá ở tuần thứ 6.</div></section>
+
+<section class="project-section" id="requirements"><h2>6. Viết Yêu Cầu</h2>
+<p>Từ vấn đề, tôi viết các tầng yêu cầu, mỗi tầng trả lời một câu hỏi khác nhau và đều truy ngược được về vấn đề gốc:</p>
+<div class="chain"><span>Vấn đề (12)</span><span>Yêu cầu nghiệp vụ (21)</span><span>User story (34)</span><span>Yêu cầu chức năng (39)</span><span>Test case (57)</span></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Loại</th><th class="num">Số lượng</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td>Yêu cầu nghiệp vụ (cần gì, không nói cách làm)</td><td class="num">21</td><td>Nhìn thấy dòng thời gian của một lô hàng ở một nơi (xem BR-001)</td></tr>
+<tr><td>Quy tắc nghiệp vụ</td><td class="num">21</td><td>Một đơn giao thất bại tối đa 2 lần, sau đó phải hoàn về người bán</td></tr>
+<tr><td>Yêu cầu phi chức năng</td><td class="num">16</td><td>Sự kiện từ hãng vận chuyển phải hiện trên dòng thời gian trong tối đa 5 đến 15 phút (p95, tùy kênh dữ liệu); màn hình tra cứu trả kết quả trong 3 giây (p95)</td></tr>
+<tr><td>Use case</td><td class="num">9</td><td>Xử lý đơn có vấn đề, thông báo cho khách</td></tr>
+</tbody></table></div>
+<p><strong>Ví dụ một user story có tiêu chí chấp nhận:</strong> <em>"Là nhân viên chăm sóc khách hàng, tôi muốn thấy trạng thái hiện tại và ngày dự kiến trên một màn hình để trả lời khách mà không phải hỏi hãng vận chuyển."</em> Tiêu chí: khi mở một đơn đang vận chuyển, màn hình hiển thị trạng thái, ngày dự kiến và sự kiện cuối kèm thời điểm; với đơn nhiều người bán, trạng thái của đơn là trạng thái <em>xấu nhất</em> của các mặt hàng.</p>
+<p>Ưu tiên theo MoSCoW; việc bắt buộc vào bản phát hành đầu, phần còn lại xếp vào các bản sau. Một script tự động kiểm tra mọi yêu cầu đều có test case, và mọi mã tham chiếu đều tồn tại.</p></section>
+
+<section class="project-section" id="design"><h2>7. Thiết Kế</h2>
+<ul class="bullets">
+  <li><strong>Mô hình dữ liệu:</strong> 22 thực thể (lô hàng, sự kiện, ngoại lệ, cảnh báo, thông báo, hãng vận chuyển...) kèm từ điển dữ liệu từng trường.</li>
+  <li><strong>Máy trạng thái:</strong> các trạng thái của một lô hàng và điều kiện chuyển; các chuyển trạng thái được kiểm bằng script trên dữ liệu giả lập.</li>
+  <li><strong>Hợp đồng giao tiếp (API):</strong> 15 đường dẫn mô tả bằng OpenAPI, gồm cả mã lỗi.</li>
+  <li><strong>Màn hình:</strong> 13 wireframe dùng dữ liệu mẫu và kết quả phân tích thật, 4 luồng người dùng có phân làn trách nhiệm, 16 thông điệp lỗi.</li>
+  <li><strong>Quy tắc cảnh báo:</strong> cờ "người bán bàn giao muộn", cờ "sắp trễ", đơn ngoại lệ có mức ưu tiên P1/P2/P3, hạn xử lý theo giờ làm việc và leo thang khi quá hạn.</li>
+</ul></section>
+
+<section class="project-section" id="flag"><h2>8. Điều Đã Thử Mà Không Đạt</h2>
+<p>Mục tiêu của dự án có một cờ "sắp trễ" phải bắt được ít nhất 80% đơn trễ (recall) và trong số đơn bị gắn cờ ít nhất 40% thật sự trễ (precision). Tôi thử sáu quy tắc đơn giản chỉ dùng thông tin có ngay lúc hãng lấy hàng:</p>
+<figure class="viz"><figcaption><span class="viz-title">Hình 4. Sáu quy tắc cờ cảnh báo đơn giản</span><span class="badge b-real">Dữ liệu thật</span></figcaption>
+<img src="project_control_tower/img/early-warning-rules.png" alt="Recall và precision của sáu quy tắc, không quy tắc nào đạt cả hai ngưỡng 80% và 40%" loading="lazy" style="display:block;width:100%;height:auto;border-radius:4px">
+<p class="read"><strong>Cách đọc:</strong> quy tắc bắt được nhiều đơn trễ nhất (R4, độ phủ 65,8%) lại gắn cờ sai quá nhiều (chỉ 14,3% cờ đúng). Quy tắc chính xác nhất (R2, 32,8%) chỉ bắt được 15,55% đơn trễ. Không quy tắc nào đạt cả hai ngưỡng, và đây còn là kết quả trên chính dữ liệu dùng để chọn quy tắc, nên thực tế còn kém hơn.</p></figure>
+<p>Thay vì "chỉnh ngưỡng cho đẹp", tôi hạ ưu tiên của cờ này sang bản phát hành sau, ghi mục tiêu đó là <strong>rủi ro cao</strong> và đề xuất thử lại trên dữ liệu thật của công ty khi có.</p></section>
+
+<section class="project-section" id="plan"><h2>9. Kế Hoạch Giao Hàng Và Chỉ Số Đo</h2>
+<ul class="bullets">
+  <li><strong>Backlog:</strong> 7 epic, các story và 3 việc khảo sát, xuất ra tệp CSV nhập được vào Jira.</li>
+  <li><strong>Phát hành:</strong> bản R1 gồm 19 story (49 điểm); các bản sau (R1.1 và R2) xếp phần còn lại, tổng 100 điểm. Tốc độ làm việc của đội là <em>giả định</em>, nên kế hoạch có sẵn thứ tự cắt việc khi đội chậm hơn.</li>
+  <li><strong>12 chỉ số (KPI)</strong> có định nghĩa, nguồn dữ liệu, mức hiện tại và mục tiêu, kèm bảng điều khiển tĩnh.</li>
+</ul></section>
+
+<section class="project-section" id="testing"><h2>10. Kiểm Tra: Nói Thật Về Những Gì Chưa Chạy</h2>
+<p>Vì chưa có phần mềm, tôi không thể kiểm thử người dùng thật. Tôi làm những gì làm được: viết 57 test case, chạy các quy tắc nghiệp vụ trên dữ liệu, và duyệt từng wireframe bằng script xem có đủ các phần tử mà tiêu chí chấp nhận cần không.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Loại</th><th class="num">Số test</th><th class="num">Đạt</th><th class="num">Lỗi (phát hiện)</th><th class="num">Chưa chạy</th></tr></thead><tbody>
+<tr><td>Chạy quy tắc trên dữ liệu</td><td class="num">19</td><td class="num">18</td><td class="num">1</td><td class="num">0</td></tr>
+<tr><td>Duyệt wireframe bằng script</td><td class="num">16</td><td class="num">16</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>Cần phần mềm chạy thật</td><td class="num">22</td><td class="num">0</td><td class="num">0</td><td class="num">22</td></tr>
+<tr><td><strong>Tổng</strong></td><td class="num"><strong>57</strong></td><td class="num"><strong>34</strong></td><td class="num"><strong>1</strong></td><td class="num"><strong>22</strong></td></tr>
+</tbody></table></div>
+<p><strong>Bốn lỗi phát hiện từ trước khi xây:</strong> (1) ngưỡng "không có sự kiện" tạo ra khối lượng đơn ngoại lệ lớn hơn năng lực xử lý giả định; (2) một quy tắc viết mơ hồ ở đúng giá trị biên, đã sửa; (3) màn hình tổng quan thiếu chỗ ghi quyết định cho tháng cao điểm, đã sửa; (4) quy tắc cờ sắp trễ không đạt mục tiêu (mục 8).</p>
+<div class="impact-callout"><strong>Khuyến nghị:</strong> chưa nên đưa vào vận hành cho tới khi vòng kiểm thử thật đạt tiêu chí đã đặt ra. "Đạt" ở mức quy tắc hoặc wireframe không có nghĩa là hệ thống đúng.</div></section>
+
+<section class="project-section" id="change"><h2>11. Một Yêu Cầu Thay Đổi Đến Muộn</h2>
+<p>Sau khi chuẩn bị kiểm thử, trưởng nhóm chăm sóc khách hàng (giả lập) đề nghị: <em>khách tự đổi lịch giao qua một đường dẫn sau lần giao thất bại đầu tiên</em>, vì lô giao thất bại có nhiều ticket hỏi đơn hàng hơn. Tôi xử lý theo đúng quy trình thay đổi: nêu yêu cầu, bằng chứng, tác động theo từng mã tài liệu, ba phương án và quyết định.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Nhóm lô hàng</th><th class="num">Ticket hỏi đơn / 100 lô, <em>không</em> giao thất bại</th><th class="num">Ticket hỏi đơn / 100 lô, <em>có</em> giao thất bại</th></tr></thead><tbody>
+<tr><td>Giao đúng hạn</td><td class="num">3,00</td><td class="num">2,52</td></tr>
+<tr><td>Giao trễ</td><td class="num">38,82</td><td class="num">39,47</td></tr>
+<tr><td><strong>Gộp chung</strong></td><td class="num"><strong>5,18</strong></td><td class="num"><strong>13,17</strong></td></tr>
+</tbody></table></div>
+<p class="read"><strong>Cách đọc (dữ liệu giả lập):</strong> nhìn gộp, lô giao thất bại có ticket gấp 2,5 lần (13,17 so với 5,18), nên yêu cầu nghe rất hợp lý. Nhưng khi tách theo "có trễ hay không", lần thất bại <em>không làm tăng</em> ticket; chính việc <strong>giao trễ</strong> mới làm tăng. Lô thất bại thường bị trễ nên bị gộp lẫn. Phần lợi ích tối đa chỉ khoảng 3,6% tổng ticket hỏi đơn hàng.</p>
+<div class="impact-callout"><strong>Quyết định (hội đồng thay đổi giả lập): hoãn sang bản phát hành sau</strong>, vì phạm vi bản đầu đã khóa, kiểm thử đang chạy, tin nhắn có đường dẫn cần phê duyệt pháp lý về dữ liệu cá nhân và lợi ích chưa tách được khỏi hiệu ứng của việc trễ. Tôi vẫn ghi sẵn yêu cầu (1 yêu cầu nghiệp vụ, 1 user story, 1 quy tắc, 1 yêu cầu phi chức năng, 2 yêu cầu chức năng, 2 API, 6 test case) và đặt điều kiện: đo lại bằng dữ liệu thật, tách theo trễ và đúng hạn, trước khi xây. Nhật ký thay đổi ghi lại mọi lần sửa phiên bản tài liệu.</div></section>
+
+<section class="project-section" id="quality"><h2>12. Làm Sao Tin Được Những Con Số Này</h2>
+<ul class="bullets">
+  <li><strong>Mọi con số truy được về câu SQL hoặc script</strong> trong dự án; số giả lập luôn có nhãn.</li>
+  <li><strong>Một script truy vết</strong> kiểm 21 yêu cầu nghiệp vụ, 34 user story, 39 yêu cầu chức năng, đều có dòng trong ma trận truy vết và test case.</li>
+  <li><strong>26 bài test tự động</strong> (dữ liệu giả lập, quy tắc nghiệp vụ, truy vết, hợp đồng API) và kiểm tra cấu trúc từng sản phẩm.</li>
+  <li><strong>Mỗi giai đoạn được một người chấm độc lập</strong> theo thang 6 tiêu chí; điểm trung bình 4,10 trên 5 qua 17 giai đoạn, và các lỗi người chấm tìm ra (mốc thời gian sai, mẫu số lệch giữa hai tài liệu) đều được sửa.</li>
+  <li><strong>58 quyết định được ghi lại</strong> kèm lý do và đánh đổi.</li>
+</ul>
+<p><strong>Công cụ:</strong> Python (pandas, NumPy), SQL, DuckDB, matplotlib, plotly, pytest, OpenAPI, Mermaid, Markdown. Có dùng trợ lý lập trình AI (Claude Code) để soạn thảo và viết script; tôi chịu trách nhiệm về lựa chọn phạm vi, kiểm tra số liệu và các quyết định.</p></section>
+
+<section class="project-section" id="limits"><h2>13. Giới Hạn</h2>
+<ul class="finding-list">
+  <li class="note">Công ty, phỏng vấn, chi phí và dữ liệu vận hành là giả lập: dự án chứng minh <em>cách làm</em> của một BA, không nói gì về một doanh nghiệp thật.</li>
+  <li class="note">Chưa có phần mềm: 22 test case chưa chạy, các mục tiêu (không tháng nào trễ quá 8%, Northeast ≤ 9,4%, giảm 30% ticket) chưa được đo.</li>
+  <li class="note">Cờ cảnh báo sắp trễ chưa đạt mục tiêu với các quy tắc đơn giản; cần dữ liệu thật để thử lại.</li>
+  <li class="note">Một số tham số là giả định: năng lực xử lý ngoại lệ mỗi ngày, ngưỡng "không có sự kiện", tốc độ làm việc của đội.</li>
+  <li class="note">Ý nghĩa cho thị trường Việt Nam (thu hộ COD, địa chỉ không chuẩn, cao điểm 11.11 và 12.12, nhiều hãng vận chuyển) là suy luận của tôi, chưa kiểm chứng bằng dữ liệu Việt Nam.</li>
+</ul></section>
+
+</main></div></div>
+    <script src="../assets/js/quarto-detail.js"></script>
+</body>
+</html>

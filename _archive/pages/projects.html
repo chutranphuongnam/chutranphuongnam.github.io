@@ -1,0 +1,460 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Nam Phương</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<style>
+:root {
+  --font-body: "Times New Roman", Times, serif;
+  --font-heading: "Times New Roman", Times, serif;
+}
+.project-item[hidden]{display:none}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;background:var(--color-neutral-100);color:var(--color-text);font-family:var(--font-body);">
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px);">
+
+  <!-- NAV -->
+  <nav class="nav" style="padding:28px 0;">
+    <a href="../index.html" class="nav-brand">Nam Phương</a>
+    <div class="nav-links">
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="learning.html">Learning</a>
+      <a href="contact.html">Contact</a>
+      <a href="#cv" class="btn btn-secondary" style="font-size:14px;">Download CV</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header style="display:flex;flex-direction:column;gap:22px;padding:clamp(40px,7vw,88px) 0 clamp(36px,5vw,56px);max-width:720px;">
+    <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700);">Evidence of how I work</span>
+    <h1 style="margin:0;font-size:clamp(38px,5.4vw,62px);line-height:1.04;font-family:var(--font-heading);">Selected Projects</h1>
+    <p style="margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--color-neutral-800);max-width:560px;">Personal projects where I practice data engineering, analytics, and machine learning on real-world problems.</p>
+  </header>
+
+  <!-- FILTER BUTTONS -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;padding-bottom:32px;">
+    <button class="btn btn-primary filter-btn" data-filter="all" onclick="filterProjects('all')" type="button">All</button>
+    <button class="btn btn-secondary filter-btn" data-filter="data" onclick="filterProjects('data')" type="button">Data Analytics</button>
+    <button class="btn btn-secondary filter-btn" data-filter="engineering" onclick="filterProjects('engineering')" type="button">Data Engineering</button>
+    <button class="btn btn-secondary filter-btn" data-filter="ml" onclick="filterProjects('ml')" type="button">Machine Learning</button>
+  </div>
+
+  <!-- PROJECT GRID -->
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;padding-bottom:clamp(64px,9vw,112px);">
+
+    <!-- Project 01: Vinmec Diabetes Readmission -->
+    <div class="project-card project-item" data-tags="data,ml"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);color:var(--color-text);">
+      <!-- Flow thumbnail -->
+      <a href="portfolio-diabetes-readmission.html" style="text-decoration:none;display:block;">
+        <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+          <img src="project_vinmec/outputs/figures/model_roc_pr_curve.png" alt="Giảm Tỷ Lệ Tái Nhập Viện Đái Tháo Đường" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </a>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">01</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">Clinical Solution / BA</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">BUSINESS ANALYSIS</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-neutral-100);">HEALTHCARE ML</span>
+        </div>
+        <a href="portfolio-diabetes-readmission.html" style="text-decoration:none;color:inherit;">
+          <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;display:block;">Giảm Tỷ Lệ Tái Nhập Viện 30 Ngày Bệnh Nhân Đái Tháo Đường</span>
+        </a>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">Phân tích 99,343 lượt điều trị nội trú để tìm ra các yếu tố nguy cơ độc lập. Xây dựng mô hình máy học chia nhóm theo bệnh nhân phân tầng nhóm 20% nguy cơ cao nhất (tỷ lệ tái nhập 21.74%, gấp 3.3x nhóm thấp), thiết kế quy trình can thiệp chuyển tiếp 48h (PRD) và kế hoạch thử nghiệm lâm sàng A/B ($N=1,458$).</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>Python · XGBoost · Logistic Regression · Odds Ratio/Multivariate · A/B Testing · PRD Design</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:4px;">
+          <a href="project_vinmec/demo/risk_worklist_demo.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:15px;color:#fff;background:var(--color-accent-700);padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:600;">Trải nghiệm Worklist Demo ↗</a>
+          <a href="portfolio-diabetes-readmission.html" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);text-decoration:none;">Xem Case Study
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 02: Vinmec KSK Registration & RPA -->
+    <div class="project-card project-item" data-tags="data,engineering"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);color:var(--color-text);">
+      <a href="portfolio-ksk-dang-ky-rpa.html" style="text-decoration:none;display:block;">
+        <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+          <img src="project_ksk/img/cover.jpg" alt="Kiosk tự in phiếu khám sức khỏe (dữ liệu giả lập)" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </a>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">02</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">Healthcare Operations / BA</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">BUSINESS ANALYSIS</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-neutral-100);">RPA · PROTOTYPE</span>
+        </div>
+        <a href="portfolio-ksk-dang-ky-rpa.html" style="text-decoration:none;color:inherit;">
+          <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;display:block;">Hệ Thống Đăng Ký Khám Sức Khỏe &amp; Tự Động Nhập Hồ Sơ Vào OH</span>
+        </a>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">Khảo sát khâu tiếp nhận tại Khoa Y học gia đình (Vinmec), dựng prototype: khách đoàn và khách lẻ tự khai trên điện thoại, RPA nhập hồ sơ vào phần mềm OH theo nguyên tắc "thà dừng còn hơn ghi sai", kiosk tự in phiếu. Bộ tài liệu SRS (84 FR) · URD (41 UR) · 21 use case; 522 ca kiểm thử RPA trên bản mô phỏng OH.</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>Python · SQLite · HTML/CSS/JS · pywinauto (RPA) · python-docx · draw.io · PlantUML</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:4px;">
+          <a href="portfolio-ksk-dang-ky-rpa.html#video" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:15px;color:#fff;background:var(--color-accent-700);padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:600;">Xem video demo</a>
+          <a href="portfolio-ksk-dang-ky-rpa.html" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);text-decoration:none;">Xem Case Study
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 12: Theo dõi vận đơn và xử lý đơn giao trễ (Business Analyst) -->
+    <div class="project-card project-item" data-tags="data"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);color:var(--color-text);">
+      <a href="portfolio-control-tower-ba.html" style="text-decoration:none;display:block;">
+        <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+          <img src="project_control_tower/img/cover.png" alt="Tỷ lệ đơn giao trễ theo tháng, ba tháng đột biến vượt trần 8%" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </a>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">12</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">Business Analyst</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">BUSINESS ANALYSIS</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-neutral-100);">LOGISTICS</span>
+        </div>
+        <a href="portfolio-control-tower-ba.html" style="text-decoration:none;color:inherit;">
+          <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;display:block;">Theo dõi vận đơn và xử lý đơn giao trễ</span>
+        </a>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">Dự án BA cho một công ty logistics giả định: đo giao trễ trên dữ liệu thật của Olist (7,73% đơn trễ, tập trung ở 3 tháng đột biến), nghe các bên liên quan, chọn giải pháp, viết 21 yêu cầu nghiệp vụ, 34 user story, thiết kế, kế hoạch kiểm thử và xử lý một yêu cầu thay đổi. Vận hành, phỏng vấn, chi phí là giả lập; chưa có bản build.</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>SQL · DuckDB · Python · OpenAPI · Mermaid · pytest</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:4px;">
+          <a href="portfolio-control-tower-ba.html" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);text-decoration:none;">Xem Case Study
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 11: Gián đoạn chuỗi cung ứng và logistics TMĐT -->
+    <div class="project-card project-item" data-tags="data,engineering,ml"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);color:var(--color-text);">
+      <a href="portfolio-logipulse.html" style="text-decoration:none;display:block;">
+        <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+          <img src="project_logipulse/img/cover.png" alt="Số tàu qua Bab el-Mandeb, Suez và Mũi Hảo Vọng từ 2019 đến 2026" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </a>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">11</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">Supply Chain / Data Analyst</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">DATA ANALYTICS</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-neutral-100);">SUPPLY CHAIN</span>
+        </div>
+        <a href="portfolio-logipulse.html" style="text-decoration:none;color:inherit;">
+          <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;display:block;">Phân tích tác động gián đoạn chuỗi cung ứng tới logistics thương mại điện tử</span>
+        </a>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">Phân tích end-to-end cú sốc Biển Đỏ với một cửa hàng online Việt Nam: số tàu, GSCPI, thời tiết là dữ liệu thật; 539 nghìn đơn hàng là giả lập. Suy luận nhân quả (DiD, RDD), dự báo, tối ưu kho – hãng giao và dashboard Power BI 12 trang, trình bày tuần tự cho người không chuyên.</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>Python · SQL · DuckDB · dbt · LightGBM · SciPy · Power BI · GitHub Actions</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:4px;">
+          <a href="portfolio-logipulse.html" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);text-decoration:none;">Xem Case Study
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 10: Flood-It! Product Analytics -->
+    <div class="project-card project-item" data-tags="data"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);color:var(--color-text);">
+      <a href="portfolio-flood-it-analytics.html" style="text-decoration:none;display:block;">
+        <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+          <img src="project_floodit/img/cover.png" alt="Tỷ lệ quay lại hôm sau theo số ván thắng ở ngày đầu, game Flood-It!" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </a>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">10</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">Mobile App / Product Owner</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">PRODUCT ANALYTICS</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-neutral-100);">PRODUCT OWNER</span>
+        </div>
+        <a href="portfolio-flood-it-analytics.html" style="text-decoration:none;color:inherit;">
+          <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;display:block;">Vì Sao Người Chơi Mới Không Quay Lại? — Game Flood-It!</span>
+        </a>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">Phân tích 5,7 triệu sự kiện Firebase công khai trên BigQuery: chọn North Star Metric, sửa cách đo retention, dựng funnel và phát hiện người thắng được ván trong ngày đầu quay lại nhiều hơn (tương quan). Đề xuất tính năng “Ván đầu chắc thắng” với PRD, wireframe, 10 user story và kế hoạch A/B test (chưa chạy, chỉ có bản mô phỏng).</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>BigQuery · SQL · Python · Plotly · PRD · A/B Test Design</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:4px;">
+          <a href="project_floodit/dashboard.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:15px;color:#fff;background:var(--color-accent-700);padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:600;">Xem Dashboard ↗</a>
+          <a href="portfolio-flood-it-analytics.html" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);text-decoration:none;">Xem Case Study
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 09: Lark AI Ops Automation -->
+    <div class="project-card project-item" data-tags="data,engineering"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);color:var(--color-text);">
+      <a href="portfolio-lark-ai-ops.html" style="text-decoration:none;display:block;">
+        <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+          <img src="project_lark/img/cover.jpg" alt="Dashboard Tổng quan vận hành trên Lark Base (dữ liệu giả lập)" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </a>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">09</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">E-commerce Operations / BA</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">BUSINESS ANALYSIS</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-neutral-100);">AI · LARK BOT</span>
+        </div>
+        <a href="portfolio-lark-ai-ops.html" style="text-decoration:none;color:inherit;">
+          <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;display:block;">Tự Động Hóa Vận Hành TMĐT Trên Lark Với AI</span>
+        </a>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">Từ khảo sát as-is, BRD, BPMN 2.0 và test plan đến hệ thống 16 bảng chạy thật trên Lark: AI đọc hóa đơn (100% trên 60 HĐ dịch vụ) và đối chiếu 3 bên PO – Phiếu nhập – Hóa đơn (10/10 HĐ PO, dung sai ±2%), Lark Approval 2 luồng riêng, đối soát ngân hàng 240/240 giao dịch, quản lý tồn kho tính động từ thẻ kho &amp; làm sạch Excel tồn đầu kỳ (30/38 dòng), bot 8 lệnh. Đạt 66 unit test, 39/39 kiểm tra nghiệm thu &amp; E2E 8/8 PASS trên tenant Lark thật (dữ liệu giả lập).</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>Lark Base · Lark Approval · lark-cli · Python (lark-oapi, pandas, APScheduler) · Claude</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:4px;">
+          <a href="https://github.com/Nam-phuong624/lark-ai-ops-automation" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:15px;color:#fff;background:var(--color-accent-700);padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:600;">Mã nguồn ↗</a>
+          <a href="portfolio-lark-ai-ops.html" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);text-decoration:none;">Xem Case Study
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 03: Data Platform -->
+    <a href="portfolio-detail.html" class="project-card project-item" data-tags="data,engineering,ml"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);text-decoration:none;color:var(--color-text);">
+      <!-- Dashboard thumbnail -->
+      <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+        <img src="../img/cach-phan-loai-doanh-thu-trong-doanh-nghiep.webp" alt="Data Platform" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">03</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">Personal Project</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">DATA ANALYTICS</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-neutral-800);color:var(--color-neutral-100);">ENGINEERING</span>
+        </div>
+        <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;">Automated Data Platform for Multi-branch Business</span>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">Built an end-to-end automated data platform with Medallion architecture and ML-driven revenue forecasting (6–8% MAPE), providing deep visibility into ROI, LTV, and customer retention across branches.</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>PostgreSQL · Apache Airflow · Power BI · XGBoost · Prophet</span>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);padding-top:4px;">View Case Study
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Project 04: MLOps Platform -->
+    <a href="portfolio-detail2.html" class="project-card project-item" data-tags="engineering,ml"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);text-decoration:none;color:var(--color-text);">
+      <!-- Flow thumbnail -->
+      <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+        <img src="../img/home_feature-collections-mobile.webp" alt="MLOps Platform" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">04</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">Personal Project</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">DATA ANALYTICS</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-neutral-100);">MLOPS</span>
+        </div>
+        <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;">Real-time Movie Recommendation MLOps Platform</span>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">Architected a microservices MLOps platform for instant movie recommendations with hybrid batch &amp; streaming ingestion, automated ML lifecycle with model registry, and Grafana/Prometheus monitoring for drift detection.</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>Docker · Kafka · Redis · SVD Algorithm · Grafana · Prometheus · Airflow</span>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);padding-top:4px;">View Case Study
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Project 05: Credit Risk -->
+    <a href="portfolio-risk-analytics.html" class="project-card project-item" data-tags="data,ml"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);text-decoration:none;color:var(--color-text);">
+      <!-- Matrix thumbnail -->
+      <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+        <img src="../img/m4_macro_overlay.png" alt="Credit Risk Analytics" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">05</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">Personal Project</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">DATA ANALYTICS</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-neutral-100);">ML</span>
+        </div>
+        <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;">Credit Risk Analytics IFRS 9 ECL System</span>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">Risk analytics system on 2.26M Lending Club loans (2007–2018): PD Model AUC=0.9702, Early Warning System AUC=0.7412, and IFRS 9 ECL pipeline showing ML-PD detects $404M more in under-provisioned reserves vs. static PD.</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>Python · PySpark · Logistic Regression · XGBoost · IFRS 9/ECL · DuckDB · PostgreSQL</span>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);padding-top:4px;">View Case Study
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Project 06: NYC Taxi -->
+    <a href="portfolio-detail3.html" class="project-card project-item" data-tags="data,engineering,ml"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);text-decoration:none;color:var(--color-text);">
+      <!-- Funnel thumbnail -->
+      <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+        <img src="../img/kq_md_images/problem-objective_demand-by-hour_line-chart.png" alt="NYC Taxi Forecasting" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">06</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">Personal Project</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">DATA ANALYTICS</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-neutral-800);color:var(--color-neutral-100);">ENGINEERING</span>
+        </div>
+        <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;">NYC Taxi Demand Forecasting System</span>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">End-to-end Lakehouse with Spark, Kafka, and Delta Lake on MinIO; parallel batch and streaming pipelines; LightGBM &amp; LSTM for zone-hour demand forecasting; near real-time Streamlit inference dashboard.</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>Apache Spark · Kafka · Delta Lake · Docker Compose · LightGBM · LSTM · Streamlit</span>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);padding-top:4px;">View Case Study
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Project 07: E-Commerce Cart Abandonment -->
+    <a href="portfolio-cart-abandonment.html" class="project-card project-item" data-tags="data,ml"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);text-decoration:none;color:var(--color-text);">
+      <!-- Funnel thumbnail -->
+      <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+        <img src="../img/ecommerce/cohort_gmv.png" alt="E-Commerce Cart Abandonment Strategy" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">07</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">Personal Project</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">DATA ANALYTICS</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-neutral-100);">PRODUCT ANALYTICS</span>
+        </div>
+        <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;">Decoding E-Commerce Cart Abandonment: Product Strategy</span>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">Processed 110M events via DuckDB to uncover root causes behind $8.02M in Black Friday cart abandonment (Triple-Leak model). Designed targeted product interventions and real-time XGBoost model recovering ~$1.76M/sale with &gt;10x ROI.</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>DuckDB · Python · SQL · XGBoost · Funnel/Cohort Analytics · PRD Design</span>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);padding-top:4px;">View Case Study
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Project 08: ENGENIX AI CAD Platform -->
+    <div class="project-card project-item" data-tags="data,engineering,ml"
+       style="display:flex;flex-direction:column;gap:22px;padding:14px 14px 26px;border-radius:calc(var(--radius-lg)*1.3);background:var(--color-neutral-100);border:1.5px solid var(--color-neutral-300);color:var(--color-text);">
+      <!-- Flow thumbnail -->
+      <a href="portfolio/index.html" style="text-decoration:none;display:block;">
+        <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg);background-image:radial-gradient(circle,var(--color-neutral-400) 1.1px,transparent 1.3px);background-size:20px 20px;">
+          <img src="portfolio/portfolio_preview.png" alt="ENGENIX AI CAD Quantity Takeoff Platform" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </a>
+      <div style="display:flex;flex-direction:column;gap:16px;padding:0 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-heading);font-size:28px;line-height:1;color:var(--color-neutral-400);">08</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700);">Enterprise Project</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);">AI / FULL-STACK</span>
+          <span style="font-size:12px;letter-spacing:.12em;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--color-neutral-800);color:var(--color-neutral-100);">ENGINEERING</span>
+        </div>
+        <a href="portfolio/index.html" style="text-decoration:none;color:inherit;">
+          <span style="font-family:var(--font-heading);font-size:clamp(24px,2.4vw,28px);line-height:1.15;display:block;">ENGENIX — AI-Powered CAD Quantity Takeoff Platform</span>
+        </a>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-800);">Enterprise platform automating CAD quantity takeoff and construction cost estimation. Combines Computational Geometry (ezdxf + Shapely) with Agentic AI (GPT-4o-mini) to process architectural floor plans (.dwg, .dxf, vector .pdf) into complete BOMs in 15s with &gt;96% accuracy.</p>
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;">
+          <span style="font-weight:700;color:var(--color-neutral-700);">Tools</span>
+          <span>React 18 · TypeScript · FastAPI · Python · ezdxf · Shapely · OpenAI · PostgreSQL</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:4px;">
+          <a href="https://c4-app-059.vercel.app/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:15px;color:#fff;background:var(--color-accent-700);padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:600;">Trải nghiệm Live App ↗</a>
+          <a href="portfolio/index.html" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700);text-decoration:none;">Chi tiết Showcase
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" style="display:flex;flex-direction:column;gap:28px;padding:clamp(36px,5vw,56px);margin-bottom:40px;border-radius:calc(var(--radius-lg)*1.4);background:var(--color-neutral-900);color:var(--color-neutral-100);">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:620px;">
+      <h2 style="margin:0;font-size:clamp(28px,3.4vw,40px);font-family:var(--font-heading);color:var(--color-neutral-100);">Let's talk</h2>
+      <p style="margin:0;font-size:17px;color:var(--color-neutral-300);">I'm looking for internship and entry-level opportunities in data analytics and data engineering.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      <a href="mailto:tranphuongnam932004@gmail.com" class="btn btn-primary" style="font-size:15px;padding:12px 22px;">tranphuongnam932004@gmail.com</a>
+      <a href="https://linkedin.com/in/chutranphuongnam" class="btn" style="font-size:15px;padding:12px 22px;color:var(--color-neutral-100);border-color:var(--color-neutral-700);">LinkedIn</a>
+      <a href="https://github.com/Nam-phuong624" class="btn" style="font-size:15px;padding:12px 22px;color:var(--color-neutral-100);border-color:var(--color-neutral-700);">GitHub</a>
+    </div>
+    <span style="font-size:13px;color:var(--color-neutral-500);">© 2026 Chử Trần Phương Nam</span>
+  </footer>
+
+</div>
+</div>
+
+<script>
+function filterProjects(tag) {
+  document.querySelectorAll('.project-item').forEach(el => {
+    el.hidden = !(tag === 'all' || el.dataset.tags.split(',').includes(tag));
+  });
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    const active = btn.dataset.filter === tag;
+    btn.className = (active ? 'btn btn-primary' : 'btn btn-secondary') + ' filter-btn';
+  });
+}
+</script>
+</body>
+</html>
