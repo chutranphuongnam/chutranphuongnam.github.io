@@ -96,16 +96,16 @@
       </div>
       <h1>Vì Sao Người Chơi Mới Không Quay Lại?</h1>
       <p style="font-size: 1.15rem; color: var(--warm); max-width: 820px; line-height: 1.5; margin-top: 0.5rem;">
-        Phân tích sản phẩm cho game giải đố Flood-It! trên dữ liệu công khai của Google Firebase: đi từ một câu hỏi, qua số liệu, đến một đề xuất tính năng và cách kiểm chứng nó — viết theo đúng thứ tự đã làm, dành cho cả người không chuyên.
+        Phân tích sản phẩm cho game giải đố Flood-It! trên dữ liệu công khai của Google Firebase: đi từ câu hỏi, qua số liệu, đến đề xuất tính năng và cách kiểm chứng.
       </p>
     </header>
 
     <div class="with-toc">
       <aside class="toc-col">
         <div class="toc-sticky">
-          <h4>Mục Lục Dự Án</h4>
+          <h4>Mục lục</h4>
           <ul>
-            <li><a href="#summary">Tóm tắt trong 1 phút</a></li>
+            <li><a href="#summary">Tóm tắt</a></li>
             <li><a href="#question">1. Câu hỏi đặt ra</a></li>
             <li><a href="#data">2. Dữ liệu đang có</a></li>
             <li><a href="#metrics">3. Chọn thước đo</a></li>
@@ -125,48 +125,13 @@
       <div class="content-col">
         <main class="detail-container">
           <section class="project-section" id="summary">
-            <h2>Tóm Tắt Trong 1 Phút</h2>
+            <h2>Tóm tắt</h2>
             <ul style="padding-left: 1.4rem; line-height: 1.8; margin: 0.8rem 0;">
               <li><strong>Vấn đề:</strong> trong 100 người vừa cài game, chỉ khoảng 20 người quay lại chơi vào ngày hôm sau.</li>
               <li><strong>Phát hiện:</strong> người không thắng được ván nào trong ngày đầu rất hiếm khi quay lại.</li>
               <li><strong>Đề xuất:</strong> tính năng “Ván đầu chắc thắng” — ván đầu dễ hơn và có gợi ý nước đi.</li>
               <li><strong>Trạng thái:</strong> mới là đề xuất và kế hoạch thử nghiệm. <strong>Chưa phát triển, chưa chạy A/B test</strong>, nên chưa biết tính năng có hiệu quả hay không.</li>
             </ul>
-
-            <div class="metric-grid">
-              <div class="metric-card">
-                <div class="metric-label">Dữ liệu đã phân tích</div>
-                <div class="metric-value">5,7 triệu</div>
-                <div class="metric-sub">sự kiện · 15.175 người dùng · 114 ngày (2018)</div>
-              </div>
-              <div class="metric-card">
-                <div class="metric-label">Quay lại hôm sau (D1)</div>
-                <div class="metric-value">19,6%</div>
-                <div class="metric-sub">của 4.319 người mới; sau 7 ngày còn 5,3%</div>
-              </div>
-              <div class="metric-card">
-                <div class="metric-label">Ngày đầu chưa thắng ván nào</div>
-                <div class="metric-value">41%</div>
-                <div class="metric-sub">1.192 người chơi mà không thắng + 583 người không chơi</div>
-              </div>
-              <div class="metric-card">
-                <div class="metric-label">D1: chưa thắng so với thắng ≥ 10</div>
-                <div class="metric-value">11% · 44%</div>
-                <div class="metric-sub">đi cùng nhau, chưa chứng minh là nguyên nhân</div>
-              </div>
-            </div>
-
-            <h3>Đường đi của dự án</h3>
-            <div class="steps">
-              <a class="step-card" href="#question"><h4>① Hỏi</h4><p>Người mới rời đi ở đâu, vì sao?</p></a>
-              <a class="step-card" href="#data"><h4>② Lấy dữ liệu</h4><p>Mỗi thao tác trong game là một dòng ghi lại.</p></a>
-              <a class="step-card" href="#metrics"><h4>③ Chọn thước đo</h4><p>Thống nhất đo cái gì trước khi nhìn số.</p></a>
-              <a class="step-card" href="#journey"><h4>④ Tìm điểm rơi</h4><p>Đi theo người mới từ lúc mở app.</p></a>
-              <a class="step-card" href="#insight"><h4>⑤ Kiểm tra phát hiện</h4><p>Thử bác bỏ cách giải thích dễ dãi.</p></a>
-              <a class="step-card" href="#solution"><h4>⑥ Đề xuất</h4><p>Thiết kế tính năng, viết yêu cầu.</p></a>
-              <a class="step-card" href="#abtest"><h4>⑦ Lên kế hoạch thử</h4><p>Cách biết tính năng có thật sự giúp.</p></a>
-              <a class="step-card" href="#simulation"><h4>⑧ Tập dượt</h4><p>Mô phỏng để tìm chỗ yếu của kế hoạch.</p></a>
-            </div>
           </section>
 
           <section class="project-section" id="question">

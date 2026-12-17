@@ -6,7 +6,7 @@
     <title>Portfolio — Chấm điểm hồ sơ vay cầm cố đăng ký xe máy &amp; ô tô</title>
     <meta
       name="description"
-      content="Xây dựng quy trình chấm điểm rủi ro vỡ nợ, chọn ngưỡng duyệt hồ sơ có lợi nhất và giải thích lý do từ chối cho bối cảnh cho vay cầm cố giấy tờ xe tại Việt Nam — trình bày dễ hiểu cho cả người không chuyên."
+      content="Xây dựng quy trình chấm điểm rủi ro vỡ nợ, chọn ngưỡng duyệt hồ sơ có lợi nhất và giải thích lý do từ chối cho bối cảnh cho vay cầm cố giấy tờ xe tại Việt Nam."
     />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
@@ -82,16 +82,16 @@
       <div class="breadcrumb"><a href="../index.html">Portfolio</a> / <a href="../index.html#main">Projects</a> / <span>Project 13</span></div>
       <h1>Chấm điểm hồ sơ vay cầm cố đăng ký xe máy &amp; ô tô</h1>
       <p style="font-size:1.12rem;color:var(--warm);max-width:840px;line-height:1.55;margin-top:.5rem">
-        Làm sao để biết hồ sơ vay nào nên duyệt, hồ sơ nào rủi ro cao, duyệt từ mức điểm nào thì có lời nhất và giải thích lý do từ chối bằng tiếng Việt dễ hiểu? Dự án trình bày trọn vẹn từ bước xử lý dữ liệu thô bằng SQL đến chiến lược duyệt vay và giám sát rủi ro, dành cho cả người không chuyên.
+        Làm sao để biết hồ sơ vay nào nên duyệt, hồ sơ nào rủi ro cao, duyệt từ mức điểm nào thì có lời nhất và giải thích lý do từ chối bằng tiếng Việt? Dự án trình bày trọn vẹn từ bước xử lý dữ liệu thô bằng SQL đến chiến lược duyệt vay và giám sát rủi ro.
       </p>
     </header>
 
     <div class="with-toc">
       <aside class="toc-col">
         <div class="toc-sticky">
-          <h4>Mục Lục Dự Án</h4>
+          <h4>Mục lục</h4>
           <ul>
-            <li><a href="#summary">Tóm tắt trong 1 phút</a></li>
+            <li><a href="#summary">Tóm tắt</a></li>
             <li><a href="#problem">1. Bài toán &amp; 3 câu hỏi chính</a></li>
             <li><a href="#data">2. Dữ liệu thật &amp; phần mô phỏng</a></li>
             <li><a href="#features">3. Làm sạch &amp; ghép 8 bảng bằng SQL</a></li>
@@ -109,49 +109,12 @@
       <div class="content-col">
         <main class="detail-container">
           <section class="project-section" id="summary">
-            <h2>Tóm Tắt Trong 1 Phút</h2>
+            <h2>Tóm tắt</h2>
             <ul class="bullets">
               <li><strong>Bối cảnh:</strong> Một người mang đăng ký xe máy hoặc ô tô đến vay tiền. Nếu duyệt quá dễ thì nợ xấu tăng, còn nếu siết quá chặt thì mất đi nhiều khách hàng tốt sẵn sàng trả nợ đúng hạn.</li>
               <li><strong>Mục tiêu:</strong> Xây dựng hoàn chỉnh hệ thống chấm điểm tín dụng — từ khâu nạp dữ liệu gốc, tính đặc trưng, chọn mô hình chấm điểm, quy đổi ra lợi nhuận để đặt ngưỡng duyệt, đến tạo câu lý do từ chối tiếng Việt cho nhân viên phòng giao dịch.</li>
               <li><strong>Kết quả chính:</strong> Trên <strong>61.503 hồ sơ kiểm tra độc lập</strong>, mô hình chính LightGBM đạt <strong>AUC 0,7929</strong> (vượt thang điểm Scorecard truyền thống 0,7607). Ở cùng tỷ lệ nợ xấu 4,28%, mô hình chính duyệt được <strong>80,9%</strong> hồ sơ thay vì 74,4% (~4.000 hồ sơ tốt được giữ lại).</li>
             </ul>
-
-            <div class="disclaimer-box">
-              <strong>Đọc trước khi xem số:</strong> Dự án cá nhân này mô phỏng bối cảnh cho vay cầm cố đăng ký xe tại Việt Nam (tham chiếu một số chỉ số tài chính công bố của F88), nhưng <strong>không sử dụng dữ liệu thật của F88</strong> và <strong>chưa chạy với khách hàng thật</strong>. Dữ liệu hồ sơ và kết cục trả nợ thật lấy từ bộ <strong>Home Credit Default Risk</strong> (Kaggle); phần thu nhập VND, vùng miền, giá trị xe máy/ô tô và thu hồi nợ là <strong>mô phỏng</strong> theo quy tắc minh bạch, được tách riêng ở từng bảng dưới đây.
-            </div>
-
-            <div class="metric-grid">
-              <div class="metric-card">
-                <div class="metric-label">Khả năng phân biệt (AUC)</div>
-                <div class="metric-value">0,7929</div>
-                <div class="metric-sub">LightGBM (261 biến thật) · thật</div>
-              </div>
-              <div class="metric-card">
-                <div class="metric-label">Ngưỡng duyệt đề xuất</div>
-                <div class="metric-value">544 điểm</div>
-                <div class="metric-sub">Duyệt 80,9% · nợ xấu 4,28% (trần ≤ 5%)</div>
-              </div>
-              <div class="metric-card">
-                <div class="metric-label">Độ lệch xác suất (ECE)</div>
-                <div class="metric-value">0,0035</div>
-                <div class="metric-sub">Dự báo 7,97% vs. thực tế 8,07% · thật</div>
-              </div>
-              <div class="metric-card">
-                <div class="metric-label">Lợi nhuận kỳ vọng</div>
-                <div class="metric-value">168,9 tỷ</div>
-                <div class="metric-sub">VND trên 61.503 hồ sơ · mô phỏng</div>
-              </div>
-            </div>
-
-            <h3>Đường đi của dự án</h3>
-            <p>Quy trình 16 bước tự động đi từ dữ liệu thô đến quyết định kinh doanh:</p>
-            <div class="steps">
-              <a class="step-card" href="#data"><h4>① Tách bạch dữ liệu</h4><p>Dữ liệu thật làm lõi chấm điểm; lớp mô phỏng chỉ dùng tính tiền.</p></a>
-              <a class="step-card" href="#features"><h4>② Gom 8 bảng bằng SQL</h4><p>Chuyển hàng chục triệu dòng lịch sử thành 275 chỉ số/khách.</p></a>
-              <a class="step-card" href="#models"><h4>③ So sánh 4 mô hình</h4><p>LightGBM, Scorecard 25 biến, bỏ điểm ngoài và mạng GRU.</p></a>
-              <a class="step-card" href="#strategy"><h4>④ Đặt ngưỡng duyệt</h4><p>Cân bằng giữa lãi thu được, thu hồi xe và trần nợ xấu.</p></a>
-              <a class="step-card" href="#explain"><h4>⑤ Giải thích &amp; giám sát</h4><p>Xuất 3 lý do từ chối tiếng Việt, đo công bằng và lệch dữ liệu.</p></a>
-            </div>
           </section>
 
           <section class="project-section" id="problem">
@@ -278,7 +241,7 @@
                 loading="lazy"
               />
               <p class="read">
-                <strong>Cách đọc dễ hiểu:</strong> Chỉ số AUC đo khả năng xếp đúng người trả nợ tốt lên trên và người dễ vỡ nợ xuống dưới (0,5 là đoán bừa, 1,0 là hoàn hảo). Quan trọng hơn, ở cùng một ngưỡng chịu rủi ro là <strong>4,28% nợ xấu</strong>, LightGBM duyệt được tới <strong>80,9%</strong> hồ sơ, trong khi thang điểm Scorecard chỉ duyệt được <strong>74,4%</strong> — tức mô hình LightGBM giúp giữ lại thêm khoảng <strong>4.000 khách hàng</strong> trên tập 61.503 hồ sơ.
+                <strong>Cách đọc:</strong> Chỉ số AUC đo khả năng xếp đúng người trả nợ tốt lên trên và người dễ vỡ nợ xuống dưới (0,5 là đoán bừa, 1,0 là hoàn hảo). Quan trọng hơn, ở cùng một ngưỡng chịu rủi ro là <strong>4,28% nợ xấu</strong>, LightGBM duyệt được tới <strong>80,9%</strong> hồ sơ, trong khi thang điểm Scorecard chỉ duyệt được <strong>74,4%</strong> — tức mô hình LightGBM giúp giữ lại thêm khoảng <strong>4.000 khách hàng</strong> trên tập 61.503 hồ sơ.
               </p>
             </figure>
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio — Phân tích tác động gián đoạn chuỗi cung ứng tới logistics thương mại điện tử</title>
-    <meta name="description" content="Phân tích chuỗi cung ứng thương mại điện tử: từ số tàu qua Biển Đỏ (dữ liệu thật) đến hết hàng, giao trễ và khách quay lại (dữ liệu giả lập), trình bày tuần tự cho người không chuyên." />
+    <meta name="description" content="Phân tích chuỗi cung ứng thương mại điện tử: từ số tàu qua Biển Đỏ (dữ liệu thật) đến hết hàng, giao trễ và khách quay lại (dữ liệu giả lập)." />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/css/quarto-detail.css" />
     <style>
@@ -93,36 +93,19 @@
       <div class="breadcrumb"><a href="../index.html">Portfolio</a> / <a href="../index.html">Projects</a> / <span>Project 11</span></div>
       <h1>Phân tích tác động gián đoạn chuỗi cung ứng tới logistics thương mại điện tử</h1>
       <p style="font-size:1.15rem;color:var(--warm);max-width:820px;line-height:1.5;margin-top:.5rem">
-        Một con tàu đi vòng ở tận Biển Đỏ ảnh hưởng thế nào tới người mua hàng online ở Việt Nam? Dự án lần theo từng mắt xích, viết theo đúng thứ tự suy luận, dành cho cả người không chuyên.
+        Một con tàu đi vòng ở Biển Đỏ ảnh hưởng thế nào tới người mua hàng online ở Việt Nam? Dự án phân tích theo từng mắt xích của chuỗi cung ứng.
       </p>
     </header>
     <div class="with-toc">
-      <aside class="toc-col"><div class="toc-sticky"><h4>Mục Lục Dự Án</h4><ul><li><a href="#summary">Tóm tắt trong 1 phút</a></li><li><a href="#question">1. Câu chuyện và câu hỏi</a></li><li><a href="#data">2. Dữ liệu lấy ở đâu</a></li><li><a href="#clean">3. Dọn dữ liệu trước khi dùng</a></li><li><a href="#sea">4. Chuyện gì xảy ra ngoài biển</a></li><li><a href="#inbound">5. Hàng về chậm, cước đắt</a></li><li><a href="#shelf">6. Trên kệ: hết hàng</a></li><li><a href="#delivery">7. Trên đường giao</a></li><li><a href="#customer">8. Khách có quay lại?</a></li><li><a href="#money">9. Tiền đi đâu</a></li><li><a href="#ahead">10. Nhìn về phía trước</a></li><li><a href="#action">11. Nên làm gì</a></li><li><a href="#dashboard">12. Dashboard Power BI</a></li><li><a href="#quality">13. Làm sao tin được</a></li><li><a href="#limits">14. Giới hạn</a></li></ul></div></aside>
+      <aside class="toc-col"><div class="toc-sticky"><h4>Mục lục</h4><ul><li><a href="#summary">Tóm tắt</a></li><li><a href="#question">1. Câu chuyện và câu hỏi</a></li><li><a href="#data">2. Dữ liệu lấy ở đâu</a></li><li><a href="#clean">3. Dọn dữ liệu trước khi dùng</a></li><li><a href="#sea">4. Chuyện gì xảy ra ngoài biển</a></li><li><a href="#inbound">5. Hàng về chậm, cước đắt</a></li><li><a href="#shelf">6. Trên kệ: hết hàng</a></li><li><a href="#delivery">7. Trên đường giao</a></li><li><a href="#customer">8. Khách có quay lại?</a></li><li><a href="#money">9. Tiền đi đâu</a></li><li><a href="#ahead">10. Nhìn về phía trước</a></li><li><a href="#action">11. Nên làm gì</a></li><li><a href="#dashboard">12. Dashboard Power BI</a></li><li><a href="#quality">13. Làm sao tin được</a></li><li><a href="#limits">14. Giới hạn</a></li></ul></div></aside>
       <div class="content-col"><main class="detail-container">
-<section class="project-section" id="summary"><h2>Tóm Tắt Trong 1 Phút</h2>
+<section class="project-section" id="summary"><h2>Tóm tắt</h2>
 <ul class="bullets">
   <li><strong>Bối cảnh:</strong> từ cuối 2023, tàu hàng tránh Biển Đỏ và đi vòng qua châu Phi.</li>
   <li><strong>Câu hỏi:</strong> một cửa hàng online ở Việt Nam bị ảnh hưởng ở đâu, bao nhiêu, và nên làm gì?</li>
   <li><strong>Trả lời:</strong> hàng châu Âu về chậm thêm khoảng 12 ngày; hết hàng và giao trễ làm mất khách; có thể chuẩn bị trước bằng dự báo, tồn kho dự phòng và chọn hãng giao hợp lý.</li>
 </ul>
-<div class="disclaimer-box"><strong>Đọc trước khi xem số:</strong> <em>LP Commerce là công ty hư cấu.</em> Đơn hàng, khách, kho, chi phí đều là <strong>giả lập</strong>. Số tàu qua eo biển, chỉ số GSCPI và lượng mưa là <strong>thật</strong>. Dự án chứng minh cách phân tích, không phải thị trường thật.</div>
-<div class="metric-grid">
-  <div class="metric-card"><div class="metric-label">Tàu qua cửa Biển Đỏ</div><div class="metric-value">−55%</div><div class="metric-sub">từ 01/2024 so với năm trước đó · thật</div></div>
-  <div class="metric-card"><div class="metric-label">Hàng châu Âu chậm thêm</div><div class="metric-value">12 ngày</div><div class="metric-sub">so với các tuyến không đi vòng · giả lập + thật</div></div>
-  <div class="metric-card"><div class="metric-label">Khách mới quay lại</div><div class="metric-value">×0,77</div><div class="metric-sub">khi đơn đầu tiên bị giao trễ · giả lập</div></div>
-  <div class="metric-card"><div class="metric-label">Chi phí giao có thể giảm</div><div class="metric-value">15,5%</div><div class="metric-sub">khi chia lại đơn cho kho và hãng; là mức trần · giả lập</div></div>
-</div>
-<h3>Đường đi của dự án</h3>
-<p>Dự án đi theo đúng đường đi của một món hàng: <strong>biển → cảng → kho → người giao → khách</strong>.</p>
-<div class="steps">
-  <a class="step-card" href="#question"><h4>① Đặt câu hỏi</h4><p>Biển tắc thì cửa hàng online chịu gì?</p></a>
-  <a class="step-card" href="#data"><h4>② Gom dữ liệu</h4><p>Số thật ngoài biển, số giả lập trong công ty.</p></a>
-  <a class="step-card" href="#clean"><h4>③ Dọn dữ liệu</h4><p>Sửa trùng, sai giờ, sai tên trước khi tính.</p></a>
-  <a class="step-card" href="#sea"><h4>④ Tìm chuyện đã xảy ra</h4><p>Đếm tàu, đo số ngày chậm, đo cước.</p></a>
-  <a class="step-card" href="#shelf"><h4>⑤ Lần theo hậu quả</h4><p>Hết hàng, giao trễ, khách bỏ đi, chi phí.</p></a>
-  <a class="step-card" href="#ahead"><h4>⑥ Nhìn trước</h4><p>Dự báo, thử kịch bản xấu.</p></a>
-  <a class="step-card" href="#action"><h4>⑦ Đề xuất</h4><p>Việc nên làm, theo thứ tự.</p></a>
-</div></section>
+</section>
 <section class="project-section" id="question"><h2>1. Câu Chuyện Và Câu Hỏi</h2>
 <p>Phần lớn hàng từ châu Âu về châu Á đi qua <strong>kênh Suez và Biển Đỏ</strong>. Khi tuyến này nguy hiểm, tàu phải đi vòng qua <strong>Mũi Hảo Vọng</strong> ở cực nam châu Phi: xa hơn, lâu hơn, tốn hơn.</p>
 <p>Hãy hình dung <strong>LP Commerce</strong>, một cửa hàng online có 3 kho (Hà Nội, Đà Nẵng, TP.HCM), giao tới 34 tỉnh thành, nhập hàng từ châu Á, Mỹ và châu Âu. Một cú tắc ngoài biển lan dần vào tận tay khách:</p>

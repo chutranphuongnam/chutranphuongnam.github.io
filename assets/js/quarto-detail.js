@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tocSticky = document.createElement('div');
     tocSticky.className = 'toc-sticky';
     const tocTitle = document.createElement('h4');
-    tocTitle.textContent = 'Trong trang này';
+    tocTitle.textContent = 'Mục lục';
     const tocList = document.createElement('ul');
 
     headings.forEach((h2, idx) => {
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const tocSticky = document.createElement('div');
       tocSticky.className = 'toc-sticky';
       const tocTitle = document.createElement('h4');
-      tocTitle.textContent = 'Trong trang này';
+      tocTitle.textContent = 'Mục lục';
       const tocList = document.createElement('ul');
 
       headings.forEach((h2, idx) => {
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
       contentCol.insertBefore(heroEl, contentCol.firstChild);
     }
     const tocTitle = tocWrapper.querySelector('.toc-sticky h4');
-    if (tocTitle) tocTitle.textContent = 'Trong trang này';
+    if (tocTitle) tocTitle.textContent = 'Mục lục';
   }
 
   // 3. Ensure Quarto categories + description appear cleanly in #title-block-header

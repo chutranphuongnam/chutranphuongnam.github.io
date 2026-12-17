@@ -80,16 +80,16 @@
       <div class="breadcrumb"><a href="../index.html">Portfolio</a> / <a href="../index.html#main">Projects</a> / <span>Project 14</span></div>
       <h1>Hệ thống theo dõi khoản vay, thu hồi nợ và dự phòng rủi ro trên Oracle &amp; Power BI</h1>
       <p style="font-size:1.12rem;color:var(--warm);max-width:860px;line-height:1.55;margin-top:.5rem">
-        Làm thế nào để một tổ chức cho vay theo dõi hơn 35 triệu dòng lịch sử trả nợ hằng tháng, biết chính xác bao nhiêu người trễ hạn tự quay lại trả đúng hạn, nhân viên thu nợ nên gọi ai trước khi nguồn lực có hạn, và cần trích bao nhiêu tiền dự phòng nếu kinh tế xấu đi? Dự án trình bày trọn vẹn từ thiết kế cơ sở dữ liệu Oracle đến dashboard Power BI cho người không chuyên.
+        Làm thế nào để một tổ chức cho vay theo dõi hơn 35 triệu dòng lịch sử trả nợ hằng tháng, biết chính xác bao nhiêu người trễ hạn tự quay lại trả đúng hạn, nhân viên thu nợ nên gọi ai trước khi nguồn lực có hạn, và cần trích bao nhiêu tiền dự phòng nếu kinh tế xấu đi? Dự án trình bày trọn vẹn từ thiết kế cơ sở dữ liệu Oracle đến dashboard Power BI.
       </p>
     </header>
 
     <div class="with-toc">
       <aside class="toc-col">
         <div class="toc-sticky">
-          <h4>Mục Lục Dự Án</h4>
+          <h4>Mục lục</h4>
           <ul>
-            <li><a href="#summary">Tóm tắt trong 1 phút</a></li>
+            <li><a href="#summary">Tóm tắt</a></li>
             <li><a href="#problem">1. Bài toán quản trị cho vay</a></li>
             <li><a href="#architecture">2. Thiết kế CSDL Oracle &amp; nạp 35,4M dòng</a></li>
             <li><a href="#dq-analytics">3. Kiểm tra chất lượng &amp; tối ưu tốc độ</a></li>
@@ -105,52 +105,16 @@
       <div class="content-col">
         <main class="detail-container">
           <section class="project-section" id="summary">
-            <h2>Tóm Tắt Trong 1 Phút</h2>
+            <h2>Tóm tắt</h2>
             <ul class="bullets">
               <li><strong>Bối cảnh:</strong> Khi quản lý hàng triệu khoản vay kéo dài nhiều năm, dữ liệu trả nợ từng tháng phình rất nhanh, khó kiểm soát sai sót, chậm khi lên báo cáo, và thiếu công cụ kết nối từ dữ liệu gốc đến quyết định thu hồi nợ hay trích lập dự phòng.</li>
               <li><strong>Giải pháp đã xây dựng:</strong> Thiết kế hệ thống cơ sở dữ liệu chuẩn hóa trên <strong>Oracle 26ai Free</strong> (25 bảng, bảng lịch sử phân vùng theo tháng), viết pipeline <strong>PL/SQL</strong> nạp và kiểm tra chất lượng dữ liệu, tối ưu tốc độ truy vấn bằng index, xây mô hình xếp hàng thu nợ và dự phòng rủi ro, rồi kết nối trực tiếp lên <strong>Power BI</strong> 4 trang.</li>
               <li><strong>Kết quả đạt được:</strong> Nạp trọn vẹn <strong>1.325.000 khoản vay</strong> và <strong>35.438.657 dòng lịch sử</strong> qua <strong>282 tháng</strong> (0 dòng lỗi từ chối), giảm chi phí đọc bộ nhớ ở truy vấn trọng điểm tới <strong>99,7%</strong> (22.122 → 58 buffer gets), mô hình ưu tiên thu nợ đạt <strong>AUC 0,9357 – 0,9799</strong> và đối chiếu chính xác từng đồng trên báo cáo Power BI.</li>
             </ul>
-
-            <div class="disclaimer-box">
-              <strong>Minh bạch về dữ liệu:</strong> Dự án sử dụng bộ dữ liệu khoản vay mua nhà thật tại Mỹ của <strong>Freddie Mac Single-Family</strong> (bản mẫu công khai 50.000 khoản mỗi năm giải ngân). Phần chính sách chia nhóm nhân viên thu nợ là mô phỏng vận hành theo giới hạn năng lực; mô hình dự phòng rủi ro (ECL) là bản giản lược 12 tháng, chưa thay thế toàn bộ chuẩn kế toán IFRS 9 đầy đủ.
-            </div>
-
-            <div class="metric-grid">
-              <div class="metric-card">
-                <div class="metric-label">Dữ liệu đã nạp</div>
-                <div class="metric-value">35,44 triệu</div>
-                <div class="metric-sub">Dòng lịch sử tháng · 1,325M khoản · 0 lỗi</div>
-              </div>
-              <div class="metric-card">
-                <div class="metric-label">Tối ưu truy vấn</div>
-                <div class="metric-value">22.122 → 58</div>
-                <div class="metric-sub">Buffer gets (297 ms → 1,26 ms)</div>
-              </div>
-              <div class="metric-card">
-                <div class="metric-label">Dự báo thu hồi nợ</div>
-                <div class="metric-value">AUC 0,98</div>
-                <div class="metric-sub">Kỳ 06/2016 (0,9357 ở kỳ 06/2008)</div>
-              </div>
-              <div class="metric-card">
-                <div class="metric-label">Tổn thất thực tế</div>
-                <div class="metric-value">46,43%</div>
-                <div class="metric-sub">1,296 tỷ USD mất ròng / 16.408 khoản</div>
-              </div>
-            </div>
-
-            <h3>Hành trình 5 bước của dữ liệu</h3>
-            <div class="steps">
-              <a class="step-card" href="#architecture"><h4>① Tổ chức CSDL 3NF</h4><p>25 bảng trên Oracle, phân vùng bảng 35,4M dòng theo tháng.</p></a>
-              <a class="step-card" href="#dq-analytics"><h4>② Rà lỗi &amp; tăng tốc</h4><p>15 quy tắc kiểm tra tự động và đo plan tối ưu index.</p></a>
-              <a class="step-card" href="#portfolio-health"><h4>③ Tổng hợp sức khỏe</h4><p>5 bảng mart đo quá hạn, tự khắc phục, lứa vay và mất vốn.</p></a>
-              <a class="step-card" href="#collections"><h4>④ Hàng đợi thu nợ</h4><p>Chấm điểm rủi ro 6 tháng và phân bổ 1.850 ca theo năng lực.</p></a>
-              <a class="step-card" href="#dashboard"><h4>⑤ Dự phòng &amp; Power BI</h4><p>Tính ECL 3 kịch bản và trình bày trực quan trên 4 trang báo cáo.</p></a>
-            </div>
           </section>
 
           <section class="project-section" id="problem">
-            <h2>1. Bài Toán Quản Trị Cho Vay (Giải Thích Dễ Hiểu)</h2>
+            <h2>1. Bài Toán Quản Trị Cho Vay</h2>
             <p>
               Khi một tổ chức tài chính đang nắm hàng trăm nghìn đến hàng triệu khoản vay, bộ phận quản trị và vận hành hằng tháng đều phải trả lời 4 câu hỏi cốt lõi:
             </p>
@@ -325,7 +289,7 @@
           <section class="project-section" id="dashboard">
             <h2>7. Dashboard Power BI 4 Trang (Kết Nối Trực Tiếp Oracle)</h2>
             <p>
-              Toàn bộ 8 view báo cáo dạng sao (<code>RPT_*</code>) trên Oracle được kết nối vào Power BI Project (<code>F88Portfolio.pbip</code>, cấu trúc TMDL &amp; PBIR, 20 công thức DAX). Báo cáo được thiết kế 4 trang trực quan để người không chuyên kỹ thuật vẫn xem được bức tranh toàn cảnh chỉ trong vài giây (bấm vào từng ảnh để phóng to):
+              Toàn bộ 8 view báo cáo dạng sao (<code>RPT_*</code>) trên Oracle được kết nối vào Power BI Project (<code>F88Portfolio.pbip</code>, cấu trúc TMDL &amp; PBIR, 20 công thức DAX). Báo cáo gồm 4 trang trực quan (bấm vào từng ảnh để phóng to):
             </p>
 
             <figure class="viz chart-figure">
