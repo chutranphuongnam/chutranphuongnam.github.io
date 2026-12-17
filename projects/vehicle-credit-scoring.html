@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Chấm điểm hồ sơ vay cầm cố đăng ký xe máy &amp; ô tô</title>
+    <meta
+      name="description"
+      content="Xây dựng quy trình chấm điểm rủi ro vỡ nợ, chọn ngưỡng duyệt hồ sơ có lợi nhất và giải thích lý do từ chối cho bối cảnh cho vay cầm cố giấy tờ xe tại Việt Nam — trình bày dễ hiểu cho cả người không chuyên."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/quarto-detail.css" />
+    <style>
+      .project-section h2 { margin-bottom: .9rem; }
+      .project-section h3 { margin: 1.6rem 0 .5rem; font-size: 1.15rem; }
+      .project-section p { margin-bottom: .85rem; }
+      .bullets { padding-left: 1.4rem; line-height: 1.8; margin: .8rem 0; }
+      .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+      .metric-card { background: var(--cream); border: 1px solid var(--light-warm); border-radius: 8px; padding: 1.2rem 1.4rem; }
+      .metric-label { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--warm); margin-bottom: .35rem; }
+      .metric-value { font-size: 2rem; font-weight: 600; color: var(--dark); line-height: 1.1; }
+      .metric-sub { font-size: .82rem; color: var(--warm); margin-top: .25rem; }
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+      .step-card { display: block; background: var(--cream); border: 1px solid var(--light-warm); border-radius: 8px; padding: 1rem 1.1rem; text-decoration: none; color: var(--dark); }
+      .step-card:hover { border-color: var(--accent); text-decoration: none; }
+      .step-card h4 { margin: 0 0 .3rem; color: #0e6e68; font-size: 1rem; }
+      .step-card p { font-size: .9rem; line-height: 1.55; margin: 0; color: var(--warm); }
+      .chain { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.6rem; margin: 1rem 0 1.3rem; }
+      .chain span { position: relative; white-space: nowrap; background: var(--cream); border: 1px solid var(--light-warm); border-radius: 6px; padding: .45rem .8rem; font-size: .9rem; }
+      .chain span:not(:last-child)::after { content: "→"; position: absolute; right: -1.25rem; color: var(--warm); }
+      .finding-list { list-style: none; padding: 0; margin: .8rem 0; }
+      .finding-list li { padding: .75rem 1rem .75rem 2.6rem; margin-bottom: .5rem; border-radius: 6px; font-size: .95rem; position: relative; line-height: 1.6; background: #ffffff; border: 1px solid var(--light-warm); color: #4a3800; }
+      .finding-list li::before { content: "~"; position: absolute; left: .88rem; top: .75rem; font-weight: 700; color: #e65100; }
+      .impact-callout { border-left: 4px solid var(--accent); background: var(--cream); padding: 1rem 1.4rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; line-height: 1.65; }
+      .plain { border: 1px dashed var(--accent); border-radius: 8px; padding: .9rem 1.15rem; margin: 1.1rem 0; font-size: .95rem; line-height: 1.65; }
+      .plain strong:first-child { color: #0e6e68; }
+      .disclaimer-box { background: #ffffff; border: 1px solid #fde68a; border-left: 5px solid #d97706; border-radius: 6px; padding: 14px 18px; margin: 1.2rem 0; font-size: .93rem; color: #7a3410; line-height: 1.65; }
+      .table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+      .data-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+      .data-table th, .data-table td { padding: 9px 12px; border: 1px solid var(--light-warm); text-align: left; vertical-align: top; }
+      .data-table th { background: var(--cream); font-weight: 700; }
+      .data-table tr:nth-child(even) td { background: #ffffff; }
+      .data-table td.num, .data-table th.num { text-align: right; white-space: nowrap; }
+      .viz { margin: 1.8rem 0; background: #fff; border: 1px solid var(--light-warm); border-radius: 8px; padding: 1rem 1.1rem; }
+      .viz figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin-bottom: .6rem; }
+      .viz-title { font-weight: 700; font-size: 1.02rem; }
+      .badge { font-size: .72rem; padding: 2px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+      .b-real { color: #1b4a1b; background: #ffffff; border-color: #b7dcb7; }
+      .b-sim { color: #7a3410; background: #ffffff; border-color: #fde68a; }
+      .b-mix { color: #0f4a96; background: #eef5fe; border-color: #b6d5f8; }
+      .viz img { display: block; width: 100%; height: auto; border-radius: 4px; cursor: zoom-in; }
+      .viz .read { font-size: .93rem; line-height: 1.6; margin: .75rem 0 .25rem; }
+      .reason-card { background: #f8fafc; border: 1px solid var(--light-warm); border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; font-size: .93rem; line-height: 1.65; }
+      .reason-card ul { margin: .5rem 0 0; padding-left: 1.3rem; }
+      .content-col { min-width: 0; }
+      .toc-sticky { position: sticky; top: 6rem; background: var(--cream); border: 1px solid var(--light-warm); border-radius: 8px; padding: 1.4rem; font-size: .86rem; max-height: calc(100vh - 8rem); overflow: auto; }
+      .toc-sticky h4 { margin: 0 0 .8rem; font-size: .88rem; letter-spacing: .06em; text-transform: uppercase; }
+      .toc-sticky ul { list-style: none; padding: 0; margin: 0; }
+      .toc-sticky li { margin-bottom: .45rem; }
+      .toc-sticky a { color: var(--warm); text-decoration: none; display: block; line-height: 1.4; }
+      .toc-sticky a:hover { color: var(--accent); }
+      .project-section { scroll-margin-top: 6rem; }
+      @media(max-width:1023px) { .toc-col { padding: 0 2rem 2rem; } .toc-sticky { position: static; max-height: none; } }
+      @media(max-width:640px) { nav { padding: 1rem 1.25rem; } .nav-links { display: none; } .detail-hero { padding: 6rem 1.25rem 2rem; } .detail-hero h1 { font-size: 2rem; } .toc-col { padding: 0 1.25rem 2rem; } .detail-container { padding: 0 1.25rem 3rem; } }
+    </style>
+  </head>
+  <body class="detail-page-compact" data-tags="Python, DuckDB, SQL, LightGBM, Scorecard, Credit Risk">
+    <nav>
+      <a href="../index.html" class="nav-logo">Nam Phương</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Trang chủ</a></li>
+        <li><a href="../index.html#main">Dự án</a></li>
+        <li><a href="../research/ev-fleet-dispatch.html">Nghiên cứu</a></li>
+      </ul>
+      <a href="../index.html" class="back-btn"><span class="arrow">←</span> Trang chủ</a>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="breadcrumb"><a href="../index.html">Portfolio</a> / <a href="../index.html#main">Projects</a> / <span>Project 13</span></div>
+      <h1>Chấm điểm hồ sơ vay cầm cố đăng ký xe máy &amp; ô tô</h1>
+      <p style="font-size:1.12rem;color:var(--warm);max-width:840px;line-height:1.55;margin-top:.5rem">
+        Làm sao để biết hồ sơ vay nào nên duyệt, hồ sơ nào rủi ro cao, duyệt từ mức điểm nào thì có lời nhất và giải thích lý do từ chối bằng tiếng Việt dễ hiểu? Dự án trình bày trọn vẹn từ bước xử lý dữ liệu thô bằng SQL đến chiến lược duyệt vay và giám sát rủi ro, dành cho cả người không chuyên.
+      </p>
+    </header>
+
+    <div class="with-toc">
+      <aside class="toc-col">
+        <div class="toc-sticky">
+          <h4>Mục Lục Dự Án</h4>
+          <ul>
+            <li><a href="#summary">Tóm tắt trong 1 phút</a></li>
+            <li><a href="#problem">1. Bài toán &amp; 3 câu hỏi chính</a></li>
+            <li><a href="#data">2. Dữ liệu thật &amp; phần mô phỏng</a></li>
+            <li><a href="#features">3. Làm sạch &amp; ghép 8 bảng bằng SQL</a></li>
+            <li><a href="#models">4. Thử 4 cách chấm điểm</a></li>
+            <li><a href="#calibration">5. Dự báo có khớp thực tế không?</a></li>
+            <li><a href="#strategy">6. Chọn ngưỡng duyệt 544 điểm</a></li>
+            <li><a href="#explain">7. Giải thích lý do từ chối</a></li>
+            <li><a href="#checks">8. Kiểm tra công bằng &amp; độ lệch</a></li>
+            <li><a href="#limits">9. Giới hạn nói thẳng</a></li>
+            <li><a href="#quality">10. Quy trình &amp; công cụ</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="content-col">
+        <main class="detail-container">
+          <section class="project-section" id="summary">
+            <h2>Tóm Tắt Trong 1 Phút</h2>
+            <ul class="bullets">
+              <li><strong>Bối cảnh:</strong> Một người mang đăng ký xe máy hoặc ô tô đến vay tiền. Nếu duyệt quá dễ thì nợ xấu tăng, còn nếu siết quá chặt thì mất đi nhiều khách hàng tốt sẵn sàng trả nợ đúng hạn.</li>
+              <li><strong>Mục tiêu:</strong> Xây dựng hoàn chỉnh hệ thống chấm điểm tín dụng — từ khâu nạp dữ liệu gốc, tính đặc trưng, chọn mô hình chấm điểm, quy đổi ra lợi nhuận để đặt ngưỡng duyệt, đến tạo câu lý do từ chối tiếng Việt cho nhân viên phòng giao dịch.</li>
+              <li><strong>Kết quả chính:</strong> Trên <strong>61.503 hồ sơ kiểm tra độc lập</strong>, mô hình chính LightGBM đạt <strong>AUC 0,7929</strong> (vượt thang điểm Scorecard truyền thống 0,7607). Ở cùng tỷ lệ nợ xấu 4,28%, mô hình chính duyệt được <strong>80,9%</strong> hồ sơ thay vì 74,4% (~4.000 hồ sơ tốt được giữ lại).</li>
+            </ul>
+
+            <div class="disclaimer-box">
+              <strong>Đọc trước khi xem số:</strong> Dự án cá nhân này mô phỏng bối cảnh cho vay cầm cố đăng ký xe tại Việt Nam (tham chiếu một số chỉ số tài chính công bố của F88), nhưng <strong>không sử dụng dữ liệu thật của F88</strong> và <strong>chưa chạy với khách hàng thật</strong>. Dữ liệu hồ sơ và kết cục trả nợ thật lấy từ bộ <strong>Home Credit Default Risk</strong> (Kaggle); phần thu nhập VND, vùng miền, giá trị xe máy/ô tô và thu hồi nợ là <strong>mô phỏng</strong> theo quy tắc minh bạch, được tách riêng ở từng bảng dưới đây.
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric-card">
+                <div class="metric-label">Khả năng phân biệt (AUC)</div>
+                <div class="metric-value">0,7929</div>
+                <div class="metric-sub">LightGBM (261 biến thật) · thật</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Ngưỡng duyệt đề xuất</div>
+                <div class="metric-value">544 điểm</div>
+                <div class="metric-sub">Duyệt 80,9% · nợ xấu 4,28% (trần ≤ 5%)</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Độ lệch xác suất (ECE)</div>
+                <div class="metric-value">0,0035</div>
+                <div class="metric-sub">Dự báo 7,97% vs. thực tế 8,07% · thật</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Lợi nhuận kỳ vọng</div>
+                <div class="metric-value">168,9 tỷ</div>
+                <div class="metric-sub">VND trên 61.503 hồ sơ · mô phỏng</div>
+              </div>
+            </div>
+
+            <h3>Đường đi của dự án</h3>
+            <p>Quy trình 16 bước tự động đi từ dữ liệu thô đến quyết định kinh doanh:</p>
+            <div class="steps">
+              <a class="step-card" href="#data"><h4>① Tách bạch dữ liệu</h4><p>Dữ liệu thật làm lõi chấm điểm; lớp mô phỏng chỉ dùng tính tiền.</p></a>
+              <a class="step-card" href="#features"><h4>② Gom 8 bảng bằng SQL</h4><p>Chuyển hàng chục triệu dòng lịch sử thành 275 chỉ số/khách.</p></a>
+              <a class="step-card" href="#models"><h4>③ So sánh 4 mô hình</h4><p>LightGBM, Scorecard 25 biến, bỏ điểm ngoài và mạng GRU.</p></a>
+              <a class="step-card" href="#strategy"><h4>④ Đặt ngưỡng duyệt</h4><p>Cân bằng giữa lãi thu được, thu hồi xe và trần nợ xấu.</p></a>
+              <a class="step-card" href="#explain"><h4>⑤ Giải thích &amp; giám sát</h4><p>Xuất 3 lý do từ chối tiếng Việt, đo công bằng và lệch dữ liệu.</p></a>
+            </div>
+          </section>
+
+          <section class="project-section" id="problem">
+            <h2>1. Bài Toán Thực Tế &amp; 3 Câu Hỏi Chính</h2>
+            <p>
+              Trong mô hình cho vay cầm cố bằng giấy tờ xe (khách để lại đăng ký xe máy hoặc ô tô và vẫn giữ xe đi lại), bài toán của bộ phận rủi ro không chỉ là <em>“khách có trả được nợ hay không”</em>, mà gồm ba câu hỏi gắn liền với nhau:
+            </p>
+            <div class="chain">
+              <span>1. Khách có dễ trễ nợ không? (PD)</span>
+              <span>2. Nếu vỡ nợ, bán xe thu lại được bao nhiêu? (LGD)</span>
+              <span>3. Duyệt từ ngưỡng điểm nào thì lời nhất?</span>
+            </div>
+            <ul class="bullets">
+              <li><strong>Câu hỏi 1 (Rủi ro vỡ nợ):</strong> Hai người cùng vay 15 triệu đồng nhưng lịch sử trả góp trước đây khác nhau sẽ có xác suất gặp khó khăn trả nợ khác nhau.</li>
+              <li><strong>Câu hỏi 2 (Vai trò tài sản bảo đảm):</strong> Vay bằng đăng ký ô tô thường có tỷ lệ chuyển sang nợ xấu nặng (trễ trên 90 ngày) thấp hơn xe máy, nhưng khi phải thanh lý xe cũ thì mức khấu hao, chi phí thu hồi và độ ép giá cũng quyết định số tiền mất ròng.</li>
+              <li><strong>Câu hỏi 3 (Khẩu vị rủi ro):</strong> Điểm tối ưu về lợi nhuận lý thuyết chưa chắc là điểm doanh nghiệp dám chọn nếu tỷ lệ nợ xấu vượt trần cho phép của ban điều hành.</li>
+            </ul>
+          </section>
+
+          <section class="project-section" id="data">
+            <h2>2. Dữ Liệu Lấy Ở Đâu &amp; Cách Tách Phần Mô Phỏng</h2>
+            <p>
+              Không có bộ dữ liệu công khai nào chứa đầy đủ hồ sơ khách cầm cố xe tại Việt Nam. Vì vậy dự án ghép hai lớp dữ liệu rõ ràng:
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Lớp dữ liệu</th>
+                    <th>Nội dung</th>
+                    <th>Loại</th>
+                    <th>Dùng để làm gì</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Hồ sơ vay, lịch sử tín dụng tổ chức khác, lịch sử trả góp, thẻ tín dụng và nhãn kết cục (8 bảng Home Credit)</td>
+                    <td>307.511 hồ sơ có nhãn + 48.744 hồ sơ không nhãn; kèm ~56,5 triệu dòng lịch sử</td>
+                    <td><span class="badge b-real">Thật</span></td>
+                    <td>Huấn luyện và kiểm định mô hình dự báo rủi ro vỡ nợ (PD)</td>
+                  </tr>
+                  <tr>
+                    <td>Khách hàng VN (thu nhập VND, vùng, thành thị), loại xe (xe máy / ô tô), giá trị xe, số tiền vay, LTV, lãi suất</td>
+                    <td>356.255 hồ sơ sinh theo quy tắc neo từ số công bố (Spearman giữ thứ hạng thu nhập = 1,000)</td>
+                    <td><span class="badge b-sim">Giả lập</span></td>
+                    <td>Ước tính doanh thu, chi phí và tổn thất theo bối cảnh cầm cố xe</td>
+                  </tr>
+                  <tr>
+                    <td>Số ngày quá hạn, chuyển nhóm 90+, khả năng thu hồi xe và tổn thất khi vỡ nợ (LGD)</td>
+                    <td>307.511 hồ sơ, nhất quán 100% với nhãn thật (0 dòng lệch giữa nhãn và quá hạn ≥ 30 ngày)</td>
+                    <td><span class="badge b-sim">Giả lập</span></td>
+                    <td>Tính lợi nhuận kỳ vọng và chọn ngưỡng điểm duyệt hồ sơ</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="plain">
+              <strong>Nguyên tắc chống “lộ đáp án” (data leakage):</strong> Toàn bộ quá trình sinh lớp thông tin đầu vào mô phỏng (thu nhập VND, loại xe, giá trị khoản vay) tuyệt đối <strong>không được đọc nhãn vỡ nợ</strong>. Khi thử đưa thêm 13 biến mô phỏng vào mô hình dự báo rủi ro, chỉ số AUC gần như đứng yên (tăng +0,00014, từ 0,7929 lên 0,7930). Điều này chứng minh mô hình dự báo hoàn toàn không dựa vào dữ liệu giả để “đoán mò” kết quả.
+            </div>
+          </section>
+
+          <section class="project-section" id="features">
+            <h2>3. Làm Sạch &amp; Ghép 8 Bảng Dữ Liệu Bằng SQL</h2>
+            <p>
+              Một khách hàng có thể từng vay nhiều nơi, có hàng chục kỳ trả góp và hàng trăm dòng sao kê thẻ. Toàn bộ bước làm sạch và tổng hợp được viết thành các tệp SQL chuẩn hóa trên <strong>DuckDB</strong>, biến 8 bảng rời rạc thành đúng 1 dòng đặc trưng cho mỗi hồ sơ (275 biến, trong đó mô hình chính dùng 261 biến thật và loại bỏ biến giới tính):
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Vấn đề phát hiện trong dữ liệu gốc</th>
+                    <th class="num">Số dòng ảnh hưởng</th>
+                    <th>Cách xử lý trong SQL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Số ngày làm việc ghi <code>365243</code> (~1.000 năm — mã mặc định cho người không đi làm/nghỉ hưu)</td>
+                    <td class="num">55.374</td>
+                    <td>Chuyển thành giá trị thiếu và tạo thêm biến cờ riêng để mô hình nhận biết</td>
+                  </tr>
+                  <tr>
+                    <td>Ngày giải ngân/kết thúc ở hồ sơ cũ ghi <code>365243</code></td>
+                    <td class="num">934.444</td>
+                    <td>Chuyển về giá trị thiếu trước khi tính khoảng thời gian</td>
+                  </tr>
+                  <tr>
+                    <td>Một kỳ trả góp nhưng khách trả thành nhiều đợt nhỏ (trùng khóa kỳ)</td>
+                    <td class="num">743.407</td>
+                    <td>Gộp tổng số tiền trả theo đúng từng kỳ hạn trước khi tính số ngày trễ hay trả thiếu</td>
+                  </tr>
+                  <tr>
+                    <td>Dư nợ ở tổ chức tín dụng khác mang giá trị âm</td>
+                    <td class="num">8.418</td>
+                    <td>Đưa về 0 để không làm méo tỷ lệ nợ trên hạn mức</td>
+                  </tr>
+                  <tr>
+                    <td>Giới tính ghi <code>XNA</code></td>
+                    <td class="num">4</td>
+                    <td>Chuyển thành thiếu (và loại biến giới tính khỏi đầu vào mô hình)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Tập dữ liệu có nhãn (307.511 hồ sơ, tỷ lệ vỡ nợ 8,07%) được chia làm ba phần tách biệt: <strong>Train</strong> (199.881 hồ sơ, chia 5 phần chéo để huấn luyện), <strong>Valid</strong> (46.127 hồ sơ — dùng để dừng sớm, hiệu chỉnh xác suất và chọn ngưỡng duyệt), và <strong>Holdout</strong> (61.503 hồ sơ — giữ kín hoàn toàn đến phút cuối mới chấm điểm báo cáo). Ngoài ra, tập <strong>Test</strong> (48.744 hồ sơ không nhãn) dùng để kiểm tra độ ổn định phân phối dữ liệu.
+            </p>
+          </section>
+
+          <section class="project-section" id="models">
+            <h2>4. Thử 4 Cách Chấm Điểm — Vì Sao Chọn LightGBM &amp; Bỏ Deep Learning?</h2>
+            <p>
+              Thay vì mặc định dùng mô hình phức tạp nhất, dự án thử nghiệm 4 hướng tiếp cận và đo chênh lệch thực tế trên tập kiểm tra độc lập (61.503 hồ sơ):
+            </p>
+
+            <figure class="viz">
+              <figcaption>
+                <span class="viz-title">Hình 1. So sánh hiệu năng xếp hạng (AUC) và số hồ sơ duyệt được ở cùng mức nợ xấu</span>
+                <span class="badge b-real">Dữ liệu thật · Holdout 61.503</span>
+              </figcaption>
+              <img
+                src="project_credit_scoring_xe/img/model_comparison.png"
+                alt="So sánh AUC và tỷ lệ duyệt vay giữa LightGBM, LightGBM bỏ điểm ngoài, Scorecard 25 biến và GRU"
+                loading="lazy"
+              />
+              <p class="read">
+                <strong>Cách đọc dễ hiểu:</strong> Chỉ số AUC đo khả năng xếp đúng người trả nợ tốt lên trên và người dễ vỡ nợ xuống dưới (0,5 là đoán bừa, 1,0 là hoàn hảo). Quan trọng hơn, ở cùng một ngưỡng chịu rủi ro là <strong>4,28% nợ xấu</strong>, LightGBM duyệt được tới <strong>80,9%</strong> hồ sơ, trong khi thang điểm Scorecard chỉ duyệt được <strong>74,4%</strong> — tức mô hình LightGBM giúp giữ lại thêm khoảng <strong>4.000 khách hàng</strong> trên tập 61.503 hồ sơ.
+              </p>
+            </figure>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mô hình thử nghiệm</th>
+                    <th class="num">AUC (Holdout)</th>
+                    <th class="num">KS (Holdout)</th>
+                    <th>Quyết định &amp; Lý do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>LightGBM (261 biến thật)</strong></td>
+                    <td class="num"><strong>0,7929</strong></td>
+                    <td class="num"><strong>0,4470</strong></td>
+                    <td><strong>Chọn làm mô hình chính</strong> — xếp hạng tốt nhất, ổn định qua 5 fold (0,7908 ± 0,0051)</td>
+                  </tr>
+                  <tr>
+                    <td>LightGBM không dùng điểm bên ngoài (253 biến)</td>
+                    <td class="num">0,7727</td>
+                    <td class="num">0,4073</td>
+                    <td>Thử nghiệm kiểm chứng: nếu thiếu 8 biến <code>EXT_SOURCE</code>, AUC giảm 0,0202 (mất ~3,9 điểm % tỷ lệ duyệt ở nợ xấu 4,28%)</td>
+                  </tr>
+                  <tr>
+                    <td>Scorecard WoE + Logistic (25 biến)</td>
+                    <td class="num">0,7607</td>
+                    <td class="num">0,3963</td>
+                    <td><strong>Giữ làm đối chứng</strong> — dễ đọc từng mốc điểm theo chuẩn ngân hàng truyền thống (VIF tối đa 3,93)</td>
+                  </tr>
+                  <tr>
+                    <td>Mạng học sâu GRU (chuỗi 50 kỳ trả góp)</td>
+                    <td class="num">0,6428</td>
+                    <td class="num">—</td>
+                    <td><strong>Loại bỏ</strong> — khi ghép vào LightGBM ra AUC 0,7928 (chênh −0,0001, không đạt ngưỡng tăng tối thiểu +0,003 đặt ra từ đầu)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="impact-callout">
+              <strong>Bằng chứng “ai nhận nhầm rủi ro?” khi hai mô hình cùng duyệt đúng 49.783 hồ sơ:</strong> Có 3.040 hồ sơ chỉ LightGBM chọn nhận (tỷ lệ nợ xấu thật là <strong>9,11%</strong>) và 3.040 hồ sơ chỉ Scorecard chọn nhận (tỷ lệ nợ xấu thật lên tới <strong>18,52%</strong> — cao gấp đôi!).
+            </div>
+          </section>
+
+          <section class="project-section" id="calibration">
+            <h2>5. Xác Suất Dự Báo Có Khớp Thực Tế Không?</h2>
+            <p>
+              Một mô hình chỉ xếp hạng đúng thứ tự tốt–xấu là chưa đủ. Để nhân xác suất vỡ nợ với số tiền cho vay và tính ra lời/lỗ, con số dự báo phải sát với tỷ lệ vỡ nợ thực tế (ví dụ: mô hình nói nhóm này rủi ro 10% thì ngoài đời cũng phải có xấp xỉ 10% người trễ hạn).
+            </p>
+            <figure class="viz">
+              <figcaption>
+                <span class="viz-title">Hình 2. Đối chiếu xác suất dự báo và tỷ lệ vỡ nợ thực tế qua 10 nhóm rủi ro</span>
+                <span class="badge b-real">Dữ liệu thật · Holdout 61.503</span>
+              </figcaption>
+              <img
+                src="project_credit_scoring_xe/img/calibration_reliability.png"
+                alt="Biểu đồ hiệu chỉnh Platt trên 10 nhóm phân vị rủi ro của LightGBM"
+                loading="lazy"
+              />
+              <p class="read">
+                <strong>Cách đọc:</strong> Chia 61.503 hồ sơ kiểm tra thành 10 nhóm từ an toàn nhất đến rủi ro nhất. Các điểm xanh bám rất sát đường đứt nét lý tưởng: sai số hiệu chỉnh <strong>ECE chỉ 0,0035</strong>, xác suất dự báo trung bình đạt <strong>7,97%</strong> so với tỷ lệ vỡ nợ quan sát <strong>8,07%</strong>.
+              </p>
+            </figure>
+          </section>
+
+          <section class="project-section" id="strategy">
+            <h2>6. Chọn Ngưỡng Duyệt 544 Điểm &amp; Đánh Đổi Lợi Nhuận – Rủi Ro</h2>
+            <p>
+              Xác suất vỡ nợ được quy đổi sang thang điểm quen thuộc trong ngành tài chính (<strong>600 điểm</strong> ứng với tỷ lệ tốt:xấu là 50:1; cứ tăng 20 điểm thì tỷ lệ an toàn gấp đôi). Để chọn ra điểm cắt tối ưu trên tập kiểm định, dự án kết hợp lớp khoản vay &amp; thu hồi xe mô phỏng (tất cả lợi nhuận ở bước này đều là <span class="badge b-sim">Giả lập</span>).
+            </p>
+
+            <figure class="viz">
+              <figcaption>
+                <span class="viz-title">Hình 3. Đánh đổi giữa tỷ lệ duyệt, nợ xấu và lợi nhuận kỳ vọng theo từng ngưỡng điểm</span>
+                <span class="badge b-mix">Nhãn thật + Kinh tế mô phỏng</span>
+              </figcaption>
+              <img
+                src="project_credit_scoring_xe/img/cover.png"
+                alt="Đường cong đánh đổi giữa tỷ lệ duyệt, tỷ lệ nợ xấu và lợi nhuận kỳ vọng tại ngưỡng 544 điểm"
+                loading="lazy"
+              />
+              <p class="read">
+                <strong>Cách đọc:</strong> Nếu chạy theo lợi nhuận tối đa không ràng buộc (ngưỡng 514 điểm), lãi kỳ vọng đạt 178,9 tỷ nhưng nợ xấu vọt lên 6,50%. Khi đặt <strong>trần nợ xấu tối đa 5%</strong>, ngưỡng tối ưu dịch lên <strong>544 điểm</strong>: duyệt 80,9% hồ sơ, nợ xấu giữ ở 4,28%, lợi nhuận mô phỏng đạt 168,9 tỷ VND. Khoảng chênh ~10 tỷ chính là “cái giá của sự an toàn”.
+              </p>
+            </figure>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tài sản cầm cố (ở ngưỡng 544 điểm)</th>
+                    <th class="num">Tỷ lệ duyệt</th>
+                    <th class="num">Nợ xấu thật</th>
+                    <th class="num">Tỷ lệ xấu lên 90+ (giả lập)</th>
+                    <th class="num">Mất ròng khi 90+ (LGD)</th>
+                    <th class="num">Lợi nhuận / giải ngân</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cầm đăng ký <strong>xe máy</strong></td>
+                    <td class="num">80,6%</td>
+                    <td class="num">4,28%</td>
+                    <td class="num">38,0%</td>
+                    <td class="num">49,7%</td>
+                    <td class="num">30,8%</td>
+                  </tr>
+                  <tr>
+                    <td>Cầm đăng ký <strong>ô tô</strong></td>
+                    <td class="num">83,5%</td>
+                    <td class="num">4,27%</td>
+                    <td class="num">12,3%</td>
+                    <td class="num">47,5%</td>
+                    <td class="num">13,0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="plain">
+              <strong>Một bẫy phân tích đã tránh được khi nhìn vào tỷ lệ vay trên giá xe (LTV):</strong> Khi LTV tăng (từ dưới 45% lên trên 65%), mức mất ròng khi thanh lý xe (LGD) tăng rõ rệt (từ 43,7% lên 57,3% với xe máy). Tuy nhiên, nếu cộng lợi nhuận suốt cả đời khoản vay, nhóm LTV cao trông lại có vẻ “lời hơn” — chỉ vì nhóm này có <strong>kỳ hạn vay dài hơn</strong> (29 tháng so với 16 tháng). Khi quy toàn bộ số liệu về <strong>cùng đơn vị mỗi năm trên dư nợ</strong>, bức tranh mới trở về đúng bản chất.
+            </div>
+
+            <p>
+              <strong>Kiểm tra độ nhạy &amp; tệp khách rủi ro hơn:</strong> Nếu tệp khách thực tế xấu hơn (tỷ lệ vỡ nợ tăng từ 8% lên 35%), ngưỡng điểm có lợi nhất phải tự động siết chặt từ 500 lên <strong>561 điểm</strong>. Quan trọng hơn, thử nghiệm độ nhạy cho thấy <strong>lợi nhuận bị chi phối bởi giả định chi phí vận hành và tỷ lệ thực thu lãi mạnh hơn cả độ chính xác của mô hình</strong> (nếu mọi tham số kinh tế bất lợi cùng lúc, lợi nhuận mô phỏng đảo chiều thành −38,2 tỷ VND).
+            </p>
+          </section>
+
+          <section class="project-section" id="explain">
+            <h2>7. Giải Thích Lý Do Từ Chối Cho Nhân Viên &amp; Khách Hàng</h2>
+            <p>
+              Khi hồ sơ dưới 544 điểm bị từ chối, nhân viên giao dịch không thể trả lời khách bằng những con số toán học khô khan. Dự án dùng <strong>TreeSHAP</strong> (trung bình trên 5 mô hình con của LightGBM) để đo xem từng nhóm thông tin đã kéo rủi ro của riêng hồ sơ đó lên bao nhiêu, rồi chọn ra <strong>3 lý do bất lợi lớn nhất</strong> từ danh mục 21 mã lý do tiếng Việt:
+            </p>
+            <div class="reason-card">
+              <strong>Ví dụ đầu ra thực tế cho một hồ sơ bị từ chối (19.985 / 19.985 hồ sơ từ chối đều có đủ 3 lý do dương):</strong>
+              <ul>
+                <li><strong>Lý do 1 (R01):</strong> Điểm đánh giá tín dụng từ đơn vị bên ngoài đang thấp.</li>
+                <li><strong>Lý do 2 (R02):</strong> Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử.</li>
+                <li><strong>Lý do 3 (R10):</strong> Số tiền vay hoặc kỳ trả lớn so với thu nhập và giá trị mua.</li>
+              </ul>
+            </div>
+            <p>
+              <em>Điểm yếu tự nhìn nhận:</em> Khoảng <strong>70%</strong> hồ sơ bị từ chối có lý do đứng đầu là điểm đánh giá từ bên ngoài (<code>EXT_SOURCE</code>). Đây là điểm khó giúp khách hàng biết chính xác mình cần cải thiện hành vi gì nếu không mở rộng thêm dữ liệu nội bộ.
+            </p>
+          </section>
+
+          <section class="project-section" id="checks">
+            <h2>8. Kiểm Tra Công Bằng &amp; Độ Ổn Định Dữ Liệu</h2>
+            <p>
+              Trước khi khuyến nghị bất kỳ mô hình nào, dự án kiểm tra hai rủi ro vận hành phổ biến: mô hình có đối xử bất lợi với một nhóm nhân khẩu học không, và dữ liệu thực tế có bị lệch so với lúc huấn luyện không.
+            </p>
+
+            <figure class="viz">
+              <figcaption>
+                <span class="viz-title">Hình 4. Tỷ lệ duyệt theo tuổi/giới tính (trái) và chỉ số lệch phân phối CSI của từng biến (phải)</span>
+                <span class="badge b-real">Dữ liệu thật · Holdout &amp; Test</span>
+              </figcaption>
+              <img
+                src="project_credit_scoring_xe/img/fairness_and_stability.png"
+                alt="Biểu đồ kiểm tra công bằng theo độ tuổi giới tính và chỉ số lệch phân phối CSI"
+                loading="lazy"
+              />
+              <p class="read">
+                <strong>Hai phát hiện quan trọng:</strong> (1) Dù đã bỏ biến giới tính khỏi mô hình, nhóm <strong>dưới 30 tuổi</strong> có tỷ lệ duyệt 67,3% và có tới <strong>28,1% khách hàng tốt bị từ chối nhầm</strong> (so với 10,0% ở nhóm từ 45 tuổi trở lên; tỷ số công bằng theo tuổi là 0,77). (2) Chỉ số ổn định điểm tổng thể PSI rất tốt (<strong>0,0066</strong> giữa tập huấn luyện và tập kiểm tra mới), nhưng riêng biến <strong>Tỷ số tiền vay / kỳ trả</strong> (<code>app_credit_annuity_ratio</code>) có CSI vọt lên <strong>1,455</strong> — vượt xa ngưỡng cảnh báo hành động 0,25.
+              </p>
+            </figure>
+
+            <p>
+              Khi kiểm tra giả thuyết “có phải do cơ cấu sản phẩm vay quay vòng khác nhau giữa hai tập hay không”, kết quả cho thấy ngay cả khi lọc riêng khoản vay tiền mặt, CSI của biến này vẫn là <strong>1,402</strong> (trung vị giảm từ 20,7 kỳ xuống 16,2 kỳ). Dự án lập sẵn quy trình giám sát hàng tháng và đề xuất thử nghiệm loại bỏ hoặc điều chỉnh biến này trước khi áp dụng cho tệp khách mới.
+            </p>
+          </section>
+
+          <section class="project-section" id="limits">
+            <h2>9. Giới Hạn Nói Thẳng (Lý Do Chưa Thể Dùng Ngay Cho Thực Tế)</h2>
+            <ul class="finding-list">
+              <li><strong>Khác tệp khách hàng:</strong> Người vay trong bộ Home Credit không phải người Việt Nam đi cầm cố đăng ký xe; mọi con số hiệu năng không thể bê nguyên sang doanh nghiệp thật.</li>
+              <li><strong>Chưa có kiểm định theo thời gian (out-of-time):</strong> Dữ liệu gốc không có ngày nộp đơn, nên chưa đo được việc mô hình xuống cấp ra sao khi kinh tế biến động qua nhiều tháng.</li>
+              <li><strong>Độ lệch tổn thất mô phỏng:</strong> Tổn thất mô phỏng chỉ khoảng 0,42% dư nợ mỗi năm, thấp hơn rất nhiều so với mức ~17,0% suy từ chi phí dự phòng công bố của F88. Vì vậy tuyệt đối không dùng số tiền lợi nhuận mô phỏng để lập ngân sách thật.</li>
+              <li><strong>Tổn thất thu hồi xe (LGD) là công thức giả định:</strong> Chưa ước lượng từ dữ liệu thanh lý xe thật, và chưa xử lý bài toán suy luận từ nhóm hồ sơ bị từ chối (reject inference).</li>
+              <li><strong>Phụ thuộc điểm tín dụng bên ngoài:</strong> Nhóm biến <code>EXT_SOURCE</code> đóng góp sức mạnh lớn nhất nhưng doanh nghiệp cầm cố tại Việt Nam khó sở hữu nguồn điểm tương đương; cần thu thập thêm dữ liệu thay thế (lịch sử giao dịch nội bộ, thông tin tài sản, hành vi trả nợ).</li>
+            </ul>
+          </section>
+
+          <section class="project-section" id="quality">
+            <h2>10. Quy Trình Đảm Bảo Chất Lượng &amp; Công Cụ</h2>
+            <ul class="bullets">
+              <li><strong>Tái lập 100%:</strong> Toàn bộ 16 bước từ nạp dữ liệu thô, sinh dữ liệu mô phỏng, trích xuất đặc trưng SQL, huấn luyện, hiệu chỉnh đến đánh giá chiến lược chạy qua một lệnh <code>python -m f88cs.pipeline</code>; hai lần chạy liên tiếp cho đầu ra giống hệt nhau (AUC 0,792881576...).</li>
+              <li><strong>Kiểm thử tự động:</strong> 75 bài unit test (<code>pytest</code>) kiểm tra toàn bộ logic quy tắc sinh dữ liệu, tính toán đặc trưng, rò rỉ dữ liệu và quy đổi điểm số trên các tập dữ liệu kiểm thử nhỏ.</li>
+              <li><strong>Công nghệ sử dụng:</strong> Python (~4.000 dòng), SQL trên DuckDB (~700 dòng), Parquet, LightGBM, OptBinning (Scorecard WoE/IV), PyTorch (GRU), TreeSHAP, scikit-learn, pytest.</li>
+            </ul>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="../assets/js/quarto-detail.js"></script>
+  </body>
+</html>
