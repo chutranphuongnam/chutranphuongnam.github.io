@@ -18,6 +18,7 @@ Trang web portfolio cá nhân tại [chutranphuongnam.github.io](https://chutran
 ## Danh sách dự án nổi bật
 
 - **ENGENIX — Bóc tách bản vẽ CAD bằng AI** (`projects/engenix/`)
+- **Hệ thống theo dõi khoản vay, thu hồi nợ và dự phòng rủi ro trên Oracle & Power BI** (`projects/oracle-credit-portfolio.html`)
 - **Chấm điểm hồ sơ vay cầm cố đăng ký xe** (`projects/vehicle-credit-scoring.html`)
 - **Kiosk đăng ký khám sức khỏe tự động (RPA)** (`projects/ksk-dang-ky-rpa.html`)
 - **Phân tích hành vi bỏ giỏ hàng E-Commerce** (`projects/cart-abandonment.html`)

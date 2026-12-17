@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Hệ thống theo dõi khoản vay, thu hồi nợ và dự phòng rủi ro trên Oracle &amp; Power BI</title>
+    <meta
+      name="description"
+      content="Xây dựng hệ thống cơ sở dữ liệu Oracle quản lý 1,325 triệu khoản vay và 35,4 triệu dòng lịch sử trả nợ hằng tháng, tối ưu tốc độ truy vấn, xếp hàng ưu tiên thu hồi nợ, ước tính dự phòng rủi ro theo 3 kịch bản và trực quan hóa trên Power BI."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/quarto-detail.css" />
+    <style>
+      .project-section h2 { margin-bottom: .9rem; }
+      .project-section h3 { margin: 1.6rem 0 .5rem; font-size: 1.15rem; }
+      .project-section p { margin-bottom: .85rem; }
+      .bullets { padding-left: 1.4rem; line-height: 1.8; margin: .8rem 0; }
+      .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+      .metric-card { background: var(--cream); border: 1px solid var(--light-warm); border-radius: 8px; padding: 1.2rem 1.4rem; }
+      .metric-label { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--warm); margin-bottom: .35rem; }
+      .metric-value { font-size: 1.9rem; font-weight: 600; color: var(--dark); line-height: 1.15; }
+      .metric-sub { font-size: .82rem; color: var(--warm); margin-top: .25rem; }
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+      .step-card { display: block; background: var(--cream); border: 1px solid var(--light-warm); border-radius: 8px; padding: 1rem 1.1rem; text-decoration: none; color: var(--dark); }
+      .step-card:hover { border-color: var(--accent); text-decoration: none; }
+      .step-card h4 { margin: 0 0 .3rem; color: #0e6e68; font-size: 1rem; }
+      .step-card p { font-size: .9rem; line-height: 1.55; margin: 0; color: var(--warm); }
+      .chain { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.6rem; margin: 1rem 0 1.3rem; }
+      .chain span { position: relative; white-space: nowrap; background: var(--cream); border: 1px solid var(--light-warm); border-radius: 6px; padding: .45rem .8rem; font-size: .9rem; }
+      .chain span:not(:last-child)::after { content: "→"; position: absolute; right: -1.25rem; color: var(--warm); }
+      .finding-list { list-style: none; padding: 0; margin: .8rem 0; }
+      .finding-list li { padding: .75rem 1rem .75rem 2.6rem; margin-bottom: .5rem; border-radius: 6px; font-size: .95rem; position: relative; line-height: 1.6; background: #ffffff; border: 1px solid var(--light-warm); color: #4a3800; }
+      .finding-list li::before { content: "~"; position: absolute; left: .88rem; top: .75rem; font-weight: 700; color: #e65100; }
+      .impact-callout { border-left: 4px solid var(--accent); background: var(--cream); padding: 1rem 1.4rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; line-height: 1.65; }
+      .plain { border: 1px dashed var(--accent); border-radius: 8px; padding: .9rem 1.15rem; margin: 1.1rem 0; font-size: .95rem; line-height: 1.65; }
+      .plain strong:first-child { color: #0e6e68; }
+      .disclaimer-box { background: #ffffff; border: 1px solid #fde68a; border-left: 5px solid #d97706; border-radius: 6px; padding: 14px 18px; margin: 1.2rem 0; font-size: .93rem; color: #7a3410; line-height: 1.65; }
+      .table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+      .data-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+      .data-table th, .data-table td { padding: 9px 12px; border: 1px solid var(--light-warm); text-align: left; vertical-align: top; }
+      .data-table th { background: var(--cream); font-weight: 700; }
+      .data-table tr:nth-child(even) td { background: #ffffff; }
+      .data-table td.num, .data-table th.num { text-align: right; white-space: nowrap; }
+      .viz { margin: 1.8rem 0; background: #fff; border: 1px solid var(--light-warm); border-radius: 8px; padding: 1rem 1.1rem; }
+      .viz figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin-bottom: .6rem; }
+      .viz-title { font-weight: 700; font-size: 1.02rem; }
+      .badge { font-size: .72rem; padding: 2px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+      .b-real { color: #1b4a1b; background: #ffffff; border-color: #b7dcb7; }
+      .b-sim { color: #7a3410; background: #ffffff; border-color: #fde68a; }
+      .b-mix { color: #0f4a96; background: #eef5fe; border-color: #b6d5f8; }
+      .viz img { display: block; width: 100%; height: auto; border-radius: 4px; cursor: zoom-in; }
+      .viz .read { font-size: .93rem; line-height: 1.6; margin: .75rem 0 .25rem; }
+      .content-col { min-width: 0; }
+      .toc-sticky { position: sticky; top: 6rem; background: var(--cream); border: 1px solid var(--light-warm); border-radius: 8px; padding: 1.4rem; font-size: .86rem; max-height: calc(100vh - 8rem); overflow: auto; }
+      .toc-sticky h4 { margin: 0 0 .8rem; font-size: .88rem; letter-spacing: .06em; text-transform: uppercase; }
+      .toc-sticky ul { list-style: none; padding: 0; margin: 0; }
+      .toc-sticky li { margin-bottom: .45rem; }
+      .toc-sticky a { color: var(--warm); text-decoration: none; display: block; line-height: 1.4; }
+      .toc-sticky a:hover { color: var(--accent); }
+      .project-section { scroll-margin-top: 6rem; }
+      @media(max-width:1023px) { .toc-col { padding: 0 2rem 2rem; } .toc-sticky { position: static; max-height: none; } }
+      @media(max-width:640px) { nav { padding: 1rem 1.25rem; } .nav-links { display: none; } .detail-hero { padding: 6rem 1.25rem 2rem; } .detail-hero h1 { font-size: 2rem; } .toc-col { padding: 0 1.25rem 2rem; } .detail-container { padding: 0 1.25rem 3rem; } }
+    </style>
+  </head>
+  <body class="detail-page-compact" data-tags="Oracle SQL, PL/SQL, Power BI, DAX, Credit Risk, Data Warehouse">
+    <nav>
+      <a href="../index.html" class="nav-logo">Nam Phương</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Trang chủ</a></li>
+        <li><a href="../index.html#main">Dự án</a></li>
+        <li><a href="../research/ev-fleet-dispatch.html">Nghiên cứu</a></li>
+      </ul>
+      <a href="../index.html" class="back-btn"><span class="arrow">←</span> Trang chủ</a>
+    </nav>
+
+    <header class="detail-hero">
+      <div class="breadcrumb"><a href="../index.html">Portfolio</a> / <a href="../index.html#main">Projects</a> / <span>Project 14</span></div>
+      <h1>Hệ thống theo dõi khoản vay, thu hồi nợ và dự phòng rủi ro trên Oracle &amp; Power BI</h1>
+      <p style="font-size:1.12rem;color:var(--warm);max-width:860px;line-height:1.55;margin-top:.5rem">
+        Làm thế nào để một tổ chức cho vay theo dõi hơn 35 triệu dòng lịch sử trả nợ hằng tháng, biết chính xác bao nhiêu người trễ hạn tự quay lại trả đúng hạn, nhân viên thu nợ nên gọi ai trước khi nguồn lực có hạn, và cần trích bao nhiêu tiền dự phòng nếu kinh tế xấu đi? Dự án trình bày trọn vẹn từ thiết kế cơ sở dữ liệu Oracle đến dashboard Power BI cho người không chuyên.
+      </p>
+    </header>
+
+    <div class="with-toc">
+      <aside class="toc-col">
+        <div class="toc-sticky">
+          <h4>Mục Lục Dự Án</h4>
+          <ul>
+            <li><a href="#summary">Tóm tắt trong 1 phút</a></li>
+            <li><a href="#problem">1. Bài toán quản trị cho vay</a></li>
+            <li><a href="#architecture">2. Thiết kế CSDL Oracle &amp; nạp 35,4M dòng</a></li>
+            <li><a href="#dq-analytics">3. Kiểm tra chất lượng &amp; tối ưu tốc độ</a></li>
+            <li><a href="#portfolio-health">4. Sức khỏe danh mục, tự khắc phục &amp; tổn thất</a></li>
+            <li><a href="#collections">5. Xếp hàng ưu tiên thu hồi nợ</a></li>
+            <li><a href="#ecl">6. Dự phòng rủi ro theo 3 kịch bản</a></li>
+            <li><a href="#dashboard">7. Dashboard Power BI 4 trang</a></li>
+            <li><a href="#limits">8. Giới hạn &amp; nguồn mã</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="content-col">
+        <main class="detail-container">
+          <section class="project-section" id="summary">
+            <h2>Tóm Tắt Trong 1 Phút</h2>
+            <ul class="bullets">
+              <li><strong>Bối cảnh:</strong> Khi quản lý hàng triệu khoản vay kéo dài nhiều năm, dữ liệu trả nợ từng tháng phình rất nhanh, khó kiểm soát sai sót, chậm khi lên báo cáo, và thiếu công cụ kết nối từ dữ liệu gốc đến quyết định thu hồi nợ hay trích lập dự phòng.</li>
+              <li><strong>Giải pháp đã xây dựng:</strong> Thiết kế hệ thống cơ sở dữ liệu chuẩn hóa trên <strong>Oracle 26ai Free</strong> (25 bảng, bảng lịch sử phân vùng theo tháng), viết pipeline <strong>PL/SQL</strong> nạp và kiểm tra chất lượng dữ liệu, tối ưu tốc độ truy vấn bằng index, xây mô hình xếp hàng thu nợ và dự phòng rủi ro, rồi kết nối trực tiếp lên <strong>Power BI</strong> 4 trang.</li>
+              <li><strong>Kết quả đạt được:</strong> Nạp trọn vẹn <strong>1.325.000 khoản vay</strong> và <strong>35.438.657 dòng lịch sử</strong> qua <strong>282 tháng</strong> (0 dòng lỗi từ chối), giảm chi phí đọc bộ nhớ ở truy vấn trọng điểm tới <strong>99,7%</strong> (22.122 → 58 buffer gets), mô hình ưu tiên thu nợ đạt <strong>AUC 0,9357 – 0,9799</strong> và đối chiếu chính xác từng đồng trên báo cáo Power BI.</li>
+            </ul>
+
+            <div class="disclaimer-box">
+              <strong>Minh bạch về dữ liệu:</strong> Dự án sử dụng bộ dữ liệu khoản vay mua nhà thật tại Mỹ của <strong>Freddie Mac Single-Family</strong> (bản mẫu công khai 50.000 khoản mỗi năm giải ngân). Phần chính sách chia nhóm nhân viên thu nợ là mô phỏng vận hành theo giới hạn năng lực; mô hình dự phòng rủi ro (ECL) là bản giản lược 12 tháng, chưa thay thế toàn bộ chuẩn kế toán IFRS 9 đầy đủ.
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric-card">
+                <div class="metric-label">Dữ liệu đã nạp</div>
+                <div class="metric-value">35,44 triệu</div>
+                <div class="metric-sub">Dòng lịch sử tháng · 1,325M khoản · 0 lỗi</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Tối ưu truy vấn</div>
+                <div class="metric-value">22.122 → 58</div>
+                <div class="metric-sub">Buffer gets (297 ms → 1,26 ms)</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Dự báo thu hồi nợ</div>
+                <div class="metric-value">AUC 0,98</div>
+                <div class="metric-sub">Kỳ 06/2016 (0,9357 ở kỳ 06/2008)</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Tổn thất thực tế</div>
+                <div class="metric-value">46,43%</div>
+                <div class="metric-sub">1,296 tỷ USD mất ròng / 16.408 khoản</div>
+              </div>
+            </div>
+
+            <h3>Hành trình 5 bước của dữ liệu</h3>
+            <div class="steps">
+              <a class="step-card" href="#architecture"><h4>① Tổ chức CSDL 3NF</h4><p>25 bảng trên Oracle, phân vùng bảng 35,4M dòng theo tháng.</p></a>
+              <a class="step-card" href="#dq-analytics"><h4>② Rà lỗi &amp; tăng tốc</h4><p>15 quy tắc kiểm tra tự động và đo plan tối ưu index.</p></a>
+              <a class="step-card" href="#portfolio-health"><h4>③ Tổng hợp sức khỏe</h4><p>5 bảng mart đo quá hạn, tự khắc phục, lứa vay và mất vốn.</p></a>
+              <a class="step-card" href="#collections"><h4>④ Hàng đợi thu nợ</h4><p>Chấm điểm rủi ro 6 tháng và phân bổ 1.850 ca theo năng lực.</p></a>
+              <a class="step-card" href="#dashboard"><h4>⑤ Dự phòng &amp; Power BI</h4><p>Tính ECL 3 kịch bản và trình bày trực quan trên 4 trang báo cáo.</p></a>
+            </div>
+          </section>
+
+          <section class="project-section" id="problem">
+            <h2>1. Bài Toán Quản Trị Cho Vay (Giải Thích Dễ Hiểu)</h2>
+            <p>
+              Khi một tổ chức tài chính đang nắm hàng trăm nghìn đến hàng triệu khoản vay, bộ phận quản trị và vận hành hằng tháng đều phải trả lời 4 câu hỏi cốt lõi:
+            </p>
+            <div class="chain">
+              <span>1. Danh mục có khỏe không?</span>
+              <span>2. Nợ trễ hạn chuyển biến thế nào?</span>
+              <span>3. Nhân viên thu nợ gọi ai trước?</span>
+              <span>4. Cần để dành bao nhiêu tiền dự phòng?</span>
+            </div>
+            <ul class="bullets">
+              <li><strong>Theo dõi danh mục:</strong> Tổng dư nợ còn lại là bao nhiêu, có bao nhiêu phần trăm đang trễ hạn nặng từ 90 ngày trở lên (D90+)?</li>
+              <li><strong>Đo chuyển nhóm nợ (Roll Rate) &amp; tự khắc phục:</strong> Trong số khách hàng đang trễ 1 tháng, bao nhiêu phần trăm tháng sau tự trả để quay về bình thường (<em>tự khắc phục</em>), bao nhiêu người trễ nặng thêm?</li>
+              <li><strong>Xếp hàng thu hồi nợ có trọng tâm:</strong> Đội ngũ thu hồi nợ không thể gọi hết hàng trăm nghìn khách mỗi tháng. Hệ thống cần chỉ ra tối đa <strong>1.850 hồ sơ</strong> có nguy cơ mất tiền lớn nhất để phân đúng người xử lý.</li>
+              <li><strong>Dự phòng cho kịch bản xấu (ECL):</strong> Nếu kinh tế rơi vào suy thoái như khủng hoảng nhà ở 2008–2009 thì số tiền cần trích dự phòng để bù đắp rủi ro sẽ tăng lên bao nhiêu?</li>
+            </ul>
+          </section>
+
+          <section class="project-section" id="architecture">
+            <h2>2. Thiết Kế CSDL Oracle &amp; Nạp 35,4 Triệu Dòng Không Trùng Lặp</h2>
+            <p>
+              Toàn bộ dữ liệu thô từ 2 tệp văn bản (hồ sơ gốc lúc giải ngân 31 cột và lịch sử trả nợ từng tháng 35 cột) được đọc trực tiếp qua External Table trên Oracle, sau đó tách thành mô hình quan hệ chuẩn <strong>3NF gồm 25 bảng</strong>:
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thành phần CSDL</th>
+                    <th>Quy mô &amp; Thiết kế</th>
+                    <th>Ý nghĩa thực tế</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>4 bảng dữ liệu lõi</strong></td>
+                    <td><code>LOAN</code> (1,325M dòng), <code>LOAN_MONTH</code> (35,44M dòng), <code>LOAN_TERMINATION</code> (474.799 dòng), <code>LOAN_LOSS</code> (17.625 dòng)</td>
+                    <td>Tách riêng thông tin gốc khoản vay, diễn biến từng tháng, sự kiện tất toán và khoản lỗ thực tế để không lưu lặp thông tin.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>21 bảng danh mục &amp; ràng buộc</strong></td>
+                    <td>21 bảng <code>REF_*</code>, 25 khóa chính, 29 khóa ngoại đều có index dẫn đầu, 25 kiểm tra hợp lệ (<code>CHECK</code>), 111 chú thích cột</td>
+                    <td>Ngăn nhập sai mã bang, mã mục đích vay, mã kết thúc khoản vay và giúp người mới đọc hiểu ngay từ điển dữ liệu.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Phân vùng theo tháng</strong></td>
+                    <td>Bảng <code>LOAN_MONTH</code> chia phân vùng tự động từng tháng (<code>INTERVAL</code>) kèm index cục bộ</td>
+                    <td>Truy vấn tháng nào chỉ đọc đúng ngăn dữ liệu tháng đó; giữ tổng dung lượng toàn hệ thống ở mức <strong>7,54 GiB</strong> (vừa khít bản Oracle Free 12 GB).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Nạp dữ liệu có kiểm soát (PL/SQL)</strong></td>
+                    <td><code>PKG_ETL</code> ghi nhật ký từng bước (<code>ETL_RUN_LOG</code>) và bảng lỗi <code>ERR$_LOAN_MONTH</code></td>
+                    <td>Kiểm chứng nạp lại toàn bộ lứa 2005 (<strong>3.880.689 dòng</strong>, 552,3 tỷ USD dư nợ): kết quả trước và sau khớp 100% mã băm SHA-256 trên cả 5 mart.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="project-section" id="dq-analytics">
+            <h2>3. Kiểm Tra Chất Lượng Dữ Liệu &amp; Tối Ưu Tốc Độ Truy Vấn</h2>
+            <p>
+              Trước khi tính bất kỳ báo cáo nào, gói <code>PKG_DQ</code> tự động quét <strong>15 quy tắc kiểm tra</strong> (gồm 5 quy tắc dùng hàm cửa sổ so sánh giữa các tháng liên tiếp). Các lỗi nghiêm trọng (<code>ERROR</code> như thiếu hồ sơ tổn thất hoặc sai mã tất toán) đều đạt <strong>0 dòng vi phạm</strong>, đồng thời ghi nhận minh bạch các bất thường có thật trong dữ liệu gốc (ví dụ 18.046 dòng lệch tuổi khoản vay giữa hai tháng, 6.464 dòng dư nợ tăng vọt trên 5%, 5.499 dòng nhảy bậc quá hạn).
+            </p>
+            <p>
+              Dự án viết thêm <strong>15 truy vấn phân tích chuyên sâu</strong> bằng Oracle SQL (nhận diện chuỗi sự kiện bằng <code>MATCH_RECOGNIZE</code>, xoay bảng <code>PIVOT</code>, tổng hợp đa chiều <code>ROLLUP</code>, đệ quy, cửa sổ trượt) kèm bảng đối chiếu sang T-SQL (SQL Server) để dùng được trên nhiều hệ quản trị.
+            </p>
+
+            <div class="plain">
+              <strong>Tối ưu tốc độ có đo đạc thực tế:</strong> Thay vì đoán mò, dự án bật/tắt index (<code>INVISIBLE</code>/<code>VISIBLE</code>) trên cùng dữ liệu thật và đọc kế hoạch thực thi qua <code>DBMS_XPLAN.DISPLAY_CURSOR</code>. Kết quả: truy vấn tổng hợp giải ngân tại bang California giảm từ <strong>22.122 xuống chỉ còn 58 lượt đọc bộ nhớ (buffer gets)</strong> — thời gian chạy rút từ <strong>297,2 ms xuống 1,26 ms</strong>; truy vấn kiểm tra nhóm đến kỳ trả đầu tiên giảm từ <strong>22.122 xuống 17 buffer gets</strong>; truy vấn dự phòng Stage 3 giảm từ <strong>7.756 xuống 45 buffer gets</strong>.
+            </div>
+          </section>
+
+          <section class="project-section" id="portfolio-health">
+            <h2>4. Đo Sức Khỏe Danh Mục, Tự Khắc Phục &amp; Tổn Thất</h2>
+            <p>
+              Từ 35,4 triệu dòng chi tiết, gói <code>PKG_MARTS</code> tổng hợp sẵn 5 bảng dữ liệu sạch (Data Mart) giúp trả lời tức thì các câu hỏi kinh doanh:
+            </p>
+            <ul class="bullets">
+              <li><strong>Quy mô theo thời gian:</strong> Đỉnh điểm tháng 12/2009 danh mục đạt <strong>234.941 khoản</strong> với tổng dư nợ <strong>37,87 tỷ USD</strong>; đến kỳ mới nhất 06/2026 còn <strong>25.508 khoản</strong> (25.227 khoản đang hoạt động), dư nợ <strong>2,22 tỷ USD</strong> và tỷ lệ quá hạn nặng D90+ ở mức thấp <strong>0,77%</strong>.</li>
+              <li><strong>Khả năng tự khắc phục &amp; chuyển xấu:</strong> Tổng hợp 34,96 triệu lượt chuyển trạng thái tháng kế tiếp cho thấy <strong>16,86%</strong> các trường hợp đang quá hạn (D30–D120P) tự quay lại trạng thái bình thường (<code>CUR</code>); ngược lại tỷ lệ trễ 1 tháng nhảy sang 2 tháng (<code>D30 → D60</code>) là <strong>18,06%</strong>.</li>
+              <li><strong>Khác biệt rõ rệt giữa các lứa vay (Vintage):</strong> Theo dõi đến tháng tuổi thứ 60, lứa vay năm <strong>2007</strong> (ngay trước khủng hoảng nhà ở Mỹ) có tới <strong>13,61%</strong> khoản vay từng chạm nợ xấu nặng D90+ (6.804/50.000 khoản), cao gần gấp 10 lần lứa vay năm <strong>2012</strong> (chỉ <strong>1,39%</strong>).</li>
+              <li><strong>Mất bao nhiêu khi vỡ nợ &amp; hiệu quả tái cơ cấu:</strong> Trên <strong>16.408 khoản</strong> có công bố tổn thất, số tiền mất ròng là <strong>1,296 tỷ USD</strong> trên <strong>2,792 tỷ USD</strong> dư nợ khi tất toán (mức độ tổn thất <strong>46,43%</strong>). Trong 12 tháng sau khi hỗ trợ khách hàng, nhóm được hoãn thanh toán có tỷ lệ tái quá hạn <strong>11,85%</strong>, thấp hơn nhóm điều chỉnh điều khoản vay (<strong>21,48%</strong>).</li>
+            </ul>
+          </section>
+
+          <section class="project-section" id="collections">
+            <h2>5. Xếp Hàng Ưu Tiên Thu Hồi Nợ Theo Năng Lực Nhân Sự</h2>
+            <p>
+              Dự án xây dựng mô hình hồi quy logistic dự báo xác suất một khoản vay đang hoạt động sẽ rơi vào nhóm D90+ hoặc tổn thất trong 6 tháng tới (<code>PD_6M</code>). Hệ số mô hình được lưu trực tiếp trong Oracle để thủ tục PL/SQL tự động chấm điểm và chia <strong>1.850 hồ sơ ưu tiên nhất</strong> mỗi kỳ vào 4 chiến lược theo đúng số lượng nhân sự có thể tiếp nhận:
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Chiến lược xử lý</th>
+                    <th>Điều kiện phân loại</th>
+                    <th class="num">Chỉ tiêu tối đa / kỳ</th>
+                    <th>Thứ tự ưu tiên bên trong</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>SPECIALIST</strong> (Chuyên viên xử lý nợ xấu)</td>
+                    <td>Quá hạn D90+ hoặc tài sản tịch thu (REO), kèm tỷ lệ vay/giá trị nhà ≥ 100% hoặc thiếu định giá</td>
+                    <td class="num">100 hồ sơ</td>
+                    <td>Tổn thất kỳ vọng giảm dần</td>
+                  </tr>
+                  <tr>
+                    <td><strong>WORKOUT</strong> (Đàm phán tái cơ cấu)</td>
+                    <td>Quá hạn D60+, REO hoặc xác suất rủi ro ≥ 30%</td>
+                    <td class="num">250 hồ sơ</td>
+                    <td>Tổn thất kỳ vọng giảm dần</td>
+                  </tr>
+                  <tr>
+                    <td><strong>CONTACT</strong> (Nhắc nợ chủ động)</td>
+                    <td>Quá hạn D30 hoặc xác suất rủi ro ≥ 10%</td>
+                    <td class="num">500 hồ sơ</td>
+                    <td>Tổn thất kỳ vọng giảm dần</td>
+                  </tr>
+                  <tr>
+                    <td><strong>MONITOR</strong> (Theo dõi cảnh báo sớm)</td>
+                    <td>Các khoản vay rủi ro cao còn lại</td>
+                    <td class="num">1.000 hồ sơ</td>
+                    <td>Tổn thất kỳ vọng giảm dần</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Kiểm chứng ngược (backtest) ở 2 thời điểm cho thấy mô hình phân biệt rất tốt khoản rủi ro cao: kỳ <code>06/2008</code> (210.087 khoản) đạt <strong>AUC 0,9357</strong>; kỳ <code>06/2016</code> (133.237 khoản) đạt <strong>AUC 0,9799</strong>. Nhóm 10% hồ sơ đứng đầu hàng đợi có tổn thất kỳ vọng trung bình khoảng <strong>104.000 – 105.000 USD</strong>/khoản, cao gấp 47–81 lần nhóm cuối hàng đợi. Mọi thay đổi trạng thái xử lý của nhân viên đều được trigger tự động lưu vết vào bảng kiểm toán <code>COLLECTION_QUEUE_AUDIT</code>.
+            </p>
+          </section>
+
+          <section class="project-section" id="ecl">
+            <h2>6. Dự Phòng Rủi Ro Tín Dụng Theo 3 Kịch Bản Kinh Tế</h2>
+            <p>
+              Để biết tổ chức cần giữ lại bao nhiêu tiền dự phòng, thủ tục <code>PKG_PROVISION</code> tính tổn thất dự kiến 12 tháng (<code>ECL = PD_12M × LGD × EAD</code>) cho từng khoản vay đang còn dư nợ, phân theo 3 nhóm rủi ro (<strong>Stage 1</strong>: bình thường; <strong>Stage 2</strong>: trễ 1–2 tháng; <strong>Stage 3</strong>: trễ ≥3 tháng) dưới 3 kịch bản kinh tế trích từ lịch sử thật:
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kỳ báo cáo</th>
+                    <th class="num">Số khoản vay</th>
+                    <th class="num">Tổng dư nợ EAD</th>
+                    <th class="num">Kịch bản BASE (2013–2019)</th>
+                    <th class="num">Kịch bản ADVERSE (2008)</th>
+                    <th class="num">Kịch bản SEVERE (2009)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>12/2009</strong> (giữa khủng hoảng)</td>
+                    <td class="num">231.421</td>
+                    <td class="num">37,87 tỷ USD</td>
+                    <td class="num"><strong>795,66 triệu USD</strong> (2,10%)</td>
+                    <td class="num"><strong>914,21 triệu USD</strong> (2,41%)</td>
+                    <td class="num"><strong>1,107 tỷ USD</strong> (2,92%)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>12/2019</strong> (giai đoạn ổn định)</td>
+                    <td class="num">77.538</td>
+                    <td class="num">9,42 tỷ USD</td>
+                    <td class="num"><strong>113,11 triệu USD</strong> (1,20%)</td>
+                    <td class="num"><strong>140,61 triệu USD</strong> (1,49%)</td>
+                    <td class="num"><strong>186,68 triệu USD</strong> (1,98%)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="project-section" id="dashboard">
+            <h2>7. Dashboard Power BI 4 Trang (Kết Nối Trực Tiếp Oracle)</h2>
+            <p>
+              Toàn bộ 8 view báo cáo dạng sao (<code>RPT_*</code>) trên Oracle được kết nối vào Power BI Project (<code>F88Portfolio.pbip</code>, cấu trúc TMDL &amp; PBIR, 20 công thức DAX). Báo cáo được thiết kế 4 trang trực quan để người không chuyên kỹ thuật vẫn xem được bức tranh toàn cảnh chỉ trong vài giây (bấm vào từng ảnh để phóng to):
+            </p>
+
+            <figure class="viz chart-figure">
+              <figcaption>
+                <span class="viz-title">Trang 1. Tổng quan danh mục: Quy mô dư nợ, số khoản vay và tỷ lệ quá hạn D90+</span>
+                <span class="badge b-real">Power BI · 282 tháng</span>
+              </figcaption>
+              <img
+                src="project_oracle_credit_portfolio/img/powerbi_01_tong_quan.png"
+                alt="Dashboard Power BI Trang 1 Tổng quan danh mục cho vay"
+                loading="lazy"
+              />
+              <p class="read">
+                <strong>Cách đọc:</strong> Hàng thẻ KPI phía trên chốt nhanh tình hình tháng mới nhất (<code>2026-06</code>: 26K khoản, 2 tỷ USD dư nợ, tỷ lệ nợ xấu nặng 0,77%). Hai biểu đồ đường cho thấy rõ chu kỳ phình to đến đỉnh 2009–2010 rồi giảm dần khi các khoản vay tất toán theo thời gian.
+              </p>
+            </figure>
+
+            <figure class="viz chart-figure">
+              <figcaption>
+                <span class="viz-title">Trang 2. Chuyển nhóm nợ (Roll Rate) và tỷ lệ tự khắc phục về bình thường</span>
+                <span class="badge b-real">Power BI · 34,96M lượt chuyển</span>
+              </figcaption>
+              <img
+                src="project_oracle_credit_portfolio/img/powerbi_02_roll_rate.png"
+                alt="Dashboard Power BI Trang 2 Ma trận chuyển nhóm nợ và tỷ lệ tự khắc phục"
+                loading="lazy"
+              />
+              <p class="read">
+                <strong>Cách đọc:</strong> Bảng ma trận bên trái đọc theo hàng ngang — ví dụ khách đang ở nhóm <code>D30</code> (trễ 1 tháng) có <strong>34,94%</strong> tự trả quay lại <code>CUR</code>, <strong>45,75%</strong> giữ nguyên <code>D30</code> và <strong>18,06%</strong> trượt sang <code>D60</code>. Biểu đồ bên phải cho thấy càng để nợ quá hạn sâu thì khả năng tự khắc phục càng tụt nhanh (từ 34,9% ở D30 xuống chỉ còn 3,5% ở D120P).
+              </p>
+            </figure>
+
+            <figure class="viz chart-figure">
+              <figcaption>
+                <span class="viz-title">Trang 3. Đường Vintage theo lứa giải ngân và mức độ tổn thất thực tế</span>
+                <span class="badge b-real">Power BI · Lứa 2003–2012</span>
+              </figcaption>
+              <img
+                src="project_oracle_credit_portfolio/img/powerbi_03_vintage.png"
+                alt="Dashboard Power BI Trang 3 Đường vintage và mức độ tổn thất"
+                loading="lazy"
+              />
+              <p class="read">
+                <strong>Cách đọc:</strong> Biểu đồ đường bên trái xếp chồng các năm giải ngân trên cùng trục tuổi khoản vay: các đường nằm cao nhất (màu hồng 2007, tím 2006) thể hiện rõ lứa vay trước khủng hoảng có tỷ lệ chạm nợ xấu cao vượt trội. Hai biểu đồ bên phải phân tách tỷ lệ mất vốn trung bình <strong>46,43%</strong> theo từng lứa và từng bang tại Mỹ.
+              </p>
+            </figure>
+
+            <figure class="viz chart-figure">
+              <figcaption>
+                <span class="viz-title">Trang 4. Dự phòng rủi ro ECL theo Stage và 3 kịch bản kinh tế</span>
+                <span class="badge b-mix">Power BI · Mô hình ECL</span>
+              </figcaption>
+              <img
+                src="project_oracle_credit_portfolio/img/powerbi_04_ecl.png"
+                alt="Dashboard Power BI Trang 4 Dự phòng ECL theo 3 kịch bản"
+                loading="lazy"
+              />
+              <p class="read">
+                <strong>Cách đọc:</strong> Biểu đồ cột bên trái minh họa tác động của kịch bản xấu lên Stage 1 và Stage 2 (khi kinh tế suy thoái, rủi ro nhảy nhóm tăng làm dự phòng tăng mạnh), trong khi Stage 3 đã vỡ nợ (PD = 100%) nên giữ nguyên giữa 3 kịch bản. Bảng bên phải đối chiếu chi tiết từng kỳ để ban quản lý dễ ước lượng vùng đệm dự phòng.
+              </p>
+            </figure>
+          </section>
+
+          <section class="project-section" id="limits">
+            <h2>8. Giới Hạn Minh Bạch &amp; Mã Nguồn</h2>
+            <ul class="finding-list">
+              <li><strong>Dữ liệu vay mua nhà tại Mỹ:</strong> Hành vi trả nợ và tỷ lệ mất vốn phản ánh thị trường bất động sản Mỹ giai đoạn 1999–2026; tệp mẫu năm 2017 bị trùng với năm 2016 từ nguồn tải về nên thiếu lứa giải ngân 2017.</li>
+              <li><strong>Chính sách thu hồi nợ mang tính mô phỏng:</strong> Bộ dữ liệu công khai không ghi lại kết quả gọi điện/tác động thực tế của nhân viên, nên phần kiểm chứng chỉ đánh giá khả năng xếp hạng rủi ro của điểm số.</li>
+              <li><strong>Mô hình ECL giản lược:</strong> Sử dụng chân trời 12 tháng cho cả 3 Stage từ ma trận chuyển nhóm lịch sử, chưa tính chiết khấu dòng tiền hay trọng số xác suất đa kịch bản như IFRS 9 đầy đủ.</li>
+            </ul>
+            <p style="margin-top:1.2rem">
+              <strong>Mã nguồn &amp; tài liệu kỹ thuật đầy đủ:</strong>
+              <a href="https://github.com/Nam-phuong624/f88-ver2" target="_blank" rel="noopener noreferrer">github.com/Nam-phuong624/f88-ver2</a>
+              (gồm toàn bộ script Oracle DDL/PL-SQL, 15 truy vấn SQL, báo cáo benchmark execution plan, bộ định nghĩa Power BI PBIP/TMDL/PBIR và bộ kiểm thử tự động).
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="../assets/js/quarto-detail.js"></script>
+  </body>
+</html>
